@@ -52,7 +52,7 @@ const VARIANTS = [
   },
 ];
 
-function parseSvgGeometry(svg) {
+export function parseSvgGeometry(svg) {
   const viewBox = /viewBox="([^"]+)"/.exec(svg)?.[1]?.trim().split(/\s+/).map(Number);
   const stops = [...svg.matchAll(/<stop[^>]*offset="([^"]+)"[^>]*stop-color="([^"]+)"/g)].map(
     (match) => ({ offset: Number(match[1]), color: parseHex(match[2]) }),
@@ -203,9 +203,10 @@ function columnsForSize(size) {
   return 8;
 }
 
-function renderAscii(geometry, size, inset) {
+export function renderAscii(geometry, size, inset, stops = geometry.stops) {
   const canvas = createCanvas(size);
   const body = size - inset * 2;
+  const toned = stops === geometry.stops ? geometry : { ...geometry, stops };
   const columns = columnsForSize(size);
   const cell = body / columns;
   const scale = Math.max(1, Math.floor(cell / FONT_HEIGHT));
@@ -233,7 +234,7 @@ function renderAscii(geometry, size, inset) {
         inset + (gx + 0.5) * cell,
         inset + (gy + 0.5) * cell,
       );
-      const color = colorAt(geometry, center.svgX, center.svgY);
+      const color = colorAt(toned, center.svgX, center.svgY);
       const glyphWidth = 5 * scale;
       const glyphHeight = FONT_HEIGHT * scale;
       const left = inset + gx * cell + (cell - glyphWidth) / 2;
@@ -249,7 +250,7 @@ function renderAscii(geometry, size, inset) {
   return canvas;
 }
 
-function renderAsciiSvg(geometry, size, inset) {
+export function renderAsciiSvg(geometry, size, inset) {
   const { stops } = geometry;
   const { x1, y1, x2, y2 } = geometry.gradient;
   const body = size - inset * 2;
@@ -430,6 +431,24 @@ function main() {
         console.log(`[wb-ascii-icons] copied apps/web/public/${targetName}`);
       }
     }
+    if (variant.label === "production") {
+      // 营销站与文档站的 favicon 只取 production 一套，槽位与 web 相同。
+      const publicCopies = [
+        [`${variant.webPrefix}favicon.ico`, "apps/marketing/public/favicon.ico"],
+        [`${variant.webPrefix}favicon-16x16.png`, "apps/marketing/public/favicon-16x16.png"],
+        [`${variant.webPrefix}favicon-32x32.png`, "apps/marketing/public/favicon-32x32.png"],
+        [`${variant.webPrefix}apple-touch-180.png`, "apps/marketing/public/apple-touch-icon.png"],
+        [`${variant.webPrefix}favicon.ico`, "apps/docs/public/favicon.ico"],
+        [`${variant.webPrefix}apple-touch-180.png`, "apps/docs/public/apple-touch-icon.png"],
+      ];
+      for (const [sourceName, target] of publicCopies) {
+        NodeFS.copyFileSync(
+          NodePath.join(REPO_ROOT, variant.dir, sourceName),
+          NodePath.join(REPO_ROOT, target),
+        );
+        console.log(`[wb-ascii-icons] copied ${target}`);
+      }
+    }
   }
   const nitroTextSvgPath = "apps/mobile-nitro/ios/ReactNitro/AppIcon.icon/Assets/text.svg";
   writeIcon(nitroTextSvgPath, Buffer.from(renderAsciiSvg(geometry, 128, 0)));
@@ -439,4 +458,9 @@ function main() {
   }
 }
 
-main();
+if (
+  process.argv[1] &&
+  NodePath.resolve(process.argv[1]) === NodeURL.fileURLToPath(import.meta.url)
+) {
+  main();
+}
