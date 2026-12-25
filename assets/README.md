@@ -1,5 +1,7 @@
 # Brand icons
 
+> **Cookie Code fork:** 图标由 `node scripts/wb-ascii-icons.mjs` 从 `assets/ascii/cookie-mark.svg` 生成（纯 Node，无外部依赖）。不要运行上游的 `vp run icons:export`，也不要手改生成出的 PNG / ICO。下方 Icon Composer 说明仅保留作上游参考。
+
 The three Icon Composer projects are the source of truth for full application icons:
 
 - `dev/app-icon.icon`
