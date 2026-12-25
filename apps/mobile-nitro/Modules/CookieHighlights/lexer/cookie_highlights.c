@@ -1,1 +1,1 @@
-../../../../mobile/modules/t3-highlights/cpp/t3_highlights.c
+../../../../mobile/modules/cookie-highlights/cpp/cookie_highlights.c

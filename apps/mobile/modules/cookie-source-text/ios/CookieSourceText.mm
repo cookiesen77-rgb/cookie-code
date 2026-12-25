@@ -117,7 +117,7 @@ CookieSourceTextOutsideTapCoordinatorForWindow(UIWindow *window) {
   return coordinator;
 }
 
-@interface CookieSourceText () <RCTT3SourceTextViewProtocol, UITextViewDelegate,
+@interface CookieSourceText () <RCTCookieSourceTextViewProtocol, UITextViewDelegate,
                             CookieSourceTextOutsideTapTarget>
 @end
 

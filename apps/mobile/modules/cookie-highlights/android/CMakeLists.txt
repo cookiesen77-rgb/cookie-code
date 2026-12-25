@@ -11,7 +11,7 @@ add_library(
   src/main/cpp/cpp-adapter.cpp
   "${COOKIE_CODE_HIGHLIGHTS_ROOT}/cpp/HybridCookieHighlights.cpp"
   "${COOKIE_CODE_HIGHLIGHTS_ROOT}/cpp/Utf16ToUtf8.cpp"
-  "${COOKIE_CODE_HIGHLIGHTS_ROOT}/cpp/cookie__highlights.c"
+  "${COOKIE_CODE_HIGHLIGHTS_ROOT}/cpp/cookie_highlights.c"
   "${COOKIE_CODE_HIGHLIGHTS_ROOT}/Vendor/highlights/highlights.c"
   "${COOKIE_CODE_HIGHLIGHTS_ROOT}/Vendor/wasm2c/wasm-rt-impl.c"
   "${COOKIE_CODE_HIGHLIGHTS_ROOT}/Vendor/wasm2c/wasm-rt-mem-impl.c"

@@ -231,7 +231,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
         {refill > 0 ? (
           <Box contentAlignment="centerEnd" modifiers={[fillMaxSize()]}>
             <Image
-              source={{ uri: "cookie__widget_hatch" }}
+              source={{ uri: "cookie_widget_hatch" }}
               tint={color}
               alpha={0.22}
               contentScale="fillBounds"

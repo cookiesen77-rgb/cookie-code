@@ -6,7 +6,7 @@
 
 using namespace facebook::react;
 
-@interface CookieSourceTextRun () <RCTT3SourceTextRunViewProtocol>
+@interface CookieSourceTextRun () <RCTCookieSourceTextRunViewProtocol>
 
 @end
 

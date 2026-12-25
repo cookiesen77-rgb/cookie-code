@@ -3,14 +3,14 @@
 #include <mutex>
 #include <string>
 
-#include "cookie__highlights.h"
+#include "cookie_highlights.h"
 
 namespace margelo::nitro::app::cookiehighlights {
 std::mutex& cookieHighlightsLexerMutex();
 }
 
 extern "C" JNIEXPORT jintArray JNICALL
-Java_com_margelo_nitro_app_cookiehighlights_COOKIE_CODE_HighlightsNative_nativeTokenize(
+Java_com_margelo_nitro_app_cookiehighlights_CookieHighlightsNative_nativeTokenize(
     JNIEnv* env, jclass /*clazz*/, jbyteArray utf8Source, jint languageId) {
   if (utf8Source == nullptr || languageId <= 0 || languageId > UINT8_MAX) {
     return nullptr;

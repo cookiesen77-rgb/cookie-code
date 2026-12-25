@@ -338,7 +338,7 @@ class CookieWorkspaceNavigationView(
             },
           ) {
             Icon(
-              painterResource(R.drawable.cookie__menu),
+              painterResource(R.drawable.cookie_menu),
               contentDescription = null,
               tint = Color(unselectedColor),
             )
@@ -381,7 +381,7 @@ class CookieWorkspaceNavigationView(
         Modifier.padding(start = (FAB_SIZE - ICON_SIZE) / 2).clipToBounds(),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        Icon(painterResource(R.drawable.cookie__new_thread), contentDescription = null)
+        Icon(painterResource(R.drawable.cookie_new_thread), contentDescription = null)
         Text(
           newThreadTitle,
           Modifier.padding(start = 12.dp).alpha(labelAlpha(fraction)).clearAndSetSemantics {},
@@ -446,12 +446,12 @@ class CookieWorkspaceNavigationView(
   @Composable
   private fun tabIconPainter(tab: String) = painterResource(
     when (tab) {
-      "threads" -> R.drawable.cookie__chats
-      "pullRequests" -> R.drawable.cookie__pull_requests
-      "issues" -> R.drawable.cookie__issues
-      "workflows" -> R.drawable.cookie__workflows
-      "usage" -> R.drawable.cookie__usage
-      else -> R.drawable.cookie__settings
+      "threads" -> R.drawable.cookie_chats
+      "pullRequests" -> R.drawable.cookie_pull_requests
+      "issues" -> R.drawable.cookie_issues
+      "workflows" -> R.drawable.cookie_workflows
+      "usage" -> R.drawable.cookie_usage
+      else -> R.drawable.cookie_settings
     }
   )
 

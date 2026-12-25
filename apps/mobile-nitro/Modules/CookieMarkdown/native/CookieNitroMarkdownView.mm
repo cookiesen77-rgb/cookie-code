@@ -104,7 +104,7 @@ static NSString *CookieIconPath(id name)
 #ifdef SWIFTPM_MODULE_BUNDLE
     NSBundle *bundle = SWIFTPM_MODULE_BUNDLE;
 #else
-    NSString *path = [NSBundle.mainBundle pathForResource:@"CookieMarkdown_COOKIE_CODE_MarkdownCore" ofType:@"bundle"];
+    NSString *path = [NSBundle.mainBundle pathForResource:@"CookieMarkdown_CookieMarkdownCore" ofType:@"bundle"];
     NSBundle *bundle = path != nil ? [NSBundle bundleWithPath:path] : NSBundle.mainBundle;
 #endif
     root = [bundle.resourcePath stringByAppendingPathComponent:@"icons"];

@@ -62,7 +62,7 @@ let package = Package(
       name: "\(name)Lexer",
       path: "lexer",
       exclude: ["Vendor/simde/LICENSE", "Vendor/wasm2c/LICENSE"],
-      sources: ["cookie__highlights.c", "Vendor/highlights/highlights.c", "Vendor/wasm2c/wasm-rt-impl.c", "Vendor/wasm2c/wasm-rt-mem-impl.c"],
+      sources: ["cookie_highlights.c", "Vendor/highlights/highlights.c", "Vendor/wasm2c/wasm-rt-impl.c", "Vendor/wasm2c/wasm-rt-mem-impl.c"],
       publicHeadersPath: "include",
       cSettings: lexerSettings
     ),

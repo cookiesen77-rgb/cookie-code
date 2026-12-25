@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <mutex>
 
-#include "cookie__highlights.h"
+#include "cookie_highlights.h"
 
 namespace margelo::nitro::cookiehighlights {
 

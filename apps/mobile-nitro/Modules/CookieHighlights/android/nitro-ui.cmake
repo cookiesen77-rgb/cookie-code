@@ -1,7 +1,7 @@
 set(CookieH_LEXER "${CMAKE_CURRENT_LIST_DIR}/../lexer")
 
 add_library(CookieHighlightsLexer STATIC
-  "${CookieH_LEXER}/cookie__highlights.c"
+  "${CookieH_LEXER}/cookie_highlights.c"
   "${CookieH_LEXER}/Vendor/highlights/highlights.c"
   "${CookieH_LEXER}/Vendor/wasm2c/wasm-rt-impl.c"
   "${CookieH_LEXER}/Vendor/wasm2c/wasm-rt-mem-impl.c"

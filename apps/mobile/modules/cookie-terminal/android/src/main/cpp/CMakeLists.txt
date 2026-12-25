@@ -9,7 +9,7 @@ set_target_properties(
              "${CMAKE_CURRENT_SOURCE_DIR}/../jniLibs/${ANDROID_ABI}/libghostty-vt.so"
 )
 
-add_library(cookieterminal SHARED cookie__terminal_jni.cpp)
+add_library(cookieterminal SHARED cookie_terminal_jni.cpp)
 
 target_include_directories(
   cookieterminal
