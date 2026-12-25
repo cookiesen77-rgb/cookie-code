@@ -2,7 +2,7 @@
 
 # Cookie Code fork 规矩
 
-本仓库是 `pingdotgg/t3code` 的个人 fork，产品名 **Cookie Code**。上面导入的 `AGENTS.md` 是上游工程约定，**仍然全部适用，先读它**；本节只写 fork 专属、且优先于上游的规则。设计草案见仓库外 `../docs/cookie-code-v1.md`。
+本仓库是 `pingdotgg/t3code` 的个人 fork，产品名 **Cookie Code**。上面导入的 `AGENTS.md` 是上游工程约定，**仍然全部适用，先读它**；本节只写 fork 专属、且优先于上游的规则。
 
 ## 分支与同步
 
@@ -23,7 +23,7 @@
 - 数据目录默认 `~/.cookie-code`，**绝不读写 `~/.t3`**（那是原版 T3 的在用数据）。dev 状态也落在 `~/.cookie-code` 或 worktree 自己的 `.t3/` 下。
 - 环境变量：`COOKIE_CODE_HOME` 优先于 `T3CODE_HOME`；`COOKIE_CODE_PORT` 优先于 `T3CODE_PORT`。解析统一走 `@t3tools/wb-core/home`，不在各处手写。
 - 默认端口 4773（原版 3773）；桌面 appId / bundle id 用 `com.cookiecode.*`；Chromium userData 用 `cookie-code*`。
-- 遥测与自动更新默认关死：不上报任何 ingest，不接任何更新源。
+- 遥测默认关死：不上报任何 ingest；自动更新只从本仓库 GitHub releases 拉取，不接上游更新源。
 
 ## 品牌资源
 
