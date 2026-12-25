@@ -7,14 +7,14 @@ A Cookie Connect connection passes through four stages:
 3. **The host's tunnel** (`cloudflared`) forwards the request to the host.
 4. **Cookie Code on the host** answers.
 
-When a connection fails, open **Settings → Environments**, select the environment, and choose **Details**—the first failed stage identifies the cause below. On the host itself, run `Cookie Connect status` or check **Settings → Sharing & access**.
+When a connection fails, open **Settings → Environments**, select the environment, and choose **Details**—the first failed stage identifies the cause below. On the host itself, run `cookie-code connect status` or check **Settings → Sharing & access**.
 
 ## The host's tunnel is offline
 
 Cookie Connect could not reach the host's tunnel (host is asleep/offline, Cookie Code isn't running, or outbound port 7844 is blocked).
 
 1. Confirm the host is awake and running Cookie Code.
-2. Run `Cookie Connect status` on the host.
+2. Run `cookie-code connect status` on the host.
 3. If the host was offline for 7+ days on an older version, start and update Cookie Code on the host to recreate its tunnel.
 
 ## Port 7844 is blocked on the host
@@ -28,7 +28,7 @@ Cookie Connect could not reach the host's tunnel (host is asleep/offline, Cookie
 
 The tunnel is up, but Cookie Code didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `COOKIE_CODE_HOST` bound only a non-loopback IP).
 
-Restart Cookie Code on the host (`cookie-code service restart` for a background service) and run `Cookie Connect status`.
+Restart Cookie Code on the host (`cookie-code service restart` for a background service) and run `cookie-code connect status`.
 
 ## Cookie Code on the host returned an error
 
@@ -42,9 +42,9 @@ The host answered but couldn't complete the request. A full disk on the host is 
 
 The host's Cookie Connect address failed DNS, TLS, connection, or timed out.
 
-1. Confirm the host is online and run `Cookie Connect status`.
+1. Confirm the host is online and run `cookie-code connect status`.
 2. If only the host fails, check DNS/VPN/proxy (stale DNS caches clear in ~30 minutes).
-3. If the address no longer points to this host, re-link it: toggle **Cookie Connect** off and on in **Settings → Sharing & access**, or run `Cookie Connect link` and restart the server.
+3. If the address no longer points to this host, re-link it: toggle **Cookie Connect** off and on in **Settings → Sharing & access**, or run `cookie-code connect link` and restart the server.
 
 ## This device can't reach Cookie Connect
 
@@ -56,8 +56,8 @@ The issue is on the client device's network:
 
 ## Sign-in, account, or link problems
 
-- **Different account**: Sign in to the same Cookie Connect account on both sides (on host: `Cookie Connect logout && Cookie Connect`).
-- **Cookie Connect disabled on host**: Turn on **Settings → Sharing & access → Cookie Connect** or run `Cookie Connect`.
+- **Different account**: Sign in to the same Cookie Connect account on both sides (on host: `cookie-code connect logout && cookie-code connect`).
+- **Cookie Connect disabled on host**: Turn on **Settings → Sharing & access → Cookie Connect** or run `cookie-code connect`.
 - **Link not yet applied**: Restart Cookie Code on the host (`cookie-code service restart` or restart desktop app).
 - **Expired session**: Sign out of Cookie Connect and sign back in.
 - **Waiting for device approval**: Approve the displayed code from an existing device or run `cookie-code auth connect-device approve <code>` on the host ([Approve new devices](./remote-access.md#approve-new-devices)).
@@ -76,7 +76,7 @@ Update Cookie Code on the host machine ([Updating Cookie Code](./updating.md)).
 | Error                                            | Fix                                                                                                                           |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | `environment_link_limit_exceeded` / tunnel limit | Deregister an unused host or link a paid Cookie Chat account, then restart the host.                                          |
-| `auth_invalid` / `invalid_bearer`                | Run `Cookie Connect login` (or `Cookie Connect logout && Cookie Connect`), then restart the server.                           |
+| `auth_invalid` / `invalid_bearer`                | Run `cookie-code connect login` (or `cookie-code connect logout && cookie-code connect`), then restart the server.            |
 | Expired or invalid link proof                    | Sync system clock, update Cookie Code, and restart.                                                                           |
 | HTTP 403 (unrecognized)                          | If device approval is on, update the client and approve it; otherwise check proxies/firewalls and save any Cloudflare Ray ID. |
 | HTTP 408, 429, or 5xx                            | Temporary—wait a few minutes for automatic retry.                                                                             |
@@ -88,6 +88,6 @@ After fixing a permanent error, restart the host (`cookie-code service restart` 
 Open an issue on [GitHub](https://github.com/cookiesen77-rgb/cookie-code/issues) with:
 
 - **Copy diagnostics** from the environment's **Details**
-- Output of `Cookie Connect status` on the host
+- Output of `cookie-code connect status` on the host
 - Trace ID (if shown)
 - `~/.cookie-code/userdata/logs/relay-client.ndjson` (tunnel tokens are already stripped)

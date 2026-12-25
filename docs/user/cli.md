@@ -12,7 +12,7 @@ See [Install Cookie Code](./install.md#command-line) for installation (`curl -fs
 | `cookie-code serve`                        | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                         |
 | `cookie-code app [path]`                   | Open a directory as a project/thread in the running desktop app.                                                                     |
 | `cookie-code up`                           | Interactive setup for remote access (Cookie Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
-| `Cookie Connect`                           | Manage Cookie Connect (`Cookie Connect`, `--for <email>`, `request`, `status`, `login`, `logout`, `link`, `unlink`).                 |
+| `cookie-code connect`                      | Manage Cookie Connect (`cookie-code connect`, `--for <email>`, `request`, `status`, `login`, `logout`, `link`, `unlink`).            |
 | `cookie-code status`                       | Show how other devices can reach this host (`--json`).                                                                               |
 | `cookie-code pair`                         | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                                        |
 

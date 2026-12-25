@@ -23,7 +23,7 @@ Nothing. You pay your own model/agent providers. Cookie Connect is free for up t
 
 ## Can I fork or redistribute Cookie Code?
 
-Yes, for the source code. The [MIT License](https://github.com/cookiesen77-rgb/cookie-code/blob/main/LICENSE) covers source code only—not Cookie Code's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Cookie Code See [TRADEMARK.md](https://github.com/cookiesen77-rgb/cookie-code/blob/main/TRADEMARK.md).
+Yes, for the source code. The [MIT License](https://github.com/cookiesen77-rgb/cookie-code/blob/main/LICENSE) covers source code only—not the names, wordmarks, logos, or icons of Cookie Code or the upstream project it is forked from. Any public fork or build must use its own branding and clearly state that it is unofficial. See [TRADEMARK.md](https://github.com/cookiesen77-rgb/cookie-code/blob/main/TRADEMARK.md).
 
 ## Can I connect more than 3 machines with Cookie Connect?
 

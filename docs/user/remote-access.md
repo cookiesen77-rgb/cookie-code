@@ -7,7 +7,7 @@ Drive Cookie Code from your phone, browser (`app.pvvvv.cc`), or another desktop 
 Cookie Connect links your host to your other devices without router port-forwarding. When a device can reach the host over your LAN or Tailscale, the desktop and mobile apps connect directly instead, which is faster and allows attachments up to 2 GB. This needs no setup. On Windows, allow Cookie Code when Windows Firewall asks.
 
 - **Desktop host**: Open **Settings → Sharing & access**, sign in, and turn on **Cookie Connect** (note: closing the desktop app's last window stops its local server—use the [background service](./background-service.md) for unattended access).
-- **CLI / headless host**: Run `cookie-code up` (or `Cookie Connect` / `cookie-code up --connect --lan --yes` for non-interactive scripts) and complete the printed sign-in link on any device. Check status with `cookie-code status [--json]`.
+- **CLI / headless host**: Run `cookie-code up` (or `cookie-code connect` / `cookie-code up --connect --lan --yes` for non-interactive scripts) and complete the printed sign-in link on any device. Check status with `cookie-code status [--json]`.
 - **Other devices**: Sign in to the same Cookie Connect account. Every environment on the account is added and connects by itself. To leave one out on a device, switch it off or remove it in **Settings → Environments**. A removed environment stays removed on that device until you add it again or sign out.
 
 ### Add a machine without signing in on it
@@ -15,7 +15,7 @@ Cookie Connect links your host to your other devices without router port-forward
 On the machine you want to add, run this command with a verified email address on your Cookie account. Check the address carefully. Whoever owns it can approve the request and control this machine.
 
 ```sh
-Cookie Connect --for you@example.com
+cookie-code connect --for you@example.com
 ```
 
 Save the code the command prints. You can close the terminal. In the Cookie Code desktop app, click the Cookie Connect notification to review the request. The machine supplies its own name. Only select **Add machine** if the code matches the one you saved. The background service connects it automatically.
@@ -24,7 +24,7 @@ Closing the notification, selecting **Not now**, or rejecting a request mutes jo
 
 To review pending requests on any signed-in device, open your account menu → **Cookie Connect**. Requests last up to 7 days and can expire earlier if the list fills up. If your request disappears before you approve it, run the command again and compare the new code.
 
-Run `Cookie Connect request status` to check progress or `Cookie Connect request cancel` to withdraw the request. If setup fails after the machine uses your approval, run the command again and approve the new code.
+Run `cookie-code connect request status` to check progress or `cookie-code connect request cancel` to withdraw the request. If setup fails after the machine uses your approval, run the command again and approve the new code.
 
 ### Name your environments
 
@@ -149,7 +149,7 @@ The switches below, such as **Require approval** and the managed tunnel, change 
 Open a device to revoke it on every environment shown that lists it and that you can manage. **Sign out all other clients** signs out every client except this one, ends unused pairing links, and breaks the links other machines have to these environments. The app names any environment where a client may still have access, so you can try again there. Clients that only look alike stay separate sessions, because Cookie Code can't tell whether they are the same device. If a device you revoke is also listed as a separate client, revoke that one too.
 
 - **Scoped tokens**: Pass `--scope <scope>` (repeatable) to `cookie-code pair`, `cookie-code auth pairing create`, or `cookie-code auth session issue` to restrict permissions (e.g. `orchestration:read`, `source-control:write`, `filesystem:read`, `filesystem:write`, `terminal:operate`, `relay:configure`). Re-pair with a fresh link to change an existing client's scopes.
-- **Deregister from Cookie Connect**: Open your account menu → **Cookie Connect → Deregister** (or `Cookie Connect unlink` / `Cookie Connect logout` on CLI hosts). Idle tunnels are automatically cleaned up after 5–10 minutes offline and recreated on reconnect (hosts on older versions offline for 7+ days need an update first).
+- **Deregister from Cookie Connect**: Open your account menu → **Cookie Connect → Deregister** (or `cookie-code connect unlink` / `cookie-code connect logout` on CLI hosts). Idle tunnels are automatically cleaned up after 5–10 minutes offline and recreated on reconnect (hosts on older versions offline for 7+ days need an update first).
 - Treat pairing URLs and codes as passwords—never paste them into logs or screenshots.
 
 ## Desktop app as a remote only

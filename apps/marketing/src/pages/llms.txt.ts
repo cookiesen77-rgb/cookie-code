@@ -7,9 +7,9 @@ import { absoluteUrl, SITE_TAGLINE } from "../lib/seo";
 export const GET: APIRoute = () => {
   const body = `# Cookie Code
 
-> ${SITE_TAGLINE}. Cookie Code is free, MIT-licensed, and built by Cookie Code It runs Claude Code, Codex, Grok Build, Muse Code, OpenCode, Antigravity, and other coding agents from one desktop, web, and mobile app.
+> ${SITE_TAGLINE}. Cookie Code is free and MIT-licensed. It runs Claude Code, Codex, Grok Build, Muse Code, OpenCode, Antigravity, and other coding agents from one desktop, web, and mobile app.
 
-The only official websites are https://pvvvv.cc and the web app at https://app.pvvvv.cc. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the \`cookie-code\` package on npm (\`npx cookie-code@latest\`), the iOS App Store, and Google Play. Any other website that offers a Cookie Code download is not affiliated with Cookie Code
+The only official websites are https://pvvvv.cc and the web app at https://app.pvvvv.cc. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the \`cookie-code\` package on npm (\`npx cookie-code@latest\`), the iOS App Store, and Google Play. Any other website that offers a Cookie Code download is not official.
 
 ## Official links
 

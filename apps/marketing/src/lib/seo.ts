@@ -27,7 +27,7 @@ export const organizationJsonLd = (): JsonLd => ({
   name: "Cookie Code",
   url: SITE_ORIGIN,
   logo: absoluteUrl("/apple-touch-icon.png"),
-  sameAs: ["https://github.com/pingdotgg"],
+  sameAs: ["https://github.com/cookiesen77-rgb"],
 });
 
 export const websiteJsonLd = (): JsonLd => ({
