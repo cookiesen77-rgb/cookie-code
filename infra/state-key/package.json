@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/state-key",
+  "name": "@cookie-code/state-key",
   "private": true,
   "type": "module",
   "scripts": {

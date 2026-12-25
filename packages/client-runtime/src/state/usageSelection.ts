@@ -1,13 +1,17 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
   type UsageAccessRequest,
   type UsageBucket,
   type UsageProviderKind,
   type UsageSummary,
-} from "@t3tools/contracts/usage";
+} from "@cookie-code/contracts/usage";
 import { withoutUsageProviders } from "./usage.ts";
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@t3tools/shared/usageMerge";
+import {
+  mergeUsage,
+  type EnvironmentUsage,
+  type MergedUsage,
+} from "@cookie-code/shared/usageMerge";
 
 /** One environment's answer for a usage window, as a usage page lists it. */
 export interface EnvironmentUsageStatus {

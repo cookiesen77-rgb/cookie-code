@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Cookie Mobile"
+  short_description: "Test iOS and Android in Cookie's Device panel"
+  default_prompt: "Use $test-cookie-mobile to verify the affected native mobile flow through Cookie's Device panel and AgentDevice."

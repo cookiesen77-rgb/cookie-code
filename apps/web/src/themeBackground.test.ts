@@ -1,9 +1,9 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const query = vi.hoisted(() => vi.fn());
 vi.mock(
-  import("@t3tools/client-runtime/state/runtime"),
+  import("@cookie-code/client-runtime/state/runtime"),
   () =>
     ({
       executeAtomQuery: query,

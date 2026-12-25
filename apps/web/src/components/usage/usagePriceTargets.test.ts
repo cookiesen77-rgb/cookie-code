@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { writeUsagePrices, type UsagePriceTarget } from "./usagePriceTargets";

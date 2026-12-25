@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+import type { AuthMcpClientAccess } from "@cookie-code/contracts/auth";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@cookie-code/contracts/environment";
+import { EnvironmentHttpApi } from "@cookie-code/contracts/environmentHttp";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -94,12 +94,12 @@ export const servePeer = <E, R, E2 = never, R2 = never>(
       getEnvironmentId: Ref.get(descriptor).pipe(Effect.map((current) => current.environmentId)),
       getDescriptor: Ref.get(descriptor),
     });
-    const authContext = yield* Layer.build(layerEnvironmentAuth("t3-peer-link-peer-"));
+    const authContext = yield* Layer.build(layerEnvironmentAuth("cookie-peer-link-peer-"));
     const layerRecordBearers = HttpRouter.middleware(
       (httpEffect) =>
         Effect.gen(function* () {
           const request = yield* HttpServerRequest.HttpServerRequest;
-          if (request.url.startsWith("/.well-known/t3/environment")) {
+          if (request.url.startsWith("/.well-known/cookie-code/environment")) {
             yield* Ref.update(probes, (count) => count + 1);
             if (yield* Ref.get(asleep)) {
               yield* Queue.offer(unanswered, undefined);
@@ -166,7 +166,7 @@ export const servePeer = <E, R, E2 = never, R2 = never>(
         .listSessions()
         .pipe(
           Effect.map((sessions) =>
-            sessions.filter((session) => session.client.label?.startsWith("T3 Code · ")),
+            sessions.filter((session) => session.client.label?.startsWith("Cookie Code · ")),
           ),
         ),
     };
@@ -202,7 +202,7 @@ export const layerLinkingEnvironment = <E = never>(
         getDescriptor: Effect.succeed(descriptor),
       }),
     ),
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-peer-link-here-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "cookie-peer-link-here-" })),
     Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
     Layer.fresh,
   );

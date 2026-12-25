@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 import { type FileTabMode, useRightPanelStore } from "~/rightPanelStore";
 import {
   DownloadIcon,
@@ -16,13 +16,13 @@ import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { Button } from "~/components/ui/button";
 import { Spinner } from "~/components/ui/spinner";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { EditorId } from "@t3tools/contracts/editor";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import { filePreviewDelimiter } from "@t3tools/shared/delimitedPreview";
+import type { AssetResource } from "@cookie-code/contracts/assets";
+import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type { EditorId } from "@cookie-code/contracts/editor";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@cookie-code/contracts/keybindings";
+import { filePreviewDelimiter } from "@cookie-code/shared/delimitedPreview";
 import {
   isWorkspaceAudioPreviewPath,
   isWorkspaceImagePreviewPath,
@@ -30,7 +30,7 @@ import {
   isWorkspaceVideoPreviewPath,
   officePreviewKind,
   binaryPreviewKind,
-} from "@t3tools/shared/filePreview";
+} from "@cookie-code/shared/filePreview";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import {
@@ -54,8 +54,8 @@ import { useFilesystemReadAccess } from "~/state/filesystem";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
+} from "@cookie-code/client-runtime/state/runtime";
+import { mediaFileReference } from "@cookie-code/client-runtime/media-reference";
 import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import {
@@ -92,8 +92,8 @@ import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 import { cn } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
 import type { ChatFileAttachment } from "~/types";
-import { isHostPath } from "@t3tools/shared/path";
-import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
+import { isHostPath } from "@cookie-code/shared/path";
+import { resolvePathLinkTarget } from "@cookie-code/shared/fileLinks";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
@@ -172,14 +172,14 @@ import {
   shouldShowFileExplorer,
   workspaceAssetResource,
 } from "./filePreviewMode";
-import { setMarkdownTaskChecked } from "@t3tools/shared/markdownTaskEdits";
+import { setMarkdownTaskChecked } from "@cookie-code/shared/markdownTaskEdits";
 import {
   changeFileSaveSession,
   dropFileDraft,
   saveOverChangedFile,
   useFileSaveSession,
 } from "./fileSaveSessions";
-import { revisionedQuery } from "@t3tools/client-runtime/state/revisionedQuery";
+import { revisionedQuery } from "@cookie-code/client-runtime/state/revisionedQuery";
 import {
   getOptimisticProjectFileQueryData,
   getProjectFileContents,
@@ -226,9 +226,9 @@ const MermaidFilePreview = lazy(() =>
   import("./MermaidFilePreview").then((module) => ({ default: module.MermaidFilePreview })),
 );
 
-const FILE_EXPLORER_STORAGE_KEY = "t3code.fileExplorerOpen";
-const RENDER_BROWSER_FILE_STORAGE_KEY = "t3code.renderBrowserFile";
-const RENDER_TABLE_STORAGE_KEY = "t3code.renderTable";
+const FILE_EXPLORER_STORAGE_KEY = "cookie-code.fileExplorerOpen";
+const RENDER_BROWSER_FILE_STORAGE_KEY = "cookie-code.renderBrowserFile";
+const RENDER_TABLE_STORAGE_KEY = "cookie-code.renderTable";
 type FilePostRender = <LAnnotation>(
   fileContainer: HTMLElement,
   instance: FileInstance<LAnnotation, undefined>,
@@ -406,7 +406,7 @@ export function WorkspaceBrowserPreview(props: {
       void refreshAssetUrl().catch(() => undefined);
     }
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- mints a fresh URL shortly before the loaded page's grant expires
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- mints a fresh URL shortly before the loaded page's grant expires
   useEffect(() => {
     if (frame === null) return;
     const timer = setTimeout(() => renewGrant(frame.url), frame.renewAt - Date.now());
@@ -1306,7 +1306,7 @@ function EditableFileSurface({
   const hasOpenCommentForm = lineAnnotations.some((annotation) =>
     annotation.metadata.entries.some((entry) => entry.kind === "draft"),
   );
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- installs selection dismissal listeners on the editor surface DOM node
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- installs selection dismissal listeners on the editor surface DOM node
   useEffect(() => {
     const root = surfaceRef.current;
     if (!root) return;
@@ -1722,7 +1722,7 @@ function FilePreviewPanelContent({
   const isMarkdown = previewPath ? isMarkdownPreviewFile(previewPath) : false;
   const isMermaid = previewPath !== null && /\.(mmd|mermaid)$/i.test(previewPath);
   const [renderMermaidPreferred, setRenderMermaidPreferred] = useLocalStorage(
-    "t3code.renderMermaid",
+    "cookie-code.renderMermaid",
     true,
     Schema.Boolean,
   );
@@ -1908,7 +1908,7 @@ function FilePreviewPanelContent({
       : NO_FILE_REVISION_ATOM,
   );
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- scrolls the breadcrumb DOM so the deepest and current crumbs are in view after commit and when it narrows
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- scrolls the breadcrumb DOM so the deepest and current crumbs are in view after commit and when it narrows
   useEffect(() => {
     const breadcrumbs = breadcrumbRef.current;
     if (!breadcrumbs) return;

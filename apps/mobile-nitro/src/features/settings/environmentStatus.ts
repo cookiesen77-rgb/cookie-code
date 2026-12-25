@@ -8,12 +8,12 @@ import {
   type EnvironmentPresentation,
   hasRelayRoute,
   presentConnectionDiagnosis,
-} from "@t3tools/client-runtime/connection";
-import type { SupervisorConnectionState } from "@t3tools/client-runtime/connection";
+} from "@cookie-code/client-runtime/connection";
+import type { SupervisorConnectionState } from "@cookie-code/client-runtime/connection";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { cookiePlatform } from "../../platform/native.ts";
 
 import type { Theme } from "../../ui/theme.ts";
 
@@ -69,7 +69,7 @@ export function connectionDiagnosis(
       hostLabel: presentation.entry.target.label,
       state,
       via: relayOnly ? "relay" : "direct",
-      clientVersion: t3Platform().appVersion(),
+      clientVersion: cookiePlatform().appVersion(),
       serverVersion: presentation.serverConfig?.environment.serverVersion,
     },
     resolve,

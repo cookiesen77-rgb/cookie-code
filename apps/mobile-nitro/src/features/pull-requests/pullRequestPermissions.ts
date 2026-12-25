@@ -4,17 +4,17 @@ import {
   canEditPullRequestComment,
   canEditPullRequestMaintainerEdits,
   canResolvePullRequestThread,
-} from "@t3tools/client-runtime/pull-request-editing";
+} from "@cookie-code/client-runtime/pull-request-editing";
 import {
   canReactPullRequestComment,
   canReactPullRequestDescription,
-} from "@t3tools/client-runtime/pull-request-reactions";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/client-runtime/pull-request-reactions";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import type {
   PullRequestComment,
   PullRequestDetail,
   PullRequestReviewThread,
-} from "@t3tools/contracts/pullRequest";
+} from "@cookie-code/contracts/pullRequest";
 
 import { useMemo } from "react";
 

@@ -1,14 +1,14 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { ClaudeSettings, CodexSettings } from "@t3tools/contracts/settings";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { ClaudeSettings, CodexSettings } from "@cookie-code/contracts/settings";
 import {
   AcpProviderCapabilities,
   makeAcpAdapter,
   type AcpAdapterFlavor,
-} from "@t3tools/provider-acp/server/adapter";
-import { AcpScript, makeAcpContractDriver } from "@t3tools/provider-acp/testing";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as AdapterContract from "@t3tools/provider-testing/adapterContract";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
+} from "@cookie-code/provider-acp/server/adapter";
+import { AcpScript, makeAcpContractDriver } from "@cookie-code/provider-acp/testing";
+import * as IdAllocator from "@cookie-code/provider-core/server/IdAllocator";
+import * as AdapterContract from "@cookie-code/provider-testing/adapterContract";
+import { resolveSelfInvocation } from "@cookie-code/shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -93,7 +93,7 @@ const makeTestClaudeAdapter = (queryOptions: FakeClaudeQueryOptions = {}) =>
     const random = yield* SecureRandom.SecureRandom;
     const idAllocator = yield* IdAllocator.IdAllocatorV2;
     const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "t3-claude-contract-att-",
+      prefix: "cookie-claude-contract-att-",
     });
     const fake = yield* makeFakeClaudeQueryRunner(queryOptions);
     const adapter = yield* ClaudeAdapter.makeClaudeAdapter({
@@ -198,7 +198,7 @@ const DEFAULT_CODEX_SETTINGS = Schema.decodeSync(CodexSettings)({});
 
 const codexExtraLayer = Layer.mergeAll(
   PortScanner.layerTest,
-  ServerConfig.layerTest(process.cwd(), { prefix: "t3-codex-contract-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "cookie-codex-contract-" }),
 );
 
 const makeTestCodexAdapter = (clientOptions: FakeCodexClientOptions = {}) =>

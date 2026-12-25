@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CookieVoiceTranscriptionModule"],
+    "podspecPath": "ios/CookieVoiceTranscription.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.cookievoicetranscription.CookieVoiceTranscriptionModule"]
+  }
+}

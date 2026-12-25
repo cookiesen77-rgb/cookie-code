@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "cookiemarkdown"],
+  "apple": {
+    "moduleName": "CookieMarkdown"
+  },
+  "android": {
+    "namespace": ["app", "cookiemarkdown"],
+    "cxxLibName": "CookieMarkdown"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/vendor"]
+}

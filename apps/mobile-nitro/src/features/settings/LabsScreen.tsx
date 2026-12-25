@@ -1,11 +1,11 @@
-import { backgroundCompactionDescription } from "@t3tools/client-runtime/contract-labels";
+import { backgroundCompactionDescription } from "@cookie-code/client-runtime/contract-labels";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentServerConfig } from "@t3tools/client-runtime/connection";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+import type { EnvironmentServerConfig } from "@cookie-code/client-runtime/connection";
+import { runAtomCommand } from "@cookie-code/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { isManagedSettingPath } from "@cookie-code/contracts/managedPolicy";
+import type { ServerSettingsPatch } from "@cookie-code/contracts/settings";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 import { Text, View } from "nitro-ui-renderer";
@@ -128,7 +128,7 @@ export function LabsScreen() {
           title={m(msg`Beta: ${{ feature: m(msg("Fast worktree checkout")) }}`)}
           footer={m(
             msg(
-              "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+              "On a Mac, clone new worktrees from a checkout cached in the Cookie home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
             ),
           )}
         >

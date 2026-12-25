@@ -9,22 +9,22 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { TextGenerationError } from "@t3tools/contracts/git";
-import type { ClaudeSettings } from "@t3tools/contracts/settings";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
-import { deepMerge } from "@t3tools/shared/Struct";
+import { TextGenerationError } from "@cookie-code/contracts/git";
+import type { ClaudeSettings } from "@cookie-code/contracts/settings";
+import { imageMimeTypeFromBytes } from "@cookie-code/shared/image";
+import { resolveSpawnCommand } from "@cookie-code/shared/shell";
+import { deepMerge } from "@cookie-code/shared/Struct";
 
-import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@cookie-code/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@t3tools/provider-core/server/textGenerationUtils";
+} from "@cookie-code/provider-core/server/textGenerationUtils";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
-} from "@t3tools/shared/model";
+} from "@cookie-code/shared/model";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
   type ClaudeModelCatalog,
@@ -305,7 +305,7 @@ export const makeClaudeTextGeneration = Effect.fn("makeClaudeTextGeneration")(fu
     // The user's settings can hold credentials; a file keeps them out of the process list.
     const settingsArgument = investigate
       ? yield* fileSystem
-          .makeTempFileScoped({ prefix: "t3code-claude-settings-", suffix: ".json" })
+          .makeTempFileScoped({ prefix: "cookie-code-claude-settings-", suffix: ".json" })
           .pipe(
             Effect.tap((filePath) => fileSystem.writeFileString(filePath, settingsJson)),
             Effect.mapError((cause) =>

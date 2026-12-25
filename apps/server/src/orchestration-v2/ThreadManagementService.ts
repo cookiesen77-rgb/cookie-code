@@ -9,13 +9,13 @@ import {
   type ProviderSessionId,
   type ScheduledTaskId,
   type TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { canonicalJsonDigest } from "@t3tools/contracts/canonicalDigest";
+} from "@cookie-code/contracts/baseSchemas";
+import { canonicalJsonDigest } from "@cookie-code/contracts/canonicalDigest";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/chatAttachment";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   type OrchestrationV2SearchThreadInput,
   type OrchestrationV2SearchThreadResult,
@@ -42,9 +42,9 @@ import {
   isOrchestrationV2WorkActive,
   OrchestrationV2StopWorkflowError,
   OrchestrationV2ForceStopThreadError,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { resolveProjectProviderInstanceEnabled } from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { resolveProjectProviderInstanceEnabled } from "@cookie-code/contracts/settings";
 import type {
   ActiveThreadListEntry,
   ProjectionRecordField,
@@ -55,11 +55,11 @@ import type {
 import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
-} from "@t3tools/provider-core/server/subagentProjection";
-import { derivePendingBackgroundWork } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { latestUnheldRun, runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
-import { threadTranscriptHeader } from "@t3tools/shared/threadTranscript";
-import { AgentScope } from "@t3tools/shared/AgentScope";
+} from "@cookie-code/provider-core/server/subagentProjection";
+import { derivePendingBackgroundWork } from "@cookie-code/shared/orchestrationV2PendingBackgroundWork";
+import { latestUnheldRun, runRanAfter } from "@cookie-code/shared/orchestrationV2ThreadError";
+import { threadTranscriptHeader } from "@cookie-code/shared/threadTranscript";
+import { AgentScope } from "@cookie-code/shared/AgentScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -99,7 +99,7 @@ import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { checkOutput, outputRequestProblem } from "./runOutput.ts";
-import { routineSpan } from "@t3tools/shared/observability";
+import { routineSpan } from "@cookie-code/shared/observability";
 
 /** The run without lost work of runs the wait is not for, which is only recorded on it. */
 function withOwnLostWork(
@@ -115,7 +115,7 @@ function withOwnLostWork(
       };
 }
 
-/** A wake for the provider's own background work, not one of T3 Code's notices. */
+/** A wake for the provider's own background work, not one of Cookie Code's notices. */
 function reportsBackgroundWork(
   message: Pick<OrchestrationV2ConversationMessage, "creationSource" | "notification">,
 ): boolean {
@@ -465,7 +465,7 @@ export class ThreadManagementBackgroundWaitError extends Schema.TaggedError<Thre
         return "Failed to update the awaited background work.";
       case "unmatched":
         if (this.unmatchedKind === "foreground_subagent") {
-          return "T3 recorded this wait, but it cannot wake you: Claude Code stops these tasks as soon as the subagent that started them ends its turn. If you are that subagent, do not end your turn yet. Wait for them within this turn, read their output, then report.";
+          return "Cookie recorded this wait, but it cannot wake you: Claude Code stops these tasks as soon as the subagent that started them ends its turn. If you are that subagent, do not end your turn yet. Wait for them within this turn, read their output, then report.";
         }
         return "None of these IDs is running background work on this thread, so this request registers no wait for them. If the task already finished, read its output now. Otherwise pass the task ID of a background command or Monitor you started. Subagent, Agent tool, and Workflow runs already keep the thread working until they finish, and delegate_task IDs don't go here either.";
     }
@@ -687,7 +687,7 @@ export interface ThreadManagementServiceShape {
 export class ThreadManagementService extends Context.Service<
   ThreadManagementService,
   ThreadManagementServiceShape
->()("t3/orchestration-v2/ThreadManagementService") {}
+>()("cookie-code/orchestration-v2/ThreadManagementService") {}
 
 export const ACTIVE_RUN_STATUSES = [
   "preparing",

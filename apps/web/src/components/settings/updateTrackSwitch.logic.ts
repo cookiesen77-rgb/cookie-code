@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 import type {
   DesktopBridge,
   DesktopUpdateChannel,
   DesktopUpdateState,
-} from "@t3tools/contracts/ipc";
-import { acceptsTrackSwitchRelease } from "@t3tools/shared/cliRelease";
+} from "@cookie-code/contracts/ipc";
+import { acceptsTrackSwitchRelease } from "@cookie-code/shared/cliRelease";
 import { mSource, getMessages, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

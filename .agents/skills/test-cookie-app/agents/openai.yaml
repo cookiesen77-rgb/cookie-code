@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cookie App Testing"
+  short_description: "Test web and desktop in Cookie's Browser panel"
+  default_prompt: "Use $test-cookie-app to verify the affected web or desktop flow through Cookie's Browser panel."

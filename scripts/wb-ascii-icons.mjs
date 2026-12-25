@@ -33,7 +33,7 @@ const VARIANTS = [
     label: "production",
     dir: "assets/prod",
     prefix: "black-",
-    webPrefix: "t3-black-web-",
+    webPrefix: "cookie-black-web-",
     publicIcons: false,
   },
   {
@@ -354,7 +354,7 @@ function main() {
     emitPng(`${variant.prefix}macos-1024.png`, 1024, 100);
     emitPng(`${variant.prefix}universal-1024.png`, 1024, 0);
     emitIco(
-      variant.label === "production" ? "t3-black-windows.ico" : `${variant.prefix}windows.ico`,
+      variant.label === "production" ? "cookie-black-windows.ico" : `${variant.prefix}windows.ico`,
     );
     emitIco(`${variant.webPrefix}favicon.ico`);
     emitPng(`${variant.webPrefix}favicon-16x16.png`, 16, 0);

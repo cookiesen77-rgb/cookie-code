@@ -2,7 +2,7 @@ import {
   ApplicationEventMetadata,
   ApplicationProjectEvent,
   type ApplicationStoredEvent,
-} from "@t3tools/contracts/applicationEvent";
+} from "@cookie-code/contracts/applicationEvent";
 import {
   CommandId,
   EventId,
@@ -11,16 +11,16 @@ import {
   ProjectId,
   ThreadId,
   TrimmedString,
-} from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/baseSchemas";
 import {
   isKnownOrchestrationV2EventType,
   OrchestrationV2DomainEventJson,
   OrchestrationV2StoredEvent,
   type OrchestrationV2DomainEvent,
-} from "@t3tools/contracts/orchestrationV2";
-import { StoredProjectIcon } from "@t3tools/contracts/project";
+} from "@cookie-code/contracts/orchestrationV2";
+import { StoredProjectIcon } from "@cookie-code/contracts/project";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@cookie-code/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
 import * as SqlSchema from "effect/sql/SqlSchema";
@@ -168,7 +168,7 @@ export class OrchestrationEventStore extends Context.Service<
       readonly filter?: (event: ApplicationStoredEvent) => boolean;
     }) => Stream.Stream<A, OrchestrationEventStoreError>;
   }
->()("t3/persistence/OrchestrationEventStore") {}
+>()("cookie-code/persistence/OrchestrationEventStore") {}
 
 const encodeProjectIcon = Schema.encodeSync(StoredProjectIcon);
 const decodeProjectEvent = Schema.decodeUnknownEffect(ApplicationProjectEvent);

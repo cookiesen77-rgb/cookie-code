@@ -2,62 +2,62 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   formatComposerModelMention,
   type ComposerModelMentionOccurrence,
-} from "@t3tools/client-runtime/composer-model-mentions";
+} from "@cookie-code/client-runtime/composer-model-mentions";
 import {
   type ComposerTriggerSnapshot,
   continueComposerTrigger,
   sameComposerTrigger,
-} from "@t3tools/client-runtime/composer-editor/trigger-continuation";
+} from "@cookie-code/client-runtime/composer-editor/trigger-continuation";
 import {
   isProviderSkillUserInvocable,
   providerSkillInstructions,
   resolveProviderSkillsForCwd,
-} from "@t3tools/client-runtime/providerSkills";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/providerSkills";
+import { executeAtomQuery } from "@cookie-code/client-runtime/state/runtime";
 import {
   type ActiveTurnComposerAction,
   composerRunsDraftLocally,
   FORK_UNAVAILABLE,
-} from "@t3tools/client-runtime/state/composer-dispatch";
+} from "@cookie-code/client-runtime/state/composer-dispatch";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@t3tools/client-runtime/state/thread-requests";
-import { isBackgroundWorkRefusal } from "@t3tools/client-runtime/state/thread-execution";
-import { parseCodexFeedbackCommand } from "@t3tools/client-runtime/state/threads";
+} from "@cookie-code/client-runtime/state/thread-requests";
+import { isBackgroundWorkRefusal } from "@cookie-code/client-runtime/state/thread-execution";
+import { parseCodexFeedbackCommand } from "@cookie-code/client-runtime/state/threads";
 import {
   pastedTextDisposition,
   replaceTextSelection,
   wouldTextPasteExceedLimit,
   PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES,
-} from "@t3tools/client-runtime/text-paste";
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+} from "@cookie-code/client-runtime/text-paste";
+import type { AssistantCitation } from "@cookie-code/contracts/assistantCitations";
+import { AuthOrchestrationOperateScope } from "@cookie-code/contracts/auth";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@t3tools/contracts/chatAttachment";
+} from "@cookie-code/contracts/chatAttachment";
 import type {
   ComposerContextRecord,
   OrchestrationMessageContext,
-} from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { OrchestrationV2PromptSuggestion } from "@t3tools/contracts/orchestrationV2";
+} from "@cookie-code/contracts/composerContext";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { OrchestrationV2PromptSuggestion } from "@cookie-code/contracts/orchestrationV2";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@t3tools/shared/assistantCitations";
+} from "@cookie-code/shared/assistantCitations";
 import {
   collectComposerContextReferences,
   isInsideMarkdownCode,
   restoreAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
+} from "@cookie-code/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   resolveComposerChipRange,
   type ComposerInlineToken,
-} from "@t3tools/shared/composerInlineTokens";
+} from "@cookie-code/shared/composerInlineTokens";
 import {
   type ComposerTrigger,
   isClearComposerCommand,
@@ -65,10 +65,10 @@ import {
   isTriggerAtPromptStart,
   parseSideChatCommand,
   replaceTextRange,
-} from "@t3tools/shared/composerTrigger";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { isUsageLimitsCommand } from "@t3tools/shared/usageLimits";
-import { trimMessageText } from "@t3tools/shared/model";
+} from "@cookie-code/shared/composerTrigger";
+import { voiceMessageDuration } from "@cookie-code/shared/speech";
+import { isUsageLimitsCommand } from "@cookie-code/shared/usageLimits";
+import { trimMessageText } from "@cookie-code/shared/model";
 import { msg } from "gt-i18n";
 import * as Cause from "effect/Cause";
 import * as Atom from "effect/reactivity/Atom";
@@ -179,7 +179,7 @@ import {
   pastedSecretReferenceFiles,
   pastedSecretsInEdit,
   secretRequestPrivacyNote,
-} from "@t3tools/client-runtime/secret-request";
+} from "@cookie-code/client-runtime/secret-request";
 import {
   assistantCitationDraftWithinLimit,
   goToCitedMessage,

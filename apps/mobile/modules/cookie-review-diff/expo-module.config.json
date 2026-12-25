@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CookieReviewDiffModule"],
+    "podspecPath": "CookieReviewDiffNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.cookiereviewdiff.CookieReviewDiffModule"]
+  }
+}

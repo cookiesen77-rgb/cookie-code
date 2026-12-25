@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { toggleUsageProvider } from "@t3tools/client-runtime/state/usage";
-import { usageProgress } from "@t3tools/client-runtime/state/usage-progress";
-import type { UsageAccessPrompt } from "@t3tools/client-runtime/state/usage-access";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { UsageProviderKind } from "@t3tools/contracts/usage";
+import { toggleUsageProvider } from "@cookie-code/client-runtime/state/usage";
+import { usageProgress } from "@cookie-code/client-runtime/state/usage-progress";
+import type { UsageAccessPrompt } from "@cookie-code/client-runtime/state/usage-access";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { UsageProviderKind } from "@cookie-code/contracts/usage";
 import {
   enumerateDays,
   enumerateHourStarts,
@@ -14,16 +14,16 @@ import {
   formatTokens,
   formatUsd,
   makeWindow,
-} from "@t3tools/shared/usageFormat";
-import { formatCacheSavings, usageSourceMessages } from "@t3tools/shared/usageFormatCopy";
-import { CHATGPT_USAGE_URL } from "@t3tools/shared/usageLimits";
-import { collectExternalUsageLinks } from "@t3tools/shared/usageLimitsCopy";
+} from "@cookie-code/shared/usageFormat";
+import { formatCacheSavings, usageSourceMessages } from "@cookie-code/shared/usageFormatCopy";
+import { CHATGPT_USAGE_URL } from "@cookie-code/shared/usageLimits";
+import { collectExternalUsageLinks } from "@cookie-code/shared/usageLimitsCopy";
 import {
   isModelCostUnknown,
   splitOutputTokens,
   type DailyTotals,
   type MergedUsage,
-} from "@t3tools/shared/usageMerge";
+} from "@cookie-code/shared/usageMerge";
 import { msg, part, plural, type Msg } from "gt-i18n";
 import {
   type ReactNode,

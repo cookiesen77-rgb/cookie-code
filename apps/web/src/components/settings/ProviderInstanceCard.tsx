@@ -1,5 +1,5 @@
-import { providerVersionState } from "@t3tools/client-runtime/provider-update";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { providerVersionState } from "@cookie-code/client-runtime/provider-update";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 import {
   ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER,
   type EnvironmentDraftRow,
@@ -13,7 +13,7 @@ import {
   reconcileEnvironmentDraft,
   seedEnvironmentDraft,
   withEnvironmentRowSecret,
-} from "@t3tools/client-runtime/provider-environment-variables";
+} from "@cookie-code/client-runtime/provider-environment-variables";
 import {
   isProviderSwitchFixed,
   managedInstanceLocks,
@@ -26,14 +26,14 @@ import {
   withProviderEnabled,
   withGenericProviderEnvironment,
   withProviderEnvironment,
-} from "@t3tools/client-runtime/provider-instance-settings";
-import { deriveProviderSettingsFields } from "@t3tools/client-runtime/provider-settings-form";
+} from "@cookie-code/client-runtime/provider-instance-settings";
+import { deriveProviderSettingsFields } from "@cookie-code/client-runtime/provider-settings-form";
 import {
   getProviderInstanceSummary,
   getProviderStatusKey,
   getProviderVersionLabel,
   providerAuthLabel,
-} from "@t3tools/client-runtime/provider-status";
+} from "@cookie-code/client-runtime/provider-status";
 import { Spinner } from "~/components/ui/spinner";
 
 import {
@@ -52,25 +52,25 @@ import {
 } from "lucide-react";
 import { Fragment, useState, type ReactElement, type ReactNode } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { AcpRegistryUrlAuthAction } from "@cookie-code/contracts/acpRegistry";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
 import {
   isProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceId,
   type ProviderDriverKind,
-} from "@t3tools/contracts/providerInstance";
-import type { SecretReference } from "@t3tools/contracts/secretReference";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { resolveProviderInstanceEnabled } from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/providerInstance";
+import type { SecretReference } from "@cookie-code/contracts/secretReference";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import { resolveProviderInstanceEnabled } from "@cookie-code/contracts/settings";
 
 import {
   readInstanceCustomModels,
   withCustomModels,
-} from "@t3tools/client-runtime/custom-model-editor";
-import { providerModelsForDisplay } from "@t3tools/client-runtime/provider-models";
-import type { CustomModelDefinition } from "@t3tools/shared/model";
+} from "@cookie-code/client-runtime/custom-model-editor";
+import { providerModelsForDisplay } from "@cookie-code/client-runtime/provider-models";
+import type { CustomModelDefinition } from "@cookie-code/shared/model";
 import { cn } from "../../lib/utils";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useStableCallback } from "../../hooks/useStableCallback";
@@ -87,7 +87,7 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 import type {
   ProviderClientDefinition,
   ProviderEnvironmentField,
-} from "@t3tools/provider-core/client";
+} from "@cookie-code/provider-core/client";
 import { ProviderSettingsForm } from "./ProviderSettingsForm";
 import { ProviderModelsSection } from "./ProviderModelsSection";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";

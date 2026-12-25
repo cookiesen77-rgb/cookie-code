@@ -1,6 +1,9 @@
-import type { AcpRegistrySearchAgent } from "@t3tools/contracts/acpRegistry";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
+import type { AcpRegistrySearchAgent } from "@cookie-code/contracts/acpRegistry";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import {
+  isManagedSettingPath,
+  type ManagedPolicySummary,
+} from "@cookie-code/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
@@ -8,11 +11,11 @@ import {
   type ProviderInstanceEnvironmentVariable,
   ProviderInstanceId,
   type ProviderInstanceMutation,
-} from "@t3tools/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { containsSecretReference } from "@t3tools/contracts/settingsSecretValue";
-import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
+} from "@cookie-code/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@cookie-code/contracts/server";
+import type { ServerSettings } from "@cookie-code/contracts/settings";
+import { containsSecretReference } from "@cookie-code/contracts/settingsSecretValue";
+import type { ProviderClientDefinition } from "@cookie-code/provider-core/client";
 import { type M, mSource, msg, type Msg } from "gt-i18n";
 
 import {
@@ -90,7 +93,7 @@ export interface NewProviderOption extends Pick<
 
 const CHATGPT_KEY = "chatgpt";
 
-/** Codex on a ChatGPT account, with a runtime T3 Code installs and signs in itself. */
+/** Codex on a ChatGPT account, with a runtime Cookie Code installs and signs in itself. */
 const CHATGPT_OPTION: NewProviderOption = {
   key: CHATGPT_KEY,
   driverKind: CODEX_DRIVER,
@@ -558,7 +561,7 @@ function missingProviderProgramsNote(
       : msg`${{ provider }} isn't installed on ${{ environments: labels }}. You can add it now, and it works there once it is.`;
   }
   return unchecked
-    ? msg`T3 Code checks whether ${{ provider }} is installed once you add it.`
+    ? msg`Cookie Code checks whether ${{ provider }} is installed once you add it.`
     : null;
 }
 
@@ -602,7 +605,7 @@ function describeNewProvider(
 }
 
 export const MULTIPLE_ACCOUNTS_FAQ_URL =
-  "https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md#can-i-add-a-bunch-of-accounts-for-one-provider";
+  "https://github.com/cookiesen77-rgb/cookie-code/blob/main/docs/user/faq.md#can-i-add-a-bunch-of-accounts-for-one-provider";
 
 /** Whether an environment already has a signed-in account of a provider that discourages several. */
 export const hasSignedInAccount = (
@@ -906,7 +909,7 @@ function newProviderNameProblem(
   return resolveProviderInstanceDisplayName({ instanceId, driver, displayName: name }) === name
     ? null
     : resolve(
-        msg`T3 Code uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
+        msg`Cookie Code uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
       );
 }
 
@@ -1141,7 +1144,7 @@ export function newProviderEnvironmentNote(
 
 /**
  * What the sign-in step shows for an environment the provider was just added to: its account, if
- * T3 Code can sign it in, and how it is doing, if it can't or an agent failed its checks.
+ * Cookie Code can sign it in, and how it is doing, if it can't or an agent failed its checks.
  */
 export function newProviderSignIn(
   { providers }: Pick<ProvidersEnvironment, "providers">,

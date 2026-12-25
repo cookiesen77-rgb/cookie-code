@@ -1,18 +1,18 @@
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { squashAtomCommandFailure } from "@cookie-code/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@cookie-code/client-runtime/state/shell";
 import {
   limitRecoveryOwnsSnooze,
   threadLimitNoticeResetAt,
-} from "@t3tools/client-runtime/state/thread-execution";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/client-runtime/state/thread-execution";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_USAGE_URL,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@t3tools/shared/usageLimits";
+} from "@cookie-code/shared/usageLimits";
 import * as Clipboard from "expo-clipboard";
 import { useMessages, T, useGT } from "gt-react-native";
 
@@ -171,7 +171,7 @@ export function UsageLimitRecoveryCard({
       ) : null}
       <View className="min-w-0 flex-1 gap-1">
         {chatGptLimit ? (
-          <Text className="text-sm font-t3-medium text-foreground">
+          <Text className="text-sm font-cookie-medium text-foreground">
             <T>ChatGPT usage limit reached</T>
           </Text>
         ) : null}
@@ -260,8 +260,8 @@ function RecoveryAction(props: {
       <Text
         className={
           props.disabled
-            ? "text-sm font-t3-medium text-foreground-muted"
-            : "text-sm font-t3-medium text-primary"
+            ? "text-sm font-cookie-medium text-foreground-muted"
+            : "text-sm font-cookie-medium text-primary"
         }
       >
         {props.label}

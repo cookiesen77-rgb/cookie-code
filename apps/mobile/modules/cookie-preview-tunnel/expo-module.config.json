@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["CookiePreviewTunnelModule"] },
+  "android": { "modules": ["expo.modules.cookiepreviewtunnel.CookiePreviewTunnelModule"] }
+}

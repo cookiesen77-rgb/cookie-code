@@ -1,4 +1,4 @@
-import { foldSearchText } from "@t3tools/shared/path";
+import { foldSearchText } from "@cookie-code/shared/path";
 import type { ReactNode } from "react";
 import {
   Combobox,

@@ -1,7 +1,7 @@
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { HtmlPreviewColor } from "@t3tools/contracts/preview";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import type { HtmlRenderTheme } from "@t3tools/shared/htmlRender";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import { HtmlPreviewColor } from "@cookie-code/contracts/preview";
+import { WS_METHODS } from "@cookie-code/contracts/rpc";
+import type { HtmlRenderTheme } from "@cookie-code/shared/htmlRender";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Atom from "effect/reactivity/Atom";

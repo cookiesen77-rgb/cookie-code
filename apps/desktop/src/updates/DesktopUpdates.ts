@@ -2,7 +2,7 @@ import {
   DESKTOP_UPDATE_RESTART_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@t3tools/contracts/desktopBootstrap";
+} from "@cookie-code/contracts/desktopBootstrap";
 import {
   DesktopUpdateChannelSchema,
   type DesktopRuntimeInfo,
@@ -10,14 +10,14 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
-} from "@t3tools/contracts/ipc";
-import { errorTag } from "@t3tools/shared/observability";
+} from "@cookie-code/contracts/ipc";
+import { errorTag } from "@cookie-code/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -52,8 +52,8 @@ import {
   normalizeDesktopUpdateReleaseNotes,
   releaseNotesOfOfferedVersion,
 } from "./releaseNotes.ts";
-import { CLI_RELEASE_REPOSITORY, desktopUpdateChannelOf } from "@t3tools/shared/cliRelease"; // fork: wb-update
-import { compareSemverVersions } from "@t3tools/shared/semver";
+import { CLI_RELEASE_REPOSITORY, desktopUpdateChannelOf } from "@cookie-code/shared/cliRelease"; // fork: wb-update
+import { compareSemverVersions } from "@cookie-code/shared/semver";
 import {
   createInitialDesktopUpdateState,
   reduceDesktopUpdateStateOnCheckFailure,
@@ -250,7 +250,7 @@ export class DesktopUpdates extends Context.Service<
       expectedVersion: string,
     ) => Effect.Effect<DesktopPreparedUpdateInstallResult>;
   }
->()("@t3tools/desktop/updates/DesktopUpdates") {}
+>()("@cookie-code/desktop/updates/DesktopUpdates") {}
 
 const {
   logInfo: logUpdaterInfo,
@@ -396,7 +396,7 @@ function getAutoUpdateDisabledReason(args: {
     return "Automatic updates are only available in packaged production builds.";
   }
   if (args.disabledByEnv) {
-    return "Automatic updates are disabled by the T3CODE_DISABLE_AUTO_UPDATE setting.";
+    return "Automatic updates are disabled by the COOKIE_CODE_DISABLE_AUTO_UPDATE setting.";
   }
   if (args.manualInstall) return null;
   if (args.platform === "linux" && !args.appImage && !args.isDebPackage) {
@@ -1705,7 +1705,7 @@ export const make = Effect.gen(function* () {
       if (Option.isSome(channelBlockedReason(nextChannel))) {
         return yield* new DesktopUpdateChannelManagedError({
           channel: nextChannel,
-          policyMessage: policy.message ?? "Your administrator manages T3 Code updates.",
+          policyMessage: policy.message ?? "Your administrator manages Cookie Code updates.",
         });
       }
       // A background check holds the updater only briefly, so wait it out instead of refusing.

@@ -1,7 +1,7 @@
-import { isUsageSourceUrl, usageSourceId } from "@t3tools/client-runtime/usage-sources";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SecretReference } from "@t3tools/contracts/secretReference";
-import type { UnifiedSettings } from "@t3tools/contracts/settings";
+import { isUsageSourceUrl, usageSourceId } from "@cookie-code/client-runtime/usage-sources";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { SecretReference } from "@cookie-code/contracts/secretReference";
+import type { UnifiedSettings } from "@cookie-code/contracts/settings";
 import { T, useGT, Var } from "gt-react";
 import { useId, useState } from "react";
 

@@ -1,7 +1,7 @@
-import { pullRequestReferenceHostTarget } from "@t3tools/client-runtime/change-request-links";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { pullRequestReferenceHostTarget } from "@cookie-code/client-runtime/change-request-links";
+import { scopeProjectRef } from "@cookie-code/client-runtime/environment";
+import { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

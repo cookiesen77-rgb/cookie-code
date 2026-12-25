@@ -3,21 +3,21 @@ import {
   resolveSubagentMetadata,
   subagentCardDetail,
   subagentCardPreview,
-} from "@t3tools/client-runtime/state/subagent-display";
+} from "@cookie-code/client-runtime/state/subagent-display";
 import {
   isActiveSubagentStatus,
   promptTitle,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@t3tools/client-runtime/state/subagentRuntime";
-import { REASONING_EFFORT_OPTION_IDS } from "@t3tools/client-runtime/state/thread-execution";
+} from "@cookie-code/client-runtime/state/subagentRuntime";
+import { REASONING_EFFORT_OPTION_IDS } from "@cookie-code/client-runtime/state/thread-execution";
 import {
   orchestrationV2SubagentDisplayStatus,
   type OrchestrationV2Subagent,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { copySorted } from "@t3tools/shared/Array";
-import { resolveSelectableModel } from "@t3tools/shared/model";
+} from "@cookie-code/contracts/orchestrationV2";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import { copySorted } from "@cookie-code/shared/Array";
+import { resolveSelectableModel } from "@cookie-code/shared/model";
 import { msg } from "gt-i18n";
 
 import { m, type MessageResolver } from "../../i18n/messages.ts";

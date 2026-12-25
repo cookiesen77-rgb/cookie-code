@@ -10,12 +10,12 @@ import {
   WbDaemonResponse,
   type WbDaemonManifest,
   type WbPingResult,
-} from "@t3tools/wb-contracts/daemon";
+} from "@cookie-code/wb-contracts/daemon";
 import {
   wbDaemonDir,
   wbDaemonManifestPath,
   wbDaemonSocketPath,
-} from "@t3tools/wb-core/probeDaemon";
+} from "@cookie-code/wb-core/probeDaemon";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

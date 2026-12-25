@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { type MessageResolver } from "../i18n/messages";
 import { ThreadContextDragGhost } from "./chat/ThreadContextDragGhost";
-import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
-import { visibleThreadPullRequests } from "@t3tools/shared/threadPullRequests";
+import { threadPullRequestLinkMode } from "@cookie-code/client-runtime/thread-pull-request-compatibility";
+import { visibleThreadPullRequests } from "@cookie-code/shared/threadPullRequests";
 
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
+} from "@cookie-code/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
   getCloneDestinationBrowsePath,
@@ -31,34 +31,34 @@ import {
   sortAddProjectProviderSources,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@t3tools/client-runtime/operations/projects";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { connectionStatusText } from "@t3tools/client-runtime/connection";
+} from "@cookie-code/client-runtime/operations/projects";
+import { sourceControlClients } from "@cookie-code/client-runtime/source-control-clients";
+import { connectionStatusText } from "@cookie-code/client-runtime/connection";
 import {
   canPreloadBrowsePath,
   createBrowseNavigationCoordinator,
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
   getFilesystemBrowseTabCompletion,
-} from "@t3tools/client-runtime/state/filesystem";
+} from "@cookie-code/client-runtime/state/filesystem";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   AuthFilesystemReadScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@t3tools/contracts/environment";
-import type { FilesystemBrowseResult } from "@t3tools/contracts/filesystem";
-import { type DesktopWslState, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@t3tools/contracts/ipc";
-import type { Project } from "@t3tools/contracts/project";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+} from "@cookie-code/contracts/auth";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@cookie-code/contracts/environment";
+import type { FilesystemBrowseResult } from "@cookie-code/contracts/filesystem";
+import { type DesktopWslState, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@cookie-code/contracts/ipc";
+import type { Project } from "@cookie-code/contracts/project";
+import { resolveEnvironmentMachineKind } from "@cookie-code/contracts/server";
+import { SourceControlProviderKind } from "@cookie-code/contracts/sourceControl";
+import type { EnvironmentProject } from "@cookie-code/client-runtime/state/shell";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   AppWindowIcon,
@@ -142,7 +142,7 @@ import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { useScratchProject } from "../hooks/useScratchProject";
 import { useWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 import { useStartTriage } from "../hooks/useStartTriage";
-import { pickTriageEnvironment } from "@t3tools/client-runtime/state/triage-target";
+import { pickTriageEnvironment } from "@cookie-code/client-runtime/state/triage-target";
 import { useNewProject } from "../hooks/useNewProject";
 import { useSetEnvironmentPinned } from "../hooks/useEnvironmentPin";
 import { useOrderWhileOpen } from "../hooks/useOrderWhileOpen";
@@ -163,8 +163,8 @@ import {
   useThreadHasSubagents,
   waitForProject,
 } from "../state/entities";
-import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
-import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
+import { visibleLinkedThreads } from "@cookie-code/client-runtime/state/threads";
+import { filterSearchableThreads } from "@cookie-code/client-runtime/state/thread-search";
 import {
   resolveThreadActionProjectRef,
   startNewThreadFromContext,
@@ -183,8 +183,8 @@ import {
   isUnrepresentablePickedProjectPath,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "@t3tools/client-runtime/state/projects";
-import { resolvePastedPath } from "@t3tools/shared/path";
+} from "@cookie-code/client-runtime/state/projects";
+import { resolvePastedPath } from "@cookie-code/shared/path";
 import {
   dispatchCommandPalette,
   getCommandPaletteReturnFocus,
@@ -198,8 +198,11 @@ import {
   selectActiveRightPanel,
   useRightPanelStore,
 } from "../rightPanelStore";
-import { getLatestThreadForProject, sortThreads } from "@t3tools/client-runtime/state/thread-sort";
-import { effectiveSnoozed } from "@t3tools/client-runtime/state/thread-settled";
+import {
+  getLatestThreadForProject,
+  sortThreads,
+} from "@cookie-code/client-runtime/state/thread-sort";
+import { effectiveSnoozed } from "@cookie-code/client-runtime/state/thread-settled";
 import {
   cn,
   getLocalFileManagerName,
@@ -302,15 +305,15 @@ import { stackedThreadToast, toastManager } from "./ui/toast";
 import { suggestAppAccessForRemote } from "./sourceControlAppAccessToast";
 import { ComposerHandleContext, useComposerHandleContext } from "../composerHandleContext";
 import type { ChatComposerHandle } from "./chat/ChatComposer";
-import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import { projectHasReadyProvider } from "@t3tools/client-runtime/state/new-thread-project";
+import { pickableProjectGroups } from "@cookie-code/client-runtime/state/project-grouping";
+import { projectHasReadyProvider } from "@cookie-code/client-runtime/state/new-thread-project";
 import { buildSidebarProjectPickerEntries } from "../sidebarProjectGrouping";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "~/components/pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "~/components/issue/issueListPreferences";
 import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
-import { threadRecentUse } from "@t3tools/shared/paletteSearch";
+import { threadRecentUse } from "@cookie-code/shared/paletteSearch";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];
@@ -1066,7 +1069,7 @@ function OpenCommandPaletteDialog(props: {
     });
   };
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- invalidates the browse navigation coordinator and in-flight clone lookups when the palette session unmounts
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- invalidates the browse navigation coordinator and in-flight clone lookups when the palette session unmounts
   useEffect(
     () => () => {
       browseNavigation.invalidate();
@@ -1674,7 +1677,7 @@ function OpenCommandPaletteDialog(props: {
       value: "action:triage",
       searchTerms: ["triage", "bug", "issue", "report", "broken", "debug", "help", "support"],
       title: gt`Triage an issue`,
-      description: gt`An agent investigates a T3 Code problem and helps file an issue`,
+      description: gt`An agent investigates a Cookie Code problem and helps file an issue`,
       icon: <BugIcon className={ITEM_ICON_CLASS} />,
       run: () => startTriage(triageEnvironmentId),
     });
@@ -2103,7 +2106,7 @@ function OpenCommandPaletteDialog(props: {
       "openclaw",
       "hermes",
     ],
-    title: gt`Use T3 Code in another app (MCP)`,
+    title: gt`Use Cookie Code in another app (MCP)`,
     icon: <PlugIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
       openUseInAnotherApp(
@@ -2209,7 +2212,7 @@ function OpenCommandPaletteDialog(props: {
         "grouping",
         "checkout",
         "remove",
-        "t3.json",
+        "cookie-code.json",
       ],
       title: gt`Project settings`,
       description: contextualProjectGroup.displayName,

@@ -28,13 +28,13 @@ config.resolver = {
       : config.resolver?.blockList
         ? [config.resolver.blockList]
         : []),
-    new RegExp(`${escapedWorkspaceRoot}[/\\\\]\\.t3[/\\\\].*`),
+    new RegExp(`${escapedWorkspaceRoot}[/\\\\]\\.cookie-code[/\\\\].*`),
   ],
   extraNodeModules: {
     ...config.resolver?.extraNodeModules,
-    "@t3tools/mobile-third-party-licenses": generatedLicenseModuleRoot,
-    "@t3tools/mobile-device-stream": generatedDeviceStreamRoot,
-    "@t3tools/mobile-preview-stream": generatedPreviewStreamRoot,
+    "@cookie-code/mobile-third-party-licenses": generatedLicenseModuleRoot,
+    "@cookie-code/mobile-device-stream": generatedDeviceStreamRoot,
+    "@cookie-code/mobile-preview-stream": generatedPreviewStreamRoot,
   },
 };
 

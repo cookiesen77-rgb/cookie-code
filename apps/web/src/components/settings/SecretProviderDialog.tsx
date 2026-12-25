@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { SecretProviderConfig } from "@t3tools/contracts/settings";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { SecretProviderId } from "@cookie-code/contracts/secretReference";
+import type { SecretProviderConfig } from "@cookie-code/contracts/settings";
 import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

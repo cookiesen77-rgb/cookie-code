@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 import {
   executeAtomQuery,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { scopedProjectKey } from "@t3tools/client-runtime/environment";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@t3tools/contracts/environment";
-import type { ProjectCloneSnapshot } from "@t3tools/contracts/projectClone";
+} from "@cookie-code/client-runtime/state/runtime";
+import { scopedProjectKey } from "@cookie-code/client-runtime/environment";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@cookie-code/contracts/environment";
+import type { ProjectCloneSnapshot } from "@cookie-code/contracts/projectClone";
 import { type M, getMessages, msg, plural, part, type Msg } from "gt-react";
 import { create } from "zustand";
 

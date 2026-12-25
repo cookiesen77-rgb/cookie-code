@@ -5,16 +5,16 @@ import {
   ProjectId,
   ThreadId,
   type RunId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/baseSchemas";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import {
   SUBAGENT_RESULT_TURN_ITEM_TYPES,
   subagentResultForRun,
-} from "@t3tools/provider-core/server/subagentProjection";
-import { latestRootProviderFailure } from "@t3tools/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+} from "@cookie-code/provider-core/server/subagentProjection";
+import { latestRootProviderFailure } from "@cookie-code/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@cookie-code/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@cookie-code/shared/usageLimits";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -42,7 +42,7 @@ import {
 } from "./WorkflowAgents.ts";
 import { noteReference } from "./runReferences.ts";
 import { type IssueAddress, linkedPullRequestReferences, WorkflowForge } from "./WorkflowForge.ts";
-import { withoutRoutineSpans } from "@t3tools/shared/observability";
+import { withoutRoutineSpans } from "@cookie-code/shared/observability";
 
 // A turn can run for hours. Each look is bounded so a wait that lost its event is asked again.
 const WAIT_SLICE = Duration.minutes(10);

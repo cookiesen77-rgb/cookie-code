@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import {
   type ListTextGeneratorModelsInput,
   type ListTextGeneratorModelsResult,
@@ -9,9 +9,9 @@ import {
   type TextGeneratorKind,
   type TextGeneratorModel,
   type TextGeneratorUpdate,
-} from "@t3tools/contracts/settings";
-import { foldSearchText } from "@t3tools/shared/path";
-import { parseUrl } from "@t3tools/shared/url";
+} from "@cookie-code/contracts/settings";
+import { foldSearchText } from "@cookie-code/shared/path";
+import { parseUrl } from "@cookie-code/shared/url";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

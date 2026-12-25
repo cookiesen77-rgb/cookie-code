@@ -1,6 +1,6 @@
-import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { ProjectId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import type { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
 import {
   isWebhookDedupeTemplate,
   scheduledTaskThreadMode,
@@ -9,7 +9,7 @@ import {
   type ScheduledTaskSendMode,
   type ScheduledTaskUpsertSchedule,
   type ScheduledTaskWebhookSignature,
-} from "@t3tools/contracts/scheduledTask";
+} from "@cookie-code/contracts/scheduledTask";
 
 import {
   parseMaxDeliveryAge,
@@ -20,7 +20,7 @@ import {
   webhookFilterDraftsChanged,
   type WebhookDedupeDraft,
   type WebhookFilterDraft,
-} from "@t3tools/client-runtime/scheduled-task-webhook";
+} from "@cookie-code/client-runtime/scheduled-task-webhook";
 
 export type ScheduleDraft = WebhookDedupeDraft & {
   readonly mode: "fixed_time" | "once" | "interval" | "webhook";

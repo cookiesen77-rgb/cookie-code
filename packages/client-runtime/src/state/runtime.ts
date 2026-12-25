@@ -16,9 +16,9 @@ export { runStreamInEnvironment, followStreamInEnvironment } from "./environment
 import {
   EnvironmentId,
   type EnvironmentId as EnvironmentIdType,
-} from "@t3tools/contracts/baseSchemas";
-import type { ClientGuardedRpcTag } from "@t3tools/contracts/clientRpcPermissions";
-import { OrchestrationV2DispatchCommandError } from "@t3tools/contracts/orchestrationV2";
+} from "@cookie-code/contracts/baseSchemas";
+import type { ClientGuardedRpcTag } from "@cookie-code/contracts/clientRpcPermissions";
+import { OrchestrationV2DispatchCommandError } from "@cookie-code/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

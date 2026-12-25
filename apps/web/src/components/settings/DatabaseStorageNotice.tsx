@@ -1,12 +1,15 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { databaseReclaimMinutes, type DatabaseStorageStatus } from "@t3tools/contracts/settings";
+} from "@cookie-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import {
+  databaseReclaimMinutes,
+  type DatabaseStorageStatus,
+} from "@cookie-code/contracts/settings";
 import { useMessages, msg, T, useGT, Var } from "gt-react";
 import { useState } from "react";
 
@@ -117,7 +120,7 @@ function ReclaimRow({
       toastManager.add({
         type: "success",
         title: gt`Reclaiming ${{ amount }} on ${{ environment: label }}`,
-        description: gt`T3 Code there restarts and is back in about ${{ minutes }} min.`,
+        description: gt`Cookie Code there restarts and is back in about ${{ minutes }} min.`,
       });
       return;
     }
@@ -140,8 +143,8 @@ function ReclaimRow({
         status.reclaimFailure !== undefined
           ? gt`The last attempt failed: ${{ reason: status.reclaimFailure }}`
           : status.incrementalVacuumEnabled
-            ? gt`Shrinks on its own over time. Reclaiming it now restarts T3 Code there. It will be offline for about ${{ minutes }} min.`
-            : gt`Restarts T3 Code there. It will be offline for about ${{ minutes }} min.`
+            ? gt`Shrinks on its own over time. Reclaiming it now restarts Cookie Code there. It will be offline for about ${{ minutes }} min.`
+            : gt`Restarts Cookie Code there. It will be offline for about ${{ minutes }} min.`
       }
       control={
         <>
@@ -163,9 +166,9 @@ function ReclaimRow({
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   <T>
-                    T3 Code on <Var>{label}</Var> stops, rebuilds its database, and starts again. It
-                    will be offline for about <Var>{minutes}</Var> min. Running agents stop when it
-                    restarts.
+                    Cookie Code on <Var>{label}</Var> stops, rebuilds its database, and starts
+                    again. It will be offline for about <Var>{minutes}</Var> min. Running agents
+                    stop when it restarts.
                   </T>
                 </AlertDialogDescription>
               </AlertDialogHeader>

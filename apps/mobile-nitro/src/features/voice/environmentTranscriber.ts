@@ -2,11 +2,11 @@ import {
   VoiceTranscriptionError,
   throwIfVoiceTranscriptionAborted,
   type VoiceTranscriber,
-} from "@t3tools/client-runtime/voice-input";
-import type { SpeechUpload } from "@t3tools/shared/speech";
+} from "@cookie-code/client-runtime/voice-input";
+import type { SpeechUpload } from "@cookie-code/shared/speech";
 import { msg } from "gt-i18n";
 
-import { translatableMessage } from "@t3tools/client-runtime/errors";
+import { translatableMessage } from "@cookie-code/client-runtime/errors";
 
 export function createEnvironmentTranscriber(input: {
   readonly canSend: () => boolean;

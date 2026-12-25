@@ -5,10 +5,10 @@ import {
   terminalOutputReplay,
   type KnownTerminalSession,
   type TerminalSessionState,
-} from "@t3tools/client-runtime/state/terminal";
-import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@t3tools/contracts/auth";
-import { ThreadId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { TerminalAttachInput } from "@t3tools/contracts/terminal";
+} from "@cookie-code/client-runtime/state/terminal";
+import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@cookie-code/contracts/auth";
+import { ThreadId, type EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { TerminalAttachInput } from "@cookie-code/contracts/terminal";
 import { useMemo } from "react";
 
 import { useEnvironmentQuery } from "./query";

@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, NodeId, ScheduledTaskId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { projectThreadAwarenessV2 } from "@t3tools/shared/agentAwareness";
+import { EnvironmentId, NodeId, ScheduledTaskId } from "@cookie-code/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { projectThreadAwarenessV2 } from "@cookie-code/shared/agentAwareness";
 import * as DateTime from "effect/DateTime";
 
 import { threadShellFromProjection } from "../src/orchestration-v2/ProjectionStore.ts";
@@ -276,7 +276,7 @@ describe("Spec: Thread Lifecycle (Settle and Archive)", () => {
       Story.shell(t1, (shell) => {
         assert.deepEqual(shell.pendingBackgroundTasks, [
           {
-            taskId: "pull-request-watch:github.com/pingdotgg/t3code#7",
+            taskId: "pull-request-watch:github.com/cookiesen77-rgb/cookie-code#7",
             description: "Watching pull request #7",
             kind: "monitor",
             awaited: true,

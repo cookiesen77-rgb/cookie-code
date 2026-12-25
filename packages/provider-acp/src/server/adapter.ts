@@ -1,16 +1,16 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Pure synchronous hashing keeps delivery records small without a runtime dependency.
 import * as NodeCrypto from "node:crypto";
-import { makeVoiceDecoder, hasM4aHeader } from "@t3tools/shared/m4a";
-import { encodeSpeechWav } from "@t3tools/shared/speech";
-import { mcpServerVariableRecord, type ResolvedMcpServer } from "@t3tools/contracts/agentTools";
+import { makeVoiceDecoder, hasM4aHeader } from "@cookie-code/shared/m4a";
+import { encodeSpeechWav } from "@cookie-code/shared/speech";
+import { mcpServerVariableRecord, type ResolvedMcpServer } from "@cookie-code/contracts/agentTools";
 import type {
   MessageId,
   ProviderThreadId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/baseSchemas";
+import type { ChatAttachment } from "@cookie-code/contracts/chatAttachment";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ExecutionNode,
@@ -30,8 +30,11 @@ import {
   type OrchestrationV2UserInputQuestion,
   type OrchestrationV2WebSearchResult,
   parseGoalCommand,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/orchestrationV2";
+import type {
+  ProviderInstanceId,
+  ProviderDriverKind,
+} from "@cookie-code/contracts/providerInstance";
 import {
   type ProviderApprovalDecision,
   type ProviderApprovalOption,
@@ -40,31 +43,34 @@ import {
   type ProviderUserInputAnswers,
   type RuntimeMode,
   isRuntimeModeAbove,
-} from "@t3tools/contracts/providerPolicy";
-import type { ThreadTokenUsageSnapshot, TurnTokenUsage } from "@t3tools/contracts/providerRuntime";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { AgentScope, AgentScopeThreadId } from "@t3tools/shared/AgentScope";
-import { parseGrepOutput } from "@t3tools/shared/grepOutput";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/htmlRender";
+} from "@cookie-code/contracts/providerPolicy";
+import type {
+  ThreadTokenUsageSnapshot,
+  TurnTokenUsage,
+} from "@cookie-code/contracts/providerRuntime";
+import { imageMimeTypeFromBytes } from "@cookie-code/shared/image";
+import { AgentScope, AgentScopeThreadId } from "@cookie-code/shared/AgentScope";
+import { parseGrepOutput } from "@cookie-code/shared/grepOutput";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { HTML_RENDER_TOOL_NAME } from "@cookie-code/shared/htmlRender";
 import {
   modelSelectionsEqual,
   SLASH_COMMAND_PATTERN,
   trimMessageText,
-} from "@t3tools/shared/model";
-import { looksLikeInterimNarration } from "@t3tools/shared/orchestrationV2Timeline";
-import { isSubstantiveReply } from "@t3tools/shared/turnFoldReplies";
-import { type SelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+} from "@cookie-code/shared/model";
+import { looksLikeInterimNarration } from "@cookie-code/shared/orchestrationV2Timeline";
+import { isSubstantiveReply } from "@cookie-code/shared/turnFoldReplies";
+import { type SelfInvocation, selfInvocationArgs } from "@cookie-code/shared/nodeRuntime";
+import { resolveCookieMcpToolId } from "@cookie-code/shared/cookieMcpToolPresentation";
 import {
   compactDynamicToolOutput,
-  compactT3McpToolOutput,
+  compactCookieMcpToolOutput,
   htmlRenderFromToolItem,
   mcpToolResultOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+} from "@cookie-code/shared/toolOutput";
+import { SpawnExecutableResolution } from "@cookie-code/shared/shell";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -96,17 +102,17 @@ import {
   formatReadToolLabel,
   formatSearchToolLabel,
   searchToolLabelParts,
-} from "@t3tools/shared/toolActivity";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+} from "@cookie-code/shared/toolActivity";
+import { viewedImagePreviewPath } from "@cookie-code/shared/mediaPreview";
+import * as ProviderHost from "@cookie-code/provider-core/server/ProviderHost";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
-} from "@t3tools/provider-core/server/promptSuggestion";
+} from "@cookie-code/provider-core/server/promptSuggestion";
 import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+import { mcpToolPresentation } from "@cookie-code/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@cookie-code/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@cookie-code/provider-core/server/mcpSession";
 import {
   applyAcpAgentTerminalUpdate,
   MAX_AGENT_TERMINAL_OUTPUT_CHARS,
@@ -160,37 +166,37 @@ import {
 } from "./sessionConfig.ts";
 import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 import {
-  mayContainT3PromptInstructions,
-  startsWithT3PromptInstructions,
-  stripT3PromptInstructions,
-  t3RuntimeSuffixStart,
-  t3AcpInstructions,
-  t3AcpPromptWithInstructions,
-  type T3AcpInstructionState,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+  mayContainCookiePromptInstructions,
+  startsWithCookiePromptInstructions,
+  stripCookiePromptInstructions,
+  cookieRuntimeSuffixStart,
+  cookieAcpInstructions,
+  cookieAcpPromptWithInstructions,
+  type CookieAcpInstructionState,
+} from "@cookie-code/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@cookie-code/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@cookie-code/provider-core/server/IdAllocator";
+import type * as ProviderContinuationRequests from "@cookie-code/provider-core/server/ProviderContinuationRequests";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@t3tools/provider-core/server/notification";
+} from "@cookie-code/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
-import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@cookie-code/provider-core/server/failure";
+import { acpSelectionTransition } from "@cookie-code/provider-core/server/selectionTransition";
 import {
   hasWavHeader,
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
+} from "@cookie-code/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@cookie-code/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@cookie-code/provider-core/server/ProviderAdapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 
@@ -498,7 +504,7 @@ export interface AcpAdapterFlavor {
   ) => Effect.Effect<AcpPromptOutcomeCheck>;
   readonly requiresSignIn?: (cause: unknown) => boolean;
   /**
-   * Runs before attachment paths, T3 instructions and native slash-command detection,
+   * Runs before attachment paths, Cookie instructions and native slash-command detection,
    * so a rewrite can turn the user's text into a native command.
    */
   readonly rewriteUserText?: (
@@ -513,7 +519,7 @@ export interface AcpAdapterFlavor {
   >["_meta"];
   readonly mcpOverHttp?: boolean;
   /**
-   * The agent has no tool search of its own, so T3 lists optional tools on demand.
+   * The agent has no tool search of its own, so Cookie lists optional tools on demand.
    * `"proxy"` keeps a fixed core set plus `tool_search` and `tool_call` for agents that freeze tools per turn.
    */
   readonly deferMcpTools?: boolean | "proxy";
@@ -568,7 +574,7 @@ export interface AcpAdapterFlavor {
   readonly modelOptionArrivesLate?: boolean;
   /** Reopen a session with `session/resume` when the agent offers both it and `session/load`. */
   readonly preferResumeSession?: boolean;
-  /** How long an idle session stays open before T3 releases the agent process. */
+  /** How long an idle session stays open before Cookie releases the agent process. */
   readonly idleTimeoutMs?: number;
   /**
    * Cancel a freshly resumed session before its first restart-continuation prompt when no detached
@@ -624,7 +630,7 @@ export interface AcpAdapterFlavor {
         ) => EffectAcpSchema.RequestPermissionResponse | undefined;
       }
     | undefined;
-  /** An agent's own Auto mode asks only about what it refused to run; T3 policy must not auto-approve that. */
+  /** An agent's own Auto mode asks only about what it refused to run; Cookie policy must not auto-approve that. */
   readonly permissionDisposition?: (
     policy: ProviderAdapter.ProviderAdapterRuntimePolicy,
     request: EffectAcpSchema.RequestPermissionRequest,
@@ -638,7 +644,7 @@ export interface AcpAdapterFlavor {
     parsed: AcpPermissionRequest,
     tracked?: AcpToolCallState,
   ) => AcpApprovalPresentation | undefined;
-  /** Options T3 may answer with; the rest (e.g. Devin's bypass-permissions plan exit) are never sent. */
+  /** Options Cookie may answer with; the rest (e.g. Devin's bypass-permissions plan exit) are never sent. */
   readonly answerablePermissionOptions?: (
     request: EffectAcpSchema.RequestPermissionRequest,
   ) => ReadonlyArray<EffectAcpSchema.PermissionOption>;
@@ -858,7 +864,7 @@ export interface AcpAdapterFlavor {
    */
   readonly supportsImagePrompts?: boolean;
   /**
-   * True when this session's native system prompt carries T3's PR-linking instructions, so
+   * True when this session's native system prompt carries Cookie's PR-linking instructions, so
    * turns omit them. Must use the same negotiated check that sent them on session setup.
    */
   readonly sessionCarriesPullRequestLinking?: (
@@ -1011,7 +1017,7 @@ export interface AcpAdapterOptions {
   readonly instanceId: ProviderInstanceId;
   readonly flavor: AcpAdapterFlavor;
   readonly selfInvocation: SelfInvocation;
-  /** What the agent process inherits, for command servers T3 starts in its place. Default: this server's own. */
+  /** What the agent process inherits, for command servers Cookie starts in its place. Default: this server's own. */
   readonly environment?: NodeJS.ProcessEnv;
   readonly clientTerminals?: {
     readonly environment?: NodeJS.ProcessEnv;
@@ -1156,11 +1162,11 @@ const ACP_MCP_CALL_LAUNCHER = [
   "@echo off",
   "setlocal EnableExtensions DisableDelayedExpansion",
   'set "ELECTRON_RUN_AS_NODE=1"',
-  "if not defined T3_ACP_MCP_ENTRYPOINT goto packaged",
-  '"%T3_ACP_MCP_NODE%" "%T3_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
+  "if not defined COOKIE_CODE_ACP_MCP_ENTRYPOINT goto packaged",
+  '"%COOKIE_CODE_ACP_MCP_NODE%" "%COOKIE_CODE_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
   "exit /b %errorlevel%",
   ":packaged",
-  '"%T3_ACP_MCP_NODE%" acp-mcp-call %*',
+  '"%COOKIE_CODE_ACP_MCP_NODE%" acp-mcp-call %*',
   "",
 ].join("\r\n");
 
@@ -1193,7 +1199,7 @@ function acpUserMcpServers(
   return servers.map((server) =>
     server.transport.type === "stdio"
       ? {
-          // Untyped like T3's own entry: the shape every ACP version accepts.
+          // Untyped like Cookie's own entry: the shape every ACP version accepts.
           name: server.name,
           command: resolveCommand(server.name, server.transport.command),
           args: [...server.transport.args],
@@ -1223,15 +1229,15 @@ function acpMcpProcessEnvironment(
 ): NodeJS.ProcessEnv {
   return {
     // The thread id every process the agent starts inherits, so a tool run
-    // from its shell can find its T3 thread. Claude and Codex sessions set
+    // from its shell can find its Cookie thread. Claude and Codex sessions set
     // the same variable (PortScanner.AGENT_THREAD_ENV; a string literal here
     // because this package cannot reach apps/server).
-    T3CODE_THREAD_ID: session.threadId,
-    T3_ACP_MCP_ENDPOINT: session.endpoint,
-    T3_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
-    T3_ACP_MCP_NODE: self.command,
-    ...(self.entrypoint === undefined ? {} : { T3_ACP_MCP_ENTRYPOINT: self.entrypoint }),
-    ...(callLauncher === undefined ? {} : { T3_ACP_MCP_CALL: callLauncher }),
+    COOKIE_CODE_THREAD_ID: session.threadId,
+    COOKIE_CODE_ACP_MCP_ENDPOINT: session.endpoint,
+    COOKIE_CODE_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
+    COOKIE_CODE_ACP_MCP_NODE: self.command,
+    ...(self.entrypoint === undefined ? {} : { COOKIE_CODE_ACP_MCP_ENTRYPOINT: self.entrypoint }),
+    ...(callLauncher === undefined ? {} : { COOKIE_CODE_ACP_MCP_CALL: callLauncher }),
   };
 }
 
@@ -1248,10 +1254,10 @@ export function acpMcpContext(
   }
   const exposure = mcpToolExposureMode(deferMcpTools);
   const bridgeToolExposure = exposure === "deferred-proxy" ? exposure : undefined;
-  // Both lists carry them: an agent that takes T3's server over ACP or HTTP
+  // Both lists carry them: an agent that takes Cookie's server over ACP or HTTP
   // gets only that list, so the user's servers would otherwise be lost.
   const userServers = acpUserMcpServers(session.tools?.servers ?? [], resolveCommand);
-  // The MCP gateway serves servers T3 signed in to at `<endpoint>/up/<name>`, with the session's
+  // The MCP gateway serves servers Cookie signed in to at `<endpoint>/up/<name>`, with the session's
   // own bearer. Agents without HTTP MCP drop those, so they reach them through the stdio bridge.
   const sourceServers = session.tools?.servers ?? [];
   const isRouted = (server: ResolvedMcpServer) =>
@@ -1268,10 +1274,10 @@ export function acpMcpContext(
       env: [
         { name: "ELECTRON_RUN_AS_NODE", value: "1" },
         {
-          name: "T3_ACP_MCP_ENDPOINT",
+          name: "COOKIE_CODE_ACP_MCP_ENDPOINT",
           value: server.transport.type === "http" ? server.transport.url : "",
         },
-        { name: "T3_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+        { name: "COOKIE_CODE_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
       ],
     })),
   ];
@@ -1279,27 +1285,30 @@ export function acpMcpContext(
   return {
     servers: [
       {
-        name: "t3-code",
+        name: "cookie-code",
         command: self.command,
         args: [...selfInvocationArgs(self, ["acp-mcp-bridge"])],
         env: [
           { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-          { name: "T3_ACP_MCP_ENDPOINT", value: session.endpoint },
-          { name: "T3_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+          { name: "COOKIE_CODE_ACP_MCP_ENDPOINT", value: session.endpoint },
+          { name: "COOKIE_CODE_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
           ...(bridgeToolExposure === undefined
             ? []
-            : [{ name: "T3_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
+            : [{ name: "COOKIE_CODE_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
         ],
       },
       ...bridgedUserServers,
     ],
-    acpServers: [{ type: "acp", name: "t3-code", serverId: "t3-code" }, ...bridgedUserServers],
+    acpServers: [
+      { type: "acp", name: "cookie-code", serverId: "cookie-code" },
+      ...bridgedUserServers,
+    ],
     httpServers:
       mcpOverHttp === true
         ? [
             {
               type: "http",
-              name: "t3-code",
+              name: "cookie-code",
               url: session.endpoint,
               headers: [
                 { name: "Authorization", value: session.authorizationHeader },
@@ -1342,11 +1351,11 @@ const instructionDigest = (text: string) =>
 
 // Few states exist, so each block is built and hashed once per process instead of on every send.
 const instructionStateDigests = new Map<string, string>();
-const instructionStateDigest = (state: T3AcpInstructionState) => {
+const instructionStateDigest = (state: CookieAcpInstructionState) => {
   const key = JSON.stringify(state);
   let digest = instructionStateDigests.get(key);
   if (digest === undefined) {
-    digest = instructionDigest(t3AcpInstructions(state));
+    digest = instructionDigest(cookieAcpInstructions(state));
     instructionStateDigests.set(key, digest);
   }
   return digest;
@@ -2086,7 +2095,7 @@ interface ActiveAcpTurn {
   contextUsage: ThreadTokenUsageSnapshot | null;
   nativeMetadata: OrchestrationV2ProviderThreadNativeMetadata | null;
   readonly tools: Map<string, AcpToolCallState>;
-  /** Confirmed T3 MCP tool outputs keyed by `${toolCallId}\0${tool}\0${inputHash}`. */
+  /** Confirmed Cookie MCP tool outputs keyed by `${toolCallId}\0${tool}\0${inputHash}`. */
   readonly claimedToolResults: Map<string, unknown>;
   /** Image characters recovered into `claimedToolResults` this turn. */
   recoveredImageChars: number;
@@ -2625,7 +2634,7 @@ interface SnapshotMessageState {
   readonly messages: Map<string, OrchestrationV2ConversationMessage>;
   /** Messages loaded from thought chunks; `messages` stores them as assistant text. */
   readonly reasoningIds: ReadonlySet<OrchestrationV2ConversationMessage["id"]>;
-  /** Uncut text of user messages whose display cut may have split T3's instructions. */
+  /** Uncut text of user messages whose display cut may have split Cookie's instructions. */
   readonly uncutUserText: Map<string, UncutUserText>;
   loadingRole: "user" | "assistant" | "thought" | null;
   loadingMessageId: string | null;
@@ -2652,15 +2661,15 @@ const shownOffset = (parts: UncutUserText["parts"], uncutOffset: number): number
 
 /** Keep the display text's own unwrap when the cut left the envelope intact. */
 const unwrapLoadedUserText = (text: string, uncut: UncutUserText | undefined): string => {
-  if (uncut === undefined) return stripT3PromptInstructions(text);
-  if (!startsWithT3PromptInstructions(uncut.text)) {
+  if (uncut === undefined) return stripCookiePromptInstructions(text);
+  if (!startsWithCookiePromptInstructions(uncut.text)) {
     // The cut can clip a quoted block or split a real one: judge on the uncut text, cut only the block.
-    const end = t3RuntimeSuffixStart(uncut.text);
+    const end = cookieRuntimeSuffixStart(uncut.text);
     return end === -1 ? text : text.slice(0, shownOffset(uncut.parts, end));
   }
-  const shown = stripT3PromptInstructions(text);
+  const shown = stripCookiePromptInstructions(text);
   if (shown !== text) return shown;
-  const recovered = stripT3PromptInstructions(uncut.text);
+  const recovered = stripCookiePromptInstructions(uncut.text);
   return recovered === uncut.text ? shown : boundedContentText(recovered);
 };
 
@@ -3202,7 +3211,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         const compactionMarkers = yield* Ref.make(new Map<string, symbol>());
         // ACP may patch a completed compaction again; each compaction id marks its session once.
         const completedCompactionIds = yield* Ref.make(new Set<string>());
-        // The next prompt in a compacted session resends T3's instructions and runtime notes.
+        // The next prompt in a compacted session resends Cookie's instructions and runtime notes.
         // Only root sessions get prompts, so a marker on a child session is never read.
         const markSessionCompacted = Effect.fn("AcpAdapter.markSessionCompacted")(function* (
           sessionId: string,
@@ -4115,7 +4124,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               ...(advertisePromptSuggestions ? { session: { promptSuggestions: {} } } : {}),
               ...(flavor.clientCapabilitiesMeta ? { _meta: flavor.clientCapabilitiesMeta } : {}),
             },
-            clientInfo: { name: "t3-code", version: "0.0.0" },
+            clientInfo: { name: "cookie-code", version: "0.0.0" },
             onTermination: (error) =>
               Effect.sync(() => agentRequests.clear()).pipe(Effect.andThen(onTermination(error))),
             ...(promptInactivityTimeoutMillis === undefined
@@ -5066,7 +5075,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 providerTurnId: null,
                 nativeItemRef: { driver, nativeId: nativeItemId, strength: "weak" },
                 role: "user",
-                text: stripT3PromptInstructions(entry.text),
+                text: stripCookiePromptInstructions(entry.text),
                 ordinal,
                 now: entry.createdAt ?? now,
               });
@@ -6838,18 +6847,18 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             const input =
               mcpIdentity.input ?? unknownRecord(rawInputRecord?.arguments) ?? rawInputRecord ?? {};
             let output = rawOutput === undefined ? undefined : acpMcpToolCallOutput(rawOutput);
-            const resolvedT3Tool = resolveT3McpToolId(toolName);
-            const isHtmlRender = resolvedT3Tool === HTML_RENDER_TOOL_NAME;
+            const resolvedCookieTool = resolveCookieMcpToolId(toolName);
+            const isHtmlRender = resolvedCookieTool === HTML_RENDER_TOOL_NAME;
             const isError =
               compactDynamicToolOutput(output)?.isError === true ||
               compactDynamicToolOutput(rawOutputRecord?.result)?.isError === true;
             const callInputKey =
-              resolvedT3Tool !== null && !isHtmlRender
-                ? `${toolCall.toolCallId}\0${resolvedT3Tool}\0${McpProviderSessions.hashToolInput(input)}`
+              resolvedCookieTool !== null && !isHtmlRender
+                ? `${toolCall.toolCallId}\0${resolvedCookieTool}\0${McpProviderSessions.hashToolInput(input)}`
                 : undefined;
             if (
               status === "completed" &&
-              resolvedT3Tool !== null &&
+              resolvedCookieTool !== null &&
               callInputKey !== undefined &&
               isError
             ) {
@@ -6873,10 +6882,10 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               context.claimedToolResults.set(callInputKey, output);
             }
             if (
-              resolvedT3Tool !== null &&
+              resolvedCookieTool !== null &&
               (status === "failed" || (status === "completed" && isError))
             ) {
-              // A failed call may have completed on T3's MCP server before the provider lost its result.
+              // A failed call may have completed on Cookie's MCP server before the provider lost its result.
               if (isHtmlRender) {
                 if (previous?.status !== "failed" && previous?.status !== "completed") {
                   yield* mcpSessions.takeHtmlRender(
@@ -6886,7 +6895,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   );
                 }
               } else if (callInputKey !== undefined) {
-                const reportedError = compactT3McpToolOutput(resolvedT3Tool, output);
+                const reportedError = compactCookieMcpToolOutput(resolvedCookieTool, output);
                 context.closedInputRecoveryKeys.add(callInputKey);
                 // Only drain when the failed call reported an explicit output to match;
                 // a bare failure without output must not consume a sibling's cached record.
@@ -6896,7 +6905,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 ) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedT3Tool,
+                    resolvedCookieTool,
                     input,
                     reportedError,
                   );
@@ -6927,11 +6936,11 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             }
             if (
               status === "completed" &&
-              resolvedT3Tool !== null &&
+              resolvedCookieTool !== null &&
               callInputKey !== undefined &&
               !isError
             ) {
-              const reportedOutput = compactT3McpToolOutput(resolvedT3Tool, output);
+              const reportedOutput = compactCookieMcpToolOutput(resolvedCookieTool, output);
               // ACP runtimes may omit or summarize MCP results, including across repeated or
               // interleaved in_progress updates. Claims are keyed by (callId, tool, inputHash).
               const claimedOutput = context.claimedToolResults.get(callInputKey);
@@ -6940,7 +6949,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 if (!context.drainedToolResultKeys.has(callInputKey)) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedT3Tool,
+                    resolvedCookieTool,
                     input,
                     reportedOutput,
                   );
@@ -6958,7 +6967,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   context.closedInputRecoveryKeys.add(callInputKey);
                   recoveredOutput = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedT3Tool,
+                    resolvedCookieTool,
                     input,
                     undefined,
                   );
@@ -7094,7 +7103,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             // The row shows one truncated line, so the names come first.
             title: `MCP servers skipped: ${names.join(", ")}`,
             description:
-              "This agent does not accept MCP servers that connect over HTTP, so T3 Code left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
+              "This agent does not accept MCP servers that connect over HTTP, so Cookie Code left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
           });
         });
 
@@ -7309,7 +7318,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                         ],
                       }
                     : undefined;
-                if (uncut !== undefined && mayContainT3PromptInstructions(uncut.text)) {
+                if (uncut !== undefined && mayContainCookiePromptInstructions(uncut.text)) {
                   current.uncutUserText.set(key, uncut);
                 } else {
                   current.uncutUserText.delete(key);
@@ -8139,8 +8148,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   // Unwrap before the display cut: the cut can drop the envelope's closing tag.
                   const shown =
                     content.type === "text"
-                      ? boundedContentText(stripT3PromptInstructions(content.text))
-                      : stripT3PromptInstructions(display);
+                      ? boundedContentText(stripCookiePromptInstructions(content.text))
+                      : stripCookiePromptInstructions(display);
                   return shown.length === 0 ? [] : [shown];
                 })
                 .join("\n");
@@ -8566,7 +8575,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           const waiting = turnAttached;
           turnAttached = yield* Deferred.make<boolean>();
           yield* Deferred.succeed(waiting, false);
-          // session/cancel does not end the agent's MCP calls; T3 runs them, so it stops them.
+          // session/cancel does not end the agent's MCP calls; Cookie runs them, so it stops them.
           if (options.stopMcpCalls && runtimeMcpBridge !== undefined) {
             yield* runtimeMcpBridge.stopCalls;
           }
@@ -9112,8 +9121,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               Effect.fail(
                 EffectAcpErrors.AcpRequestError.internalError(
                   disposition === "ask"
-                    ? `The active T3 runtime policy requires approval for ${operation}. Request permission with session/request_permission before retrying.`
-                    : `The active T3 runtime policy does not allow ${operation}.`,
+                    ? `The active Cookie runtime policy requires approval for ${operation}. Request permission with session/request_permission before retrying.`
+                    : `The active Cookie runtime policy does not allow ${operation}.`,
                 ),
               ),
             ),
@@ -11305,7 +11314,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 failed?.failure ??
                   makeProviderFailure({
                     class: "provider_error",
-                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so T3 Code stopped the turn and restarted the agent. Send a message to continue.`,
+                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so Cookie Code stopped the turn and restarted the agent. Send a message to continue.`,
                   }),
                 failed === undefined ? undefined : { threadDisposition: failed.threadDisposition },
               );
@@ -11480,11 +11489,11 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           const toolExposure = mcpToolExposureMode(flavor.deferMcpTools);
           const instructionState = {
             interactionMode: turnInput.runtimePolicy.interactionMode,
-            hasT3Mcp: mcpSession !== undefined,
+            hasCookieMcp: mcpSession !== undefined,
             hasDeviceTools: mcpSession?.capabilities?.has("device") === true,
             hasBrowserTools: mcpSession?.capabilities?.has("preview") === true,
             ...(toolExposure === undefined ? {} : { toolExposure }),
-          } satisfies T3AcpInstructionState;
+          } satisfies CookieAcpInstructionState;
           const userText =
             flavor.rewriteUserText === undefined
               ? turnInput.message.text
@@ -11524,7 +11533,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           );
           const text = isNativeSlashCommand
             ? messageText
-            : t3AcpPromptWithInstructions({
+            : cookieAcpPromptWithInstructions({
                 prompt: messageText,
                 state: instructionState,
                 ...(!hasInstructions || compactionMarker !== undefined
@@ -11537,7 +11546,9 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             (option) => option.type === "select" && option.category === "thought_level",
           );
           const runtimeInstructions = buildRuntimeInstructions({
-            agentFeedback: instructionState.hasT3Mcp ? (turnInput.agentFeedback ?? "off") : "off",
+            agentFeedback: instructionState.hasCookieMcp
+              ? (turnInput.agentFeedback ?? "off")
+              : "off",
             harness: flavor.runtimeHarness ?? driver,
             model: turnInput.modelSelection.model,
             reasoningEffort:
@@ -11610,7 +11621,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           yield* resetPublishedCatalogKey;
           yield* Ref.set(activeSelection, null);
           yield* Ref.set(activeInteractionMode, null);
-          // A failed prompt may have been dropped, so the fresh runtime sends T3's notes again.
+          // A failed prompt may have been dropped, so the fresh runtime sends Cookie's notes again.
           yield* Ref.set(deliveredInstructions, new Map());
           yield* Ref.set(deliveredAppContext, new Map());
           yield* Ref.set(compactionMarkers, new Map());
@@ -12951,7 +12962,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           ...(flavor.backgroundTasksEndWithProcess === true
             ? { backgroundTasksEndWithProcess: true as const }
             : {}),
-          // Root-subscription probe: only T3's own trailing transcript reads. Replacement checks
+          // Root-subscription probe: only Cookie's own trailing transcript reads. Replacement checks
           // (includeSubagents) keep the session-wide answer they used before this probe existed.
           hasPendingBackgroundWorkForThread: (providerThread, options) =>
             options?.includeSubagents === true

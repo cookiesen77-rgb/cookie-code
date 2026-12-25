@@ -1,5 +1,10 @@
-import { issueEventSentence } from "@t3tools/client-runtime/issue-presentation";
-import type { IssueComment, IssueDetail, IssueEvent, IssueState } from "@t3tools/contracts/issue";
+import { issueEventSentence } from "@cookie-code/client-runtime/issue-presentation";
+import type {
+  IssueComment,
+  IssueDetail,
+  IssueEvent,
+  IssueState,
+} from "@cookie-code/contracts/issue";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

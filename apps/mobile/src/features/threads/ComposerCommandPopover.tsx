@@ -1,13 +1,16 @@
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@t3tools/client-runtime/providerSkills";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestContextMetadata } from "@t3tools/contracts/composerContext";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ServerProviderSkill, ServerProviderSlashCommand } from "@t3tools/contracts/server";
-import type { ComposerTriggerKind } from "@t3tools/shared/composerTrigger";
-import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
+} from "@cookie-code/client-runtime/providerSkills";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { PullRequestContextMetadata } from "@cookie-code/contracts/composerContext";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type {
+  ServerProviderSkill,
+  ServerProviderSlashCommand,
+} from "@cookie-code/contracts/server";
+import type { ComposerTriggerKind } from "@cookie-code/shared/composerTrigger";
+import { formatProviderSkillDisplayName } from "@cookie-code/shared/inlineSkills";
 import { type M, msg, useMessages } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
@@ -219,7 +222,7 @@ const CommandRow = memo(function CommandRow(props: {
       ) : null}
       <Text
         className={cn(
-          "shrink-0 text-base font-t3-medium text-foreground",
+          "shrink-0 text-base font-cookie-medium text-foreground",
           props.item.type === "thread" && "max-w-[45%]",
         )}
         numberOfLines={1}
@@ -254,7 +257,7 @@ export const ComposerCommandPopover = memo(function ComposerCommandPopover(
     <PopoverSurface>
       {label ? (
         <View className="px-3.5 pt-2.5 pb-1">
-          <Text className="text-3xs font-t3-bold tracking-[0.8px] text-foreground-muted">
+          <Text className="text-3xs font-cookie-bold tracking-[0.8px] text-foreground-muted">
             {label.toUpperCase()}
           </Text>
         </View>

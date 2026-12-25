@@ -1,5 +1,5 @@
-import type { DesktopSnapShotState } from "@t3tools/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+import type { DesktopSnapShotState } from "@cookie-code/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS } from "@cookie-code/contracts/settings";
 import { expect, it } from "vite-plus/test";
 import {
   captureSetupInitialStep,

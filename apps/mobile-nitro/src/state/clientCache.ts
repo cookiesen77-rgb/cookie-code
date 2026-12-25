@@ -1,6 +1,6 @@
-import { Persistence } from "@t3tools/client-runtime/platform";
-import { createRuntimeCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { Persistence } from "@cookie-code/client-runtime/platform";
+import { createRuntimeCommand } from "@cookie-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

@@ -6,12 +6,12 @@ import {
   AuthGrantScope,
   mcpClientScopes,
   type AuthEnvironmentScope,
-} from "@t3tools/contracts/auth";
-import type { DpopFailureReason } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/auth";
+import type { DpopFailureReason } from "@cookie-code/contracts/baseSchemas";
 import {
   EnvironmentHttpForbiddenError,
   EnvironmentScopeRequiredError,
-} from "@t3tools/contracts/environmentConnectHttp";
+} from "@cookie-code/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentConnectApprovalPendingError,
@@ -27,9 +27,9 @@ import {
   type EnvironmentInternalErrorReason,
   type EnvironmentRequestInvalidReason,
   type EnvironmentResourceNotFoundReason,
-} from "@t3tools/contracts/environmentHttp";
-import { parseOAuthScope } from "@t3tools/shared/oauthScope";
-import { causeErrorTag } from "@t3tools/shared/observability";
+} from "@cookie-code/contracts/environmentHttp";
+import { parseOAuthScope } from "@cookie-code/shared/oauthScope";
+import { causeErrorTag } from "@cookie-code/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

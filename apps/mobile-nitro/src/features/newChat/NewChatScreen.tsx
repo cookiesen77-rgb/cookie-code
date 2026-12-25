@@ -1,16 +1,16 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@cookie-code/client-runtime/machine-symbols";
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { AuthFilesystemReadScope } from "@t3tools/contracts/auth";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { truncate } from "@t3tools/shared/String";
+} from "@cookie-code/client-runtime/state/runtime";
+import { sourceControlClients } from "@cookie-code/client-runtime/source-control-clients";
+import { AuthFilesystemReadScope } from "@cookie-code/contracts/auth";
+import type { OrchestrationMessageContext } from "@cookie-code/contracts/composerContext";
+import { resolveEnvironmentMachineKind } from "@cookie-code/contracts/server";
+import { truncate } from "@cookie-code/shared/String";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, part, select } from "gt-i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";

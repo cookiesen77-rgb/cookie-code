@@ -4,17 +4,17 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 
-import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { COOKIE_CODE_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./cookie.ts";
 
 test(
   "Custom thread and history shortcuts keep working from the composer",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("shortcut-work");
+  async ({ cookie, app, browser, screen }) => {
+    const project = await cookie.project("shortcut-work");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl);
+        const client = yield* rpcClient(COOKIE_CODE_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -33,17 +33,20 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    await t3.thread({ project, title: "Third work", messages: ["Third task"] });
-    await t3.thread({ project, title: "Second work", messages: ["Second task"] });
-    const first = await t3.thread({ project, title: "First work", messages: ["First task"] });
+    await cookie.thread({ project, title: "Third work", messages: ["Third task"] });
+    await cookie.thread({ project, title: "Second work", messages: ["Second task"] });
+    const first = await cookie.thread({ project, title: "First work", messages: ["First task"] });
     const restore = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const keybindingsPath = (yield* Path.Path).join(T3_HOME, "userdata/keybindings.json");
+        const keybindingsPath = (yield* Path.Path).join(
+          COOKIE_CODE_HOME,
+          "userdata/keybindings.json",
+        );
         const original = (yield* fs.exists(keybindingsPath))
           ? yield* fs.readFileString(keybindingsPath)
           : null;
-        const client = yield* rpcClient(T3_HOME, app.baseUrl);
+        const client = yield* rpcClient(COOKIE_CODE_HOME, app.baseUrl);
         yield* client["server.upsertKeybinding"]({ key: "ctrl+e", command: "thread.next" });
         yield* client["server.upsertKeybinding"]({ key: "ctrl+q", command: "thread.previous" });
         yield* client["server.upsertKeybinding"]({
@@ -64,7 +67,7 @@ test(
 
     try {
       await browser.setViewport({ width: 1440, height: 900 });
-      await t3.open(first);
+      await cookie.open(first);
       const composer = screen.getByTestId("composer-editor");
       await composer.tap();
       await composer.press("Control+e");

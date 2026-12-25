@@ -1,8 +1,8 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PullRequestCheck } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import type { EnvironmentProject } from "@cookie-code/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { PullRequestCheck } from "@cookie-code/contracts/pullRequest";
+import { SourceControlProviderKind } from "@cookie-code/contracts/sourceControl";
 import { DraftId } from "~/composerDraftStore";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
@@ -141,7 +141,7 @@ const scratchProject = {
   id: ProjectId.make("scratch"),
   environmentId: EnvironmentId.make("environment"),
   title: "No project",
-  workspaceRoot: "/home/user/.t3/scratch",
+  workspaceRoot: "/home/user/.cookie-code/scratch",
   scripts: [],
 };
 const repositoryProject = {

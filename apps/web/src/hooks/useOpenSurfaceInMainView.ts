@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { scopeThreadRef } from "@cookie-code/client-runtime/environment";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
 import { useNavigate } from "@tanstack/react-router";
 
 import { type LinkedThreadSurface, linkedThreadRouteParams } from "../linkedThreadSurface";

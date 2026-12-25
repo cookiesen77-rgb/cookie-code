@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
+import type * as ProviderAdapter from "@cookie-code/provider-core/server/ProviderAdapter";
 
 export type CodexSteerUpdate = Extract<
   ProviderAdapter.ProviderAdapterEvent,

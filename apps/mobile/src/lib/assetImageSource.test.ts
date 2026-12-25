@@ -1,5 +1,5 @@
-import { assetImageCacheKey } from "@t3tools/client-runtime/state/asset-image-cache-key";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { assetImageCacheKey } from "@cookie-code/client-runtime/state/asset-image-cache-key";
+import { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { assetImageSource } from "./assetImageSource";

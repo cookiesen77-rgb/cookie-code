@@ -1,14 +1,17 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { PullRequestLinkedThreadsResult } from "@t3tools/contracts/pullRequest";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import {
+  repositoryGroupingKeyOf,
+  type RepositoryIdentity,
+} from "@cookie-code/contracts/environment";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import type { PullRequestLinkedThreadsResult } from "@cookie-code/contracts/pullRequest";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@t3tools/contracts/threadPullRequest";
-import { canonicalRepositoryPath } from "@t3tools/shared/git";
-import { resolveSelectableModel, type SelectableModelOption } from "@t3tools/shared/model";
+} from "@cookie-code/contracts/threadPullRequest";
+import { canonicalRepositoryPath } from "@cookie-code/shared/git";
+import { resolveSelectableModel, type SelectableModelOption } from "@cookie-code/shared/model";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type {
   NewThreadLink,
@@ -16,11 +19,11 @@ import type {
   PromptLinkRepository,
   PromptLinkResult,
   PromptLinkSourceControl,
-} from "@t3tools/shared/promptLinks";
+} from "@cookie-code/shared/promptLinks";
 import {
   type PromptLinkFormatOptions,
   parseNewThreadLink as parseNewThreadLinkWith,
-} from "@t3tools/shared/promptLinksCopy";
+} from "@cookie-code/shared/promptLinksCopy";
 import { mSource, type M } from "gt-i18n";
 import { sourceControlClients } from "./sourceControlClients.ts";
 import {
@@ -81,7 +84,7 @@ function readRepository(value: string): PromptLinkRepository | null {
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
   if (url.hostname.toLowerCase() === "www.github.com") url.hostname = "github.com";
-  // A link may only clone from a host T3 Code knows.
+  // A link may only clone from a host Cookie Code knows.
   const kind = sourceControlClients.recognizeRemote(url.href)?.kind ?? "unknown";
   if (kind === "unknown") return null;
   const written = url.pathname.replace(/\/+$/u, "").replace(/^\/+/u, "");

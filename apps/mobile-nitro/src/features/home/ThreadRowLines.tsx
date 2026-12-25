@@ -1,18 +1,18 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { ThreadRowProviderInstance } from "@t3tools/client-runtime/state/thread-provider-instance";
+import { MACHINE_SYMBOLS } from "@cookie-code/client-runtime/machine-symbols";
+import type { EnvironmentProject } from "@cookie-code/client-runtime/state/shell";
+import type { ThreadRowProviderInstance } from "@cookie-code/client-runtime/state/thread-provider-instance";
 import {
   resolveSidebarRowLines,
   type SidebarRowLayout,
   type SidebarRowToken,
-} from "@t3tools/client-runtime/thread-row-layout";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
+} from "@cookie-code/client-runtime/thread-row-layout";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@cookie-code/contracts/environment";
 import {
   findSearchTokenRanges,
   splitSearchText,
   type SearchTextPart,
-} from "@t3tools/shared/paletteSearch";
+} from "@cookie-code/shared/paletteSearch";
 import type { ReactNode } from "react";
 import { Platform } from "nitro-ui-core";
 import { Text, View } from "nitro-ui-renderer";

@@ -2,31 +2,34 @@ import * as NetAddress from "effect/net/NetAddress";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { ThreadToolOverrides, McpServerProjectOverrides } from "@t3tools/contracts/agentTools";
+import type {
+  ThreadToolOverrides,
+  McpServerProjectOverrides,
+} from "@cookie-code/contracts/agentTools";
 import {
   EnvironmentId,
   EventId,
   ProjectId,
   ThreadId,
   type ProviderSessionId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/baseSchemas";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2ProviderCapabilities,
   type OrchestrationV2ProviderSession,
   type OrchestrationV2ProviderThread,
   missingWorkspaceMessage,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import {
   ServerSettingsError,
   type ServerSettings as ServerSettingsType,
-} from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/settings";
 import type {
   ThreadPullRequestLink,
   ThreadPullRequestWatch,
-} from "@t3tools/contracts/threadPullRequest";
+} from "@cookie-code/contracts/threadPullRequest";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -49,11 +52,11 @@ import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ProjectEnrichmentService from "../project/ProjectEnrichmentService.ts";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import * as T3ProjectFileLoader from "../project/T3ProjectFileLoader.ts";
+import * as CookieProjectFileLoader from "../project/CookieProjectFileLoader.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as McpProviderSession from "@cookie-code/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@cookie-code/provider-core/server/McpProviderSessions";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -65,7 +68,7 @@ import { normalizeCodexThreadLoadModelSelection } from "./Adapters/CodexAdapter.
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
 import * as EventStore from "./EventStore.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as IdAllocator from "@cookie-code/provider-core/server/IdAllocator";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as AgentPullRequestEnds from "./AgentPullRequestEnds.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -81,7 +84,7 @@ import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as ThreadViewers from "./ThreadViewers.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@cookie-code/provider-core/server/ProviderAdapter";
 
 const layerTestDatabase = SqlitePersistence.layerMemory;
 const layerTestStores = Layer.merge(EventStore.layer, ProjectionStore.layer).pipe(
@@ -832,7 +835,7 @@ function layerTest(input: {
       : layerPausingMcpRegistry(input.pauseResolve);
   const layerProjectMetadata = ProjectEnrichmentService.layer.pipe(
     Layer.provide(RepositoryIdentityResolver.layer),
-    Layer.provide(ProjectFaviconResolver.layer.pipe(Layer.provide(T3ProjectFileLoader.layer))),
+    Layer.provide(ProjectFaviconResolver.layer.pipe(Layer.provide(CookieProjectFileLoader.layer))),
     Layer.provideMerge(WorkspacePaths.layer),
   );
   const layerTestProjectService = RuntimeLayer.layerProjectService.pipe(
@@ -2444,9 +2447,9 @@ it.effect("a pull request watch started by the current run counts as a pending w
                 pullRequests: [
                   {
                     host: "github.com",
-                    repository: "pingdotgg/t3code",
+                    repository: "cookiesen77-rgb/cookie-code",
                     number: 1,
-                    url: "https://github.com/pingdotgg/t3code/pull/1",
+                    url: "https://github.com/cookiesen77-rgb/cookie-code/pull/1",
                     source: "agent",
                     linkedAt: later,
                     snapshot: null,

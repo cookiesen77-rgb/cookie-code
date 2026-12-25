@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestListEntry } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type { PullRequestListEntry } from "@cookie-code/contracts/pullRequest";
+import { SourceControlProviderKind } from "@cookie-code/contracts/sourceControl";
 
 import {
   DEFAULT_PR_LIST_CONTROLS,
@@ -20,10 +20,10 @@ function entry(
     host: "github.com",
     projectId: ProjectId.make("project"),
     projectTitle: "code",
-    repository: "t3/code",
+    repository: "cookie-code/code",
     number,
     title: `PR ${number}`,
-    url: `https://github.com/t3/code/pull/${number}`,
+    url: `https://github.com/cookie-code/code/pull/${number}`,
     author: null,
     headBranch: "feature",
     baseBranch: "main",

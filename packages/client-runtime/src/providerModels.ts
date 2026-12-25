@@ -1,19 +1,22 @@
-import { isManagedSettingPath, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
+import {
+  isManagedSettingPath,
+  type ManagedPolicySummary,
+} from "@cookie-code/contracts/managedPolicy";
+import type { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@cookie-code/contracts/server";
 import type {
   ModelPreferences,
   ServerSettings,
   ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
-import type { CustomModelDefinition } from "@t3tools/shared/model";
-import { foldSearchText } from "@t3tools/shared/path";
+} from "@cookie-code/contracts/settings";
+import type { CustomModelDefinition } from "@cookie-code/shared/model";
+import { foldSearchText } from "@cookie-code/shared/path";
 import {
   applyServerSettingsPatch,
   modelFavoriteChanges,
   resolveModelFavoriteSlug,
   resolveModelPreferences,
-} from "@t3tools/shared/serverSettings";
+} from "@cookie-code/shared/serverSettings";
 import { type M, type Msg, msg, part, plural } from "gt-i18n";
 
 import { readInstanceCustomModels, supportsCustomModels } from "./customModelEditor.ts";

@@ -1,8 +1,11 @@
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { WorktreeLayoutCommand } from "@t3tools/contracts/workspaceFolders";
+import { managedCapabilityDenial } from "@cookie-code/client-runtime/contract-labels";
+import {
+  runAtomCommand,
+  squashAtomCommandFailure,
+} from "@cookie-code/client-runtime/state/runtime";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@cookie-code/contracts/workspaceFolders";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "./rpc/atomRegistry";

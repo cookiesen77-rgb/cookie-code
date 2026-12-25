@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { TERMINAL_WRITE_MAX_LENGTH, type TerminalWriteInput } from "@t3tools/contracts/terminal";
+import {
+  TERMINAL_WRITE_MAX_LENGTH,
+  type TerminalWriteInput,
+} from "@cookie-code/contracts/terminal";
 import {
   createTerminalPasteSession,
   encodeTerminalPaste,

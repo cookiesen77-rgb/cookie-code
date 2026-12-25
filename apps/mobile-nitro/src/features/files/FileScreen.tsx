@@ -1,22 +1,22 @@
-import { projectEntryPath } from "@t3tools/client-runtime/project-entry-path";
+import { projectEntryPath } from "@cookie-code/client-runtime/project-entry-path";
 import { useAtomValue } from "@effect/atom-react";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { ProjectReadFileError } from "@t3tools/contracts/project";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
-import { filePreviewKind, isWorkspaceImagePreviewPath } from "@t3tools/shared/filePreview";
+import type { AssetResource } from "@cookie-code/contracts/assets";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import { ProjectReadFileError } from "@cookie-code/contracts/project";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@cookie-code/shared/delimitedPreview";
+import { filePreviewKind, isWorkspaceImagePreviewPath } from "@cookie-code/shared/filePreview";
 import {
   fileBasename,
   isAbsolutePath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
-} from "@t3tools/shared/path";
+} from "@cookie-code/shared/path";
 import {
   buildReviewCommentTarget,
   FILE_COMMENT_SECTION_TITLE,
   formatReviewSelectedRangeLabel,
   getSelectedReviewCommentLines,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@cookie-code/shared/reviewCommentFormat";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

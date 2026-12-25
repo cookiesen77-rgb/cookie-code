@@ -1,17 +1,17 @@
-import { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, MessageId, ThreadId } from "@cookie-code/contracts/baseSchemas";
 import {
   ComposerContextId,
   type OrchestrationMessageContext,
-} from "@t3tools/contracts/composerContext";
-import type { ServerProviderSkill } from "@t3tools/contracts/server";
-import { collectComposerInlineTokens } from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
+} from "@cookie-code/contracts/composerContext";
+import type { ServerProviderSkill } from "@cookie-code/contracts/server";
+import { collectComposerInlineTokens } from "@cookie-code/shared/composerInlineTokens";
+import { markdownMathRanges } from "@cookie-code/shared/markdownMath";
+import { serializeAssistantCitation } from "@cookie-code/shared/assistantCitations";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   formatComposerContextReference,
   projectComposerContextForProvider,
-} from "@t3tools/shared/composerContextReferences";
+} from "@cookie-code/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 import {
   composerContextEditorTokens,
@@ -22,7 +22,7 @@ import {
   uploadedComposerContext,
   serializeComposerMessageForServer,
 } from "./composerContext";
-import { pullRequestComposerContext } from "@t3tools/client-runtime/pull-request-agent-tasks";
+import { pullRequestComposerContext } from "@cookie-code/client-runtime/pull-request-agent-tasks";
 
 const terminal = {
   version: 1 as const,

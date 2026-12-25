@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "cookiehighlights"],
+  "apple": {
+    "moduleName": "CookieHighlights"
+  },
+  "android": {
+    "namespace": ["app", "cookiehighlights"],
+    "cxxLibName": "CookieHighlights"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/lexer"]
+}

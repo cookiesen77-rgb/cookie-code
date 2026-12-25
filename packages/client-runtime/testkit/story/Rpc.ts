@@ -1,15 +1,18 @@
-import { ClientActivityReportInput } from "@t3tools/contracts/background";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { ClientActivityReportInput } from "@cookie-code/contracts/background";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { WS_METHODS } from "@cookie-code/contracts/rpc";
 import {
   ServerConfig,
   ServerConfigStreamEvent,
   compactProviderModelCapabilities,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@t3tools/contracts/settings";
-import { splitSocketFrame } from "@t3tools/shared/socketFrameParts";
+} from "@cookie-code/contracts/server";
+import {
+  DEFAULT_SERVER_SETTINGS,
+  encodeSparseServerSettings,
+} from "@cookie-code/contracts/settings";
+import { splitSocketFrame } from "@cookie-code/shared/socketFrameParts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

@@ -2,8 +2,8 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { DesktopHostTelemetryMessage } from "@t3tools/contracts/resourceTelemetry";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { DesktopHostTelemetryMessage } from "@cookie-code/contracts/resourceTelemetry";
 import * as Schema from "effect/Schema";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -80,12 +80,12 @@ describe("readEnvironmentFromLoginShell", () => {
       const probe = vi.fn<PosixProbe>(() =>
         Effect.succeed(
           [
-            "__T3CODE_ENV_PATH_START__",
+            "__COOKIE_CODE_ENV_PATH_START__",
             "/a:/b",
-            "__T3CODE_ENV_PATH_END__",
-            "__T3CODE_ENV_SSH_AUTH_SOCK_START__",
+            "__COOKIE_CODE_ENV_PATH_END__",
+            "__COOKIE_CODE_ENV_SSH_AUTH_SOCK_START__",
             "/tmp/secretive.sock",
-            "__T3CODE_ENV_SSH_AUTH_SOCK_END__",
+            "__COOKIE_CODE_ENV_SSH_AUTH_SOCK_END__",
           ].join("\n"),
         ),
       );
@@ -134,7 +134,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         ) => string
       >(
         () =>
-          "__T3CODE_ENV_PATH_START__\nC:\\Users\\testuser\\AppData\\Roaming\\npm\n__T3CODE_ENV_PATH_END__\n",
+          "__COOKIE_CODE_ENV_PATH_START__\nC:\\Users\\testuser\\AppData\\Roaming\\npm\n__COOKIE_CODE_ENV_PATH_END__\n",
       );
 
       expect(
@@ -165,7 +165,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         ) => string
       >(
         () =>
-          "__T3CODE_ENV_FNM_DIR_START__\r\nC:\\Users\\testuser\\AppData\\Roaming\\fnm\r\n__T3CODE_ENV_FNM_DIR_END__\r\n",
+          "__COOKIE_CODE_ENV_FNM_DIR_START__\r\nC:\\Users\\testuser\\AppData\\Roaming\\fnm\r\n__COOKIE_CODE_ENV_FNM_DIR_END__\r\n",
       );
 
       expect(
@@ -182,7 +182,7 @@ describe("readEnvironmentFromWindowsShell", () => {
     "reads a non-ASCII value from the real shell",
     () =>
       Effect.gen(function* () {
-        const name = "T3CODE_TEST_NON_ASCII_PATH";
+        const name = "COOKIE_CODE_TEST_NON_ASCII_PATH";
         const value = "C:\\Users\\Jürgen\\Grüße";
         vi.stubEnv(name, value);
         try {
@@ -205,7 +205,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         if (file === "pwsh.exe") {
           throw new Error("spawn pwsh.exe ENOENT");
         }
-        return "__T3CODE_ENV_PATH_START__\nC:\\Tools\n__T3CODE_ENV_PATH_END__\n";
+        return "__COOKIE_CODE_ENV_PATH_START__\nC:\\Tools\n__COOKIE_CODE_ENV_PATH_END__\n";
       });
 
       expect(
@@ -226,7 +226,8 @@ describe("readEnvironmentFromWindowsShell", () => {
     }),
   );
 
-  const powerShellPath = "__T3CODE_ENV_PATH_START__\nC:\\PowerShell\n__T3CODE_ENV_PATH_END__\n";
+  const powerShellPath =
+    "__COOKIE_CODE_ENV_PATH_START__\nC:\\PowerShell\n__COOKIE_CODE_ENV_PATH_END__\n";
 
   effectIt.effect(
     "expands only expandable registry entries against the inherited Windows environment",
@@ -317,7 +318,7 @@ effectIt.layer(NodeServices.layer)("resolveCommandPath", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3-listed-casing-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "cookie-listed-casing-" });
       const executable = path.join(cwd, "audit-command.cmd");
       yield* fs.writeFileString(executable, "@echo off\n");
 
@@ -569,7 +570,7 @@ effectIt.layer(NodeServices.layer)("resolveSpawnCommand", (it) => {
     Effect.scoped(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const directory = yield* fs.makeTempDirectoryScoped({ prefix: "t3-spawn-" });
+        const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cookie-spawn-" });
         const fixture = NodePath.join(directory, "tool.EXE");
         yield* fs.writeFileString(fixture, "");
         const stat = yield* Effect.promise(() => NodeFS.promises.stat(fixture));
@@ -935,10 +936,10 @@ describe("pathSetupCommand", () => {
       `mkdir -p ~/.config/fish && printf '\\n%s\\n' 'fish_add_path --append --path $HOME/.local/bin' >> ~/.config/fish/config.fish`,
     ],
     [
-      "/opt/t3/bin",
+      "/opt/cookie-code/bin",
       "/bin/zsh",
       "linux",
-      `printf '\\n%s\\n' 'export PATH="$PATH:/opt/t3/bin"' >> ~/.zshrc`,
+      `printf '\\n%s\\n' 'export PATH="$PATH:/opt/cookie-code/bin"' >> ~/.zshrc`,
     ],
     ["C:\\Users\\theo\\.local\\bin", "pwsh", "win32", undefined],
     ["/Users/theo/it's here", "/bin/zsh", "darwin", undefined],

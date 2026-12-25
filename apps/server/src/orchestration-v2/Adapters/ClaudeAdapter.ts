@@ -4,19 +4,19 @@ import {
   compactDynamicToolOutput,
   mcpToolResultOutput,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@cookie-code/shared/toolOutput";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
-} from "@t3tools/provider-core/server/promptSuggestion";
+} from "@cookie-code/provider-core/server/promptSuggestion";
 import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./ClaudeTaskOutputTail.ts";
 import {
   commandDescription,
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@t3tools/shared/toolActivity";
+} from "@cookie-code/shared/toolActivity";
 import { field, text } from "../unknownField.ts";
 import { shouldPrepareBackgroundCompaction } from "../BackgroundCompaction.ts";
 import { mergeWorkflowAgentMetadata, type WorkflowAgentMetadata } from "../workflowAgentAnswers.ts";
@@ -49,9 +49,9 @@ import {
   isUnusedClaudeCompaction,
 } from "./claudePreparedCompaction.ts";
 
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
-import { pastedUrl } from "@t3tools/shared/oauthCallback";
+import { imageMimeTypeFromBytes } from "@cookie-code/shared/image";
+import { viewedImagePreviewPath } from "@cookie-code/shared/mediaPreview";
+import { pastedUrl } from "@cookie-code/shared/oauthCallback";
 import {
   addClaudeLedgerUsage,
   claudeLedgerDelta,
@@ -101,42 +101,42 @@ import type {
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- the SDK takes a Node ChildProcess for the CLI.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeUtil from "node:util";
-import { parseCliArgs } from "@t3tools/shared/cliArgs";
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
+import { parseCliArgs } from "@cookie-code/shared/cliArgs";
+import { fromLenientJson } from "@cookie-code/shared/schemaJson";
 import {
   claudeMcpToolName,
   claudeMcpToolNamePart,
   claudeMcpToolPrefix,
   MCP_APP_OUTPUT_KEY,
   mcpAppToolResourceUri,
-} from "@t3tools/shared/mcpApp";
-import { AgentScope, createScopeStopper } from "@t3tools/shared/AgentScope";
+} from "@cookie-code/shared/mcpApp";
+import { AgentScope, createScopeStopper } from "@cookie-code/shared/AgentScope";
 import * as LaunchedChild from "../../process/launchedChild.ts";
 import * as ProviderProcesses from "../../process/providerProcesses.ts";
 import * as SpawnWorker from "../../process/SpawnWorker.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { routineSpan } from "@t3tools/shared/observability";
-import { applyClaudePromptEffortPrefix, SLASH_COMMAND_PATTERN } from "@t3tools/shared/model";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { routineSpan } from "@cookie-code/shared/observability";
+import { applyClaudePromptEffortPrefix, SLASH_COMMAND_PATTERN } from "@cookie-code/shared/model";
+import { quoteGitPatchPath } from "@cookie-code/shared/gitPatchPath";
+import { compareSemverVersions, parseSemver } from "@cookie-code/shared/semver";
 import {
   CLAUDE_RESUME_COMPACTION_COMPACT_ANSWER,
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   formatClaudeResumeCompactionQuestion,
-} from "@t3tools/shared/claudeCompaction";
-import { mcpServerVariableRecord, type ResolvedMcpServer } from "@t3tools/contracts/agentTools";
+} from "@cookie-code/shared/claudeCompaction";
+import { mcpServerVariableRecord, type ResolvedMcpServer } from "@cookie-code/contracts/agentTools";
 import {
   TrimmedNonEmptyString,
   type MessageId,
   type ProviderThreadId,
   type RunId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/baseSchemas";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/chatAttachment";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   isCompactionCommandMessage,
   parseGoalCommand,
@@ -160,9 +160,9 @@ import {
   type OrchestrationV2WorkflowRunHandles,
   type OrchestrationV2TurnItem,
   type OrchestrationV2WebSearchResult,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderMcpSignInError } from "@t3tools/contracts/provider";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/orchestrationV2";
+import { ProviderMcpSignInError } from "@cookie-code/contracts/provider";
+import type { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import type {
   ProviderApprovalDecision,
   ProviderApprovalFullAccessOverride,
@@ -170,13 +170,13 @@ import type {
   ProviderApprovalPushHooks,
   ProviderRequestKind,
   ProviderUserInputAnswers,
-} from "@t3tools/contracts/providerPolicy";
-import type { ProviderRuntimeModeLimitReason } from "@t3tools/contracts/server";
+} from "@cookie-code/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimitReason } from "@cookie-code/contracts/server";
 import {
   type AgentFeedbackMode,
   ClaudeSettings,
   resolveIdleCompaction,
-} from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/settings";
 
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure note filter.
@@ -188,7 +188,7 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
-import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
+import { directoryCandidateNames } from "@cookie-code/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as Exit from "effect/Exit";
@@ -197,7 +197,7 @@ import * as Scope from "effect/Scope";
 import * as Schedule from "effect/Schedule";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+import * as FeatureFlags from "@cookie-code/shared/FeatureFlags";
 import * as Path from "effect/Path";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
@@ -245,9 +245,9 @@ import { NativeTelemetryClient } from "../../resourceTelemetry/NativeTelemetryCl
 import * as PortScanner from "../../preview/PortScanner.ts";
 import * as ProcessRunner from "../../processRunner.ts";
 import * as ServerSettings from "../../serverSettings.ts";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import { spawnAndCollect } from "@t3tools/provider-core/server/snapshotProbe";
-import { signalProcessGroup } from "@t3tools/provider-core/server/processGroup";
+import { expandHomePath } from "@cookie-code/provider-core/server/pathExpansion";
+import { spawnAndCollect } from "@cookie-code/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@cookie-code/provider-core/server/processGroup";
 import {
   claudeLocalSettingsDirectory,
   claudeSignedOutMessage,
@@ -268,50 +268,50 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@cookie-code/provider-core/server/ProviderEventLoggers";
 import {
   claudeRateLimitEventToUpdate,
   type ClaudeScopedLimitNames,
 } from "../../provider/claudeUsageLimits.ts";
-import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@cookie-code/provider-core/server/snapshot";
 import {
-  T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
-  t3CodeOrchestrationInstructions,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+  COOKIE_CODE_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  COOKIE_CODE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
+  cookieCodeOrchestrationInstructions,
+} from "@cookie-code/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@cookie-code/provider-core/server/runtimeInstructions";
 import {
   extractStreamedToolField,
   mcpToolPresentation,
   normalizeMcpText,
   STREAMED_TOOL_JSON_SCAN_LIMIT,
-} from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@cookie-code/provider-core/server/mcpToolPresentation";
+import * as McpProviderSession from "@cookie-code/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@cookie-code/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@cookie-code/provider-core/server/IdAllocator";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
   providerProcessExitGuidance,
-} from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@cookie-code/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@cookie-code/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@cookie-code/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@cookie-code/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapterDriver";
+} from "@cookie-code/provider-core/server/adapterDriver";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@t3tools/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+} from "@cookie-code/provider-core/server/notification";
+import * as ProviderContinuationRequests from "@cookie-code/provider-core/server/ProviderContinuationRequests";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@cookie-code/provider-core/server/subagentProjection";
 
 import {
   CLAUDE_DEFAULT_INSTANCE_ID,
@@ -508,7 +508,7 @@ const CLAUDE_STDERR_DRAIN_TIMEOUT = Duration.seconds(1);
 // How often a working CLI's process tree is recorded when no agent scope will stop what it leaves.
 const CLAUDE_DESCENDANT_POLL = "1 second";
 // Names one CLI in the environment of every process it starts, so a detached job is found by it.
-const CLAUDE_CLI_MARKER_ENV = "T3CODE_CLAUDE_CLI";
+const CLAUDE_CLI_MARKER_ENV = "COOKIE_CODE_CLAUDE_CLI";
 const CLAUDE_FORKED_SKILL_TRANSCRIPT_POLL = "1 second";
 // Claude Code's refusal of bypassPermissions as root, which it explains only on stderr.
 const CLAUDE_ROOT_REFUSAL =
@@ -560,7 +560,7 @@ export function spawnClaudeProcessGroup(
     [
       "-c",
       CLAUDE_GROUP_WATCH_SCRIPT,
-      "t3-claude",
+      "cookie-claude",
       cwd.startsWith("/") ? cwd : `./${cwd}`,
       options.command,
       ...options.args,
@@ -1207,7 +1207,7 @@ function claudeRuleToolPatterns(
 
 /**
  * Whether the rules may cover a tool of this server. Claude matches a tool's full name, then again under
- * server aliases T3 can't list. An alias has no `__` and keeps the tool part, so a rule is ruled out only
+ * server aliases Cookie can't list. An alias has no `__` and keeps the tool part, so a rule is ruled out only
  * by its tool part or by naming another listed server. A false match only refuses a card's call, or asks first.
  */
 function claudeRulesMayCoverMcpTool(input: {
@@ -1247,7 +1247,7 @@ function claudeRulesMayCoverMcpTool(input: {
 
 /**
  * Claude reports `annotations` as `readOnly`/`destructive`/`openWorld`; apps expect MCP's `*Hint` names.
- * Card calls skip Claude's permission check, so `readOnlyHint`, which skips T3's prompt, needs readable
+ * Card calls skip Claude's permission check, so `readOnlyHint`, which skips Cookie's prompt, needs readable
  * rules with no ask or deny rule that may cover the tool.
  */
 function claudeMcpToolForApps(
@@ -1721,7 +1721,7 @@ const forkClaudeSessionInWorker = Effect.fn("forkClaudeSessionInWorker")(functio
 
 const CLAUDE_CAN_USE_TOOL_SHADOWED_WARNING = "CLAUDE_SDK_CAN_USE_TOOL_SHADOWED";
 
-// query() warns when canUseTool meets bypassPermissions or bare allowedTools. T3 installs
+// query() warns when canUseTool meets bypassPermissions or bare allowedTools. Cookie installs
 // canUseTool in every mode on purpose (AskUserQuestion, ask rules), so it is per-session noise.
 function withoutClaudeCanUseToolShadowedWarning<A>(run: () => A): A {
   const emitWarning = process.emitWarning;
@@ -2130,7 +2130,8 @@ export const makeClaudeQueryRunner = (
         !Object.hasOwn(options.extraArgs ?? {}, "sdk-url") &&
         !options.executableArgs?.some((arg) => arg.startsWith("--sdk-url"))
           ? Object.entries(mcpServers ?? {}).filter(
-              ([name]) => name !== CLAUDE_T3_MCP_SERVER && input.retryMcpInBackground?.(name),
+              ([name]) =>
+                name !== CLAUDE_COOKIE_CODE_MCP_SERVER && input.retryMcpInBackground?.(name),
             )
           : [];
       const closeStdio = Effect.sync(() => stdio?.close());
@@ -2568,7 +2569,7 @@ export const makeClaudeQueryRunner = (
             catch: (cause) => queryRunnerError(cause, "callMcpTool"),
           }),
         // getSettings exists at runtime but is missing from the SDK's Query type. Only let
-        // T3 prepare a paid summary after disabling Claude's own precompute for this query.
+        // Cookie prepare a paid summary after disabling Claude's own precompute for this query.
         claimBackgroundCompaction: yield* Effect.cached(
           Effect.tryPromise({
             try: async () => {
@@ -2698,16 +2699,18 @@ export const makeClaudeQueryRunner = (
           return yield* openQuery({ ...retry, options: { ...options, sessionId } });
         });
         const servers = input.options.mcpServers ?? {};
-        const userServers = Object.keys(servers).filter((name) => name !== CLAUDE_T3_MCP_SERVER);
+        const userServers = Object.keys(servers).filter(
+          (name) => name !== CLAUDE_COOKIE_CODE_MCP_SERVER,
+        );
         // Claude answers no request while it retries one server's connect, so which server
-        // held registration twice is unknown; the last reopen keeps only T3's own server.
+        // held registration twice is unknown; the last reopen keeps only Cookie's own server.
         const withoutUserServers = reopen({
           ...input,
           mcpSession: undefined,
           options: {
             ...input.options,
             mcpServers: Object.fromEntries(
-              Object.entries(servers).filter(([name]) => name === CLAUDE_T3_MCP_SERVER),
+              Object.entries(servers).filter(([name]) => name === CLAUDE_COOKIE_CODE_MCP_SERVER),
             ),
           },
         }).pipe(
@@ -2873,7 +2876,7 @@ export function claudeQueryEnvironment(
 }
 
 // Claude Code's auto tool search sends every MCP schema in full while they fit under a share of the
-// context window, which T3's tools do on 1M models. auto:0 already means on and auto:100 off.
+// context window, which Cookie's tools do on 1M models. auto:0 already means on and auto:100 off.
 function claudeToolSearchOverride(value: string | undefined): "true" | undefined {
   if (value === undefined) return undefined;
   if (value === "auto") return "true";
@@ -2968,17 +2971,17 @@ function splitClaudeSleepTimerSteps(tail: string): string[] | undefined {
 const LISTED_BACKGROUND_TASK_IDS_MAX = 256;
 
 // Claude Code defers most MCP tools behind ToolSearch, and the system prompt tells it when
-// to reach for t3_background_wait.
+// to reach for cookie__background_wait.
 const CLAUDE_BACKGROUND_WAIT_INSTRUCTIONS = `
 ### Waiting
 
-To wait for background work (not dev servers), call \`t3_background_wait\` before your turn ends. If only the user can end it (sign-in), add \`needsUserAction: true\`.
+To wait for background work (not dev servers), call \`cookie__background_wait\` before your turn ends. If only the user can end it (sign-in), add \`needsUserAction: true\`.
 `;
 
-// Claude Code words every `Query.backgroundTasks` move as the user's, and only T3 calls it.
+// Claude Code words every `Query.backgroundTasks` move as the user's, and only Cookie calls it.
 const CLAUDE_BACKGROUND_MOVE_INSTRUCTIONS = `
 
-"Manually backgrounded by user" means T3 Code moved it to deliver a message, not the user.`;
+"Manually backgrounded by user" means Cookie Code moved it to deliver a message, not the user.`;
 
 // Claude 5.1+ returns text written before a tool call as a progress update, which the API
 // returns only as a summary.
@@ -2989,7 +2992,7 @@ Text you write before a tool call may reach the user only as a one-line summary.
 `;
 
 // Claude reads a CLAUDE.md that names a missing browser CLI as the user asking for it, and installs it.
-const CLAUDE_BROWSER_INSTRUCTIONS = `${T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()} A browser tool that project docs name but that is not installed is no reason to switch: use preview, and do not install it.`;
+const CLAUDE_BROWSER_INSTRUCTIONS = `${COOKIE_CODE_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()} A browser tool that project docs name but that is not installed is no reason to switch: use preview, and do not install it.`;
 
 // Native subagents start from their task, not this session's system prompt.
 const subagentInstructions =
@@ -3019,9 +3022,9 @@ export function makeClaudeQueryOptions(input: {
   readonly environment?: NodeJS.ProcessEnv;
   readonly mcpServers?: ClaudeQueryOptions["mcpServers"];
   readonly agentFeedback?: AgentFeedbackMode;
-  /** The thread's T3 MCP session holds the `preview` capability. */
+  /** The thread's Cookie MCP session holds the `preview` capability. */
   readonly browserToolsAvailable?: boolean;
-  /** The thread's T3 MCP session holds the `device` capability. */
+  /** The thread's Cookie MCP session holds the `device` capability. */
   readonly deviceToolsAvailable?: boolean;
   readonly homeWidgetsAvailable?: boolean;
   readonly tools?: ClaudeAgentSdkQueryTools;
@@ -3141,7 +3144,7 @@ export function makeClaudeQueryOptions(input: {
   const agentFeedback = input.mcpServers === undefined ? "off" : (input.agentFeedback ?? "off");
   const options: ClaudeAgentSdkQueryOptions = {
     model: compiledSelection.apiModelId,
-    // T3 names threads; a supplied title skips Claude's redundant naming request.
+    // Cookie names threads; a supplied title skips Claude's redundant naming request.
     ...(input.title === undefined ? {} : { title: input.title }),
     tools: claudeAgentSdkQueryToolsForSdk(selectedTools),
     permissionMode:
@@ -3198,16 +3201,16 @@ export function makeClaudeQueryOptions(input: {
           runtimePolicy: { cwd: input.cwd, workspace: input.workspace },
         }) +
           CLAUDE_BACKGROUND_MOVE_INSTRUCTIONS +
-          (input.mcpServers?.[CLAUDE_T3_MCP_SERVER] === undefined
+          (input.mcpServers?.[CLAUDE_COOKIE_CODE_MCP_SERVER] === undefined
             ? ""
-            : t3CodeOrchestrationInstructions({
+            : cookieCodeOrchestrationInstructions({
                 widgetRouting: input.homeWidgetsAvailable === true,
               }) +
               CLAUDE_BACKGROUND_WAIT_INSTRUCTIONS +
               CLAUDE_SEND_TO_USER_INSTRUCTIONS +
               (browserInstructions ? `\n${CLAUDE_BROWSER_INSTRUCTIONS}\n` : "") +
               (deviceInstructions
-                ? `\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH}\n`
+                ? `\n${COOKIE_CODE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH}\n`
                 : "")),
         ...launchAppendSystemPrompt,
       ].join("\n\n"),
@@ -3224,7 +3227,7 @@ export function makeClaudeQueryOptions(input: {
                           [
                             ...(browserInstructions ? [CLAUDE_BROWSER_INSTRUCTIONS] : []),
                             ...(deviceInstructions
-                              ? [T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH]
+                              ? [COOKIE_CODE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH]
                               : []),
                           ].join("\n\n"),
                         ),
@@ -3293,39 +3296,39 @@ const readClaudeAppendSystemPromptFile = Effect.fnUntraced(function* (input: {
     );
 });
 
-export const CLAUDE_T3_MCP_TOOL_WILDCARD = "mcp__t3-code__*";
+export const CLAUDE_COOKIE_CODE_MCP_TOOL_WILDCARD = "mcp__cookie-code__*";
 
 // Keep in sync with OrchestratorToolkit Tool.Readonly annotations; ClaudeAdapter.test.ts checks this.
-export const CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
-  "mcp__t3-code__orchestrator_capabilities",
-  "mcp__t3-code__list_scheduled_tasks",
-  "mcp__t3-code__t3_background_wait",
-  "mcp__t3-code__t3_thread_list",
-  "mcp__t3-code__t3_thread_wait",
-  "mcp__t3-code__t3_worktree_status",
-  "mcp__t3-code__t3_worktree_list",
-  "mcp__t3-code__t3_project_list",
-  "mcp__t3-code__t3_project_read",
-  "mcp__t3-code__t3_thread_search",
-  "mcp__t3-code__t3_preview_list",
-  "mcp__t3-code__t3_environment_read",
-  "mcp__t3-code__t3_environment_links",
-  "mcp__t3-code__t3_mcp_servers_read",
-  "mcp__t3-code__t3_theme_read",
-  "mcp__t3-code__t3_widget_list",
-  "mcp__t3-code__html_preview",
-  "mcp__t3-code__html_render",
-  "mcp__t3-code__send_to_user",
-  "mcp__t3-code__t3_submit_output",
+export const CLAUDE_READ_ONLY_COOKIE_CODE_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
+  "mcp__cookie-code__orchestrator_capabilities",
+  "mcp__cookie-code__list_scheduled_tasks",
+  "mcp__cookie-code__cookie_background_wait",
+  "mcp__cookie-code__cookie_thread_list",
+  "mcp__cookie-code__cookie_thread_wait",
+  "mcp__cookie-code__cookie_worktree_status",
+  "mcp__cookie-code__cookie_worktree_list",
+  "mcp__cookie-code__cookie_project_list",
+  "mcp__cookie-code__cookie_project_read",
+  "mcp__cookie-code__cookie_thread_search",
+  "mcp__cookie-code__cookie_preview_list",
+  "mcp__cookie-code__cookie_environment_read",
+  "mcp__cookie-code__cookie_environment_links",
+  "mcp__cookie-code__cookie_mcp_servers_read",
+  "mcp__cookie-code__cookie_theme_read",
+  "mcp__cookie-code__cookie_widget_list",
+  "mcp__cookie-code__html_preview",
+  "mcp__cookie-code__html_render",
+  "mcp__cookie-code__send_to_user",
+  "mcp__cookie-code__cookie_submit_output",
 ];
 
-// The name this adapter registers T3's MCP server under, and so the one Claude gives for it.
-const CLAUDE_T3_MCP_SERVER = "t3-code";
+// The name this adapter registers Cookie's MCP server under, and so the one Claude gives for it.
+const CLAUDE_COOKIE_CODE_MCP_SERVER = "cookie-code";
 
 // request_secret can wait an hour; exceed Claude's default 60 s timeout.
-export const CLAUDE_T3_MCP_TOOL_TIMEOUT_MS = 65 * 60 * 1_000;
+export const CLAUDE_COOKIE_CODE_MCP_TOOL_TIMEOUT_MS = 65 * 60 * 1_000;
 
-// allowedTools pre-approves calls; tools controls availability. Pre-approve T3 tools for headless modes,
+// allowedTools pre-approves calls; tools controls availability. Pre-approve Cookie tools for headless modes,
 // limited to annotated read-only tools in read-only sandboxes.
 
 export function claudeMcpQueryOverrides(input: {
@@ -3343,21 +3346,21 @@ export function claudeMcpQueryOverrides(input: {
   }
   const tools = session.tools ?? McpProviderSession.EMPTY_MCP_PROVIDER_SESSION_TOOLS;
   const mcpAllowedTools = input.readOnlySandbox
-    ? CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS
-    : [CLAUDE_T3_MCP_TOOL_WILDCARD];
+    ? CLAUDE_READ_ONLY_COOKIE_CODE_MCP_ALLOWED_TOOLS
+    : [CLAUDE_COOKIE_CODE_MCP_TOOL_WILDCARD];
   // The user's servers are not pre-approved: full access already skips the
   // prompt, so an allow rule would only bypass the modes that ask to approve.
   return {
     allowedTools: Array.from(new Set([...(input.allowedTools ?? []), ...mcpAllowedTools])),
     mcpServers: {
       ...claudeUserMcpServers(tools.servers),
-      [CLAUDE_T3_MCP_SERVER]: {
+      [CLAUDE_COOKIE_CODE_MCP_SERVER]: {
         type: "http",
         url: session.endpoint,
         headers: {
           Authorization: session.authorizationHeader,
         },
-        timeout: CLAUDE_T3_MCP_TOOL_TIMEOUT_MS,
+        timeout: CLAUDE_COOKIE_CODE_MCP_TOOL_TIMEOUT_MS,
       },
     },
     ...claudeToolSwitchSettings(tools),
@@ -5588,7 +5591,7 @@ export function permissionResultFromDecision(input: {
   readonly toolUseID: string;
   readonly suggestions?: Parameters<CanUseTool>[2]["suggestions"];
   readonly feedback?: string;
-  /** Under an administrator's ceiling, T3 Code's mode is the only one; Claude cannot switch it. */
+  /** Under an administrator's ceiling, Cookie Code's mode is the only one; Claude cannot switch it. */
   readonly managedCeiling?: boolean;
 }): PermissionResult {
   if (input.decision === "accept" || input.decision === "acceptForSession") {
@@ -5999,7 +6002,7 @@ function claudeRewrittenVersion(
     : undefined;
 }
 
-/** T3's own wording names Claude already, and so does some of Claude Code's. */
+/** Cookie's own wording names Claude already, and so does some of Claude Code's. */
 const claudeQuoteSource = (text: string) => (/^\s*Claude\b/.test(text) ? undefined : "Claude Code");
 
 function providerFailureFromResult(
@@ -6516,7 +6519,7 @@ interface ClaudeLiveQueryContext {
   transcriptPath: string | undefined;
 }
 
-// Once T3 stops the process or its output ends, it takes no further input.
+// Once Cookie stops the process or its output ends, it takes no further input.
 const hasClaudeQueryEnded = (query: ClaudeLiveQueryContext): boolean =>
   query.stopping || query.streamEnded;
 
@@ -6780,7 +6783,7 @@ function claudeTaskString(value: unknown, key: string): string | undefined {
 }
 
 // A Claude Code mod can hold a tool call until the user acts in its terminal
-// pane. T3 cannot provide the requested pane interaction.
+// pane. Cookie cannot provide the requested pane interaction.
 // Passive panes never request focus and keep working.
 function claudeFocusRequestedPanePlugin(message: SDKMessage): string | null {
   if (message.type !== "system" || claudeTaskField(message, "subtype") !== "ui_panes") return null;
@@ -6915,7 +6918,7 @@ const claudeTaskListDirectory = Effect.fnUntraced(function* (
   return path.join(configDir, "tasks", listId.replace(/[^a-zA-Z0-9_-]/g, "-"));
 });
 
-// Sessions started before T3 set CLAUDE_CODE_TASK_LIST_ID keep their tasks under the session id.
+// Sessions started before Cookie set CLAUDE_CODE_TASK_LIST_ID keep their tasks under the session id.
 const adoptClaudeSessionTaskList = Effect.fnUntraced(
   function* (input: {
     readonly environment: NodeJS.ProcessEnv;
@@ -7045,7 +7048,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             : session.gatewaySignInRequired(server),
         ),
       );
-  // `onElicitation` shows T3 Code's own requests and passes on the person's answer to each.
+  // `onElicitation` shows Cookie Code's own requests and passes on the person's answer to each.
   yield* mcpSessions.showsApprovalRequests(adapterOptions.instanceId);
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const serverSettings = yield* Effect.serviceOption(ServerSettings.ServerSettingsService);
@@ -7628,8 +7631,8 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           new Map<string, OrchestrationV2ProviderThread>(),
         );
         const goalsByNativeThread = new Map<string, OrchestrationV2ProviderGoal | null>();
-        // The title T3 last applied to each native session, so a turn renames it only when the
-        // thread title changed. A native `/rename` T3 never applied survives later turns.
+        // The title Cookie last applied to each native session, so a turn renames it only when the
+        // thread title changed. A native `/rename` Cookie never applied survives later turns.
         const appliedSessionTitles = new Map<string, string>();
         // Claude's compaction point for sessions with no window configured, read from the live
         // session once per turn. Only background compaction uses it: token usage leaves it out.
@@ -7644,7 +7647,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
         const subagentToolCalls = new Map<string, ActiveClaudeToolCall>();
         const pendingSubagentLaunchesByToolUseId = new Map<string, PendingClaudeSubagentLaunch>();
         const settledTurnByNativeThread = new Map<string, ActiveClaudeTurnContext>();
-        // Runs T3 stopped reading at their turn's end, though Claude can keep working on their agents.
+        // Runs Cookie stopped reading at their turn's end, though Claude can keep working on their agents.
         const runsClosedToAgents = new Set<RunId>();
         const subagentStopOutcomes = new Map<
           string,
@@ -7965,7 +7968,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             }
           >(),
         );
-        // The last turn whose first event is out. T3 drops a request that comes before that event.
+        // The last turn whose first event is out. Cookie drops a request that comes before that event.
         let announcedTurn: ActiveClaudeTurnContext | null = null;
         // Completes when a turn is announced or a wake is retired; replaced each time.
         let turnChange = Deferred.makeUnsafe<void>();
@@ -10920,7 +10923,8 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             );
             liveQuery.checkMcpStartup = statuses.some((status) => status.status === "pending");
             for (const status of statuses) {
-              if (status.scope === "claudeai" || status.name === CLAUDE_T3_MCP_SERVER) continue;
+              if (status.scope === "claudeai" || status.name === CLAUDE_COOKIE_CODE_MCP_SERVER)
+                continue;
               if (liveQuery.options.mcpServers?.[status.name]) {
                 const key = startupKey(liveQuery.options, liveQuery.program, status.name);
                 const version = liveQuery.claudeCodeVersion;
@@ -11010,7 +11014,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             const { liveQuery, toolCall } = input;
             if (
               !toolCall.toolName.startsWith("mcp__") ||
-              toolCall.toolName.startsWith("mcp__t3-code__") ||
+              toolCall.toolName.startsWith("mcp__cookie-code__") ||
               !claudeSupportsMcpApps(liveQuery.capabilities)
             ) {
               return undefined;
@@ -12008,7 +12012,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             liveQuery !== null &&
             !liveQuery.stopping &&
             liveQuery.lastTurn === input.context;
-          // Agents do not outlive a stalled turn, whose process T3 is closing, or a replayed failure
+          // Agents do not outlive a stalled turn, whose process Cookie is closing, or a replayed failure
           // from a process that has since exited.
           const resultSource = input.result && bufferedWakeSources.get(input.result);
           const agentsContinue =
@@ -13705,7 +13709,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               failure: makeProviderFailure({
                 class: "provider_error",
                 code: "claude_mod_ui_unsupported",
-                message: `The Claude Code mod "${focusedPlugin}" is waiting for input in its terminal pane, which T3 Code cannot show. Disable the mod for sessions run from T3 Code, or run the task in the Claude Code terminal.`,
+                message: `The Claude Code mod "${focusedPlugin}" is waiting for input in its terminal pane, which Cookie Code cannot show. Disable the mod for sessions run from Cookie Code, or run the task in the Claude Code terminal.`,
               }),
             });
             // Closing ends the CLI process and abandons the held tool call
@@ -15682,7 +15686,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           return undefined;
         });
 
-        // Claude can start a turn on its own and ask before T3 opens the run that shows it. Asking in
+        // Claude can start a turn on its own and ask before Cookie opens the run that shows it. Asking in
         // that run keeps its card, answer, plan and stop where every other turn has them.
         const askerOf = Effect.fnUntraced(
           function* (agentId: string | undefined, holder: "agent" | "turn", _signal: AbortSignal) {
@@ -15711,7 +15715,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                   }
                 }
                 const wake = (yield* Ref.get(requestedContinuations)).get(live.nativeThreadId);
-                // Claude's own request proves a wake, but T3 may not have read that wake's start.
+                // Claude's own request proves a wake, but Cookie may not have read that wake's start.
                 // A cancelled wake never gets a run.
                 if (
                   wake === undefined ? agentId !== undefined || unoffered : wake.retired !== null
@@ -16035,10 +16039,10 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             return { action: "cancel" } satisfies ElicitationResult;
           }
           const { context } = asker;
-          // T3's own tools leave what they ask with the thread's MCP session while they wait.
-          // A request is T3's when it is one of those, whatever a server calls itself.
+          // Cookie's own tools leave what they ask with the thread's MCP session while they wait.
+          // A request is Cookie's when it is one of those, whatever a server calls itself.
           const ownRequest =
-            request.serverName === CLAUDE_T3_MCP_SERVER
+            request.serverName === CLAUDE_COOKIE_CODE_MCP_SERVER
               ? yield* mcpSessions.findApprovalRequest(context.input.threadId, request.message)
               : undefined;
           const grantKey = `${request.serverName}\u0000${request.message}`;
@@ -16049,7 +16053,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               requestedSchema: request.requestedSchema,
             });
           // Only forms that advertise a session choice can reuse or store a session grant;
-          // T3 Code's own requests never do either.
+          // Cookie Code's own requests never do either.
           if (sessionGrantOffered && (yield* Ref.get(mcpElicitationSessionGrants)).has(grantKey)) {
             return acceptance;
           }
@@ -16059,7 +16063,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             yield* releaseHeldRootFrames(context);
           }
 
-          // The SDK's requestId names this control request; T3 allocates its own
+          // The SDK's requestId names this control request; Cookie allocates its own
           // runtime request id from it.
           const nativeRequestId = `mcp-elicitation:${callbackOptions.requestId}`;
           const artifacts = yield* buildApprovalRequestArtifacts({
@@ -16068,7 +16072,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             nativeRequestId,
             requestKind: "mcp-elicitation",
             prompt: request.message,
-            // T3 Code asking is the app itself, so there is no other app to name.
+            // Cookie Code asking is the app itself, so there is no other app to name.
             ...(ownRequest === undefined
               ? { appName: request.displayName ?? request.title ?? request.serverName }
               : { pushHooks: ownRequest.pushHooks }),
@@ -16146,7 +16150,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               runtimeRequest: { ...artifacts.request, status: "cancelled", resolvedAt: now },
             });
           }
-          // The person's answer in the app is what T3 Code's own request goes by, so it is
+          // The person's answer in the app is what Cookie Code's own request goes by, so it is
           // left with the request before the CLI carries a reply back.
           if (ownRequest !== undefined) {
             yield* mcpSessions.answerApprovalRequests(
@@ -16509,7 +16513,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             mcpSession = yield* mcpSession.refreshGatewayTools(turnInput.appThread);
           }
           // Claude Code defers its goal Stop hook only for its own background tasks, so a goal
-          // re-prompts in a loop while T3 work that will wake this thread is still running.
+          // re-prompts in a loop while Cookie work that will wake this thread is still running.
           const onStop: HookCallback = (hookInput) =>
             runPromise(
               Effect.gen(function* () {
@@ -17099,7 +17103,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                       (server) =>
                         (server.status === "pending" ||
                           server.status === "needs-auth" ||
-                          // A server T3 relays fails when T3 must sign it in again.
+                          // A server Cookie relays fails when Cookie must sign it in again.
                           server.status === "failed") &&
                         // claude.ai connectors the user never connected need a sign-in too.
                         !server.name.startsWith("claude.ai "),
@@ -17147,7 +17151,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                       }
                     }
                   }
-                  // A new process reports subagents lost in a crash as stopped, as if T3 had asked.
+                  // A new process reports subagents lost in a crash as stopped, as if Cookie had asked.
                   if (
                     message.type === "system" &&
                     (message.subtype === "task_started" ||
@@ -17559,7 +17563,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                 }
                 const nativeItemId = `bypass-policy-downgrade:${context.providerTurnId}`;
                 const notice =
-                  "T3 could not confirm Claude bypass permissions here, so Full access is running with approval checks.";
+                  "Cookie could not confirm Claude bypass permissions here, so Full access is running with approval checks.";
                 yield* emitProviderEvent({
                   type: "turn_item.updated",
                   driver: CLAUDE_PROVIDER,
@@ -18880,7 +18884,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                     detail: `Claude session ${nativeThreadId} has no conversation to resume.`,
                   });
                 }
-                // A session imported from the terminal has history but no T3
+                // A session imported from the terminal has history but no Cookie
                 // provider turns; opening it with sessionId fails "already in use".
                 if (transcript === "conversation") {
                   yield* Ref.update(openedNativeThreads, (current) =>
@@ -19090,7 +19094,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               const authorizationUrl = yield* liveQuery.query.mcpAuthenticate(server).pipe(
                 Effect.mapError(
                   () =>
-                    // oxlint-disable-next-line t3code/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+                    // oxlint-disable-next-line cookie-code/require-error-cause -- RPC wire error with no cause field; clients show only this detail
                     new ProviderMcpSignInError({
                       server,
                       detail: `Claude couldn't start the sign-in to ${server}.`,
@@ -19107,7 +19111,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               yield* liveQuery.query.reconnectMcpServer(server).pipe(
                 Effect.mapError(
                   () =>
-                    // oxlint-disable-next-line t3code/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+                    // oxlint-disable-next-line cookie-code/require-error-cause -- RPC wire error with no cause field; clients show only this detail
                     new ProviderMcpSignInError({
                       server,
                       detail: `Signed in, but ${server} didn't reconnect. Restart the agent session to use it.`,

@@ -9,12 +9,12 @@ import {
   makeThreadCacheWriteOrder,
   storedThreadIsOlderThan,
   yieldToHostTimer,
-} from "@t3tools/client-runtime/platform";
-import { EnvironmentQueryStore } from "@t3tools/client-runtime/state/query-persistence";
-import { decodeStoredShellSnapshot } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ServerConfig, ServerProviders } from "@t3tools/contracts/server";
-import { ServerSettingsFullWire } from "@t3tools/contracts/settings";
+} from "@cookie-code/client-runtime/platform";
+import { EnvironmentQueryStore } from "@cookie-code/client-runtime/state/query-persistence";
+import { decodeStoredShellSnapshot } from "@cookie-code/client-runtime/state/shell";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { ServerConfig, ServerProviders } from "@cookie-code/contracts/server";
+import { ServerSettingsFullWire } from "@cookie-code/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -22,7 +22,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { t3Platform, toArrayBuffer } from "../platform/native.ts";
+import { cookiePlatform, toArrayBuffer } from "../platform/native.ts";
 import { onLiveThreadShellDrawn } from "../platform/startupTrace.ts";
 import { isListScrolling, waitForScrollIdle } from "../ui/uikit.ts";
 import { createImageStore } from "./imageStore.ts";
@@ -276,48 +276,50 @@ const paths = {
 };
 
 const sharedQueryStore = createEnvironmentQueryStore({
-  readFile: (path) => t3Platform().readCacheFile(path),
-  writeFile: (path, contents) => t3Platform().writeCacheFile(path, contents),
+  readFile: (path) => cookiePlatform().readCacheFile(path),
+  writeFile: (path, contents) => cookiePlatform().writeCacheFile(path, contents),
   waitUntilIdle: waitUntilScrollIdle,
 });
 
 export const queryStoreLayer = Layer.succeed(EnvironmentQueryStore, sharedQueryStore.store);
 
 export const imageStore = createImageStore({
-  readFile: (path) => t3Platform().readCacheFileBytes(path),
-  writeFile: (path, bytes) => t3Platform().writeCacheFileBytes(path, bytes),
-  removeFiles: (path) => t3Platform().removeCacheFiles(path),
-  filesSize: (path) => t3Platform().cacheFilesSize(path),
+  readFile: (path) => cookiePlatform().readCacheFileBytes(path),
+  writeFile: (path, bytes) => cookiePlatform().writeCacheFileBytes(path, bytes),
+  removeFiles: (path) => cookiePlatform().removeCacheFiles(path),
+  filesSize: (path) => cookiePlatform().cacheFilesSize(path),
   fileName: (key) =>
     Hex.encode(
-      new Uint8Array(t3Platform().digest("SHA-256", toArrayBuffer(new TextEncoder().encode(key)))),
+      new Uint8Array(
+        cookiePlatform().digest("SHA-256", toArrayBuffer(new TextEncoder().encode(key))),
+      ),
     ),
 });
 
 /** Bytes the environment's cached files take on disk; 0 when it has none or the read fails. */
 export const environmentCacheSize = (environmentId: EnvironmentId): Promise<number> =>
-  t3Platform()
+  cookiePlatform()
     .cacheFilesSize(paths.environment(environmentId))
     .catch(() => 0);
 
 const read = (path: string, operation: Operation) =>
   Effect.tryPromise({
-    try: () => t3Platform().readCacheFile(path),
+    try: () => cookiePlatform().readCacheFile(path),
     catch: persistenceError(operation),
   });
 const write = (path: string, contents: string, operation: Operation) =>
   Effect.tryPromise({
-    try: () => t3Platform().writeCacheFile(path, contents),
+    try: () => cookiePlatform().writeCacheFile(path, contents),
     catch: persistenceError(operation),
   });
 const writeThread = (path: string, contents: string) =>
   Effect.tryPromise({
-    try: () => t3Platform().writeCompressedCacheFile(path, contents),
+    try: () => cookiePlatform().writeCompressedCacheFile(path, contents),
     catch: persistenceError("save-thread"),
   });
 const remove = (path: string, operation: Operation) =>
   Effect.tryPromise({
-    try: () => t3Platform().removeCacheFiles(path),
+    try: () => cookiePlatform().removeCacheFiles(path),
     catch: persistenceError(operation),
   });
 

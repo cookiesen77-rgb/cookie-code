@@ -1,6 +1,6 @@
-import { providerClients } from "@t3tools/client-runtime/provider-clients";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { UsageLimitsReport } from "@t3tools/contracts/providerUsageLimits";
+import { providerClients } from "@cookie-code/client-runtime/provider-clients";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@cookie-code/contracts/providerUsageLimits";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

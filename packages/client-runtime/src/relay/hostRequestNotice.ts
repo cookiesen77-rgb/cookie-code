@@ -1,4 +1,4 @@
-import type { RelayHostRequest } from "@t3tools/contracts/relay";
+import type { RelayHostRequest } from "@cookie-code/contracts/relay";
 import { verifiedHostRequestCode } from "./managedRelayState.ts";
 
 export interface HostRequestNoticeState {

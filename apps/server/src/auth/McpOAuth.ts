@@ -16,11 +16,11 @@ import {
   type AuthMcpTokenResult,
   type AuthMcpClientAccess,
   type AuthEnvironmentScope,
-} from "@t3tools/contracts/auth";
-import { managedCapabilityDenial } from "@t3tools/contracts/managedPolicy";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/connectAuth";
-import { encodeOAuthScope } from "@t3tools/shared/oauthScope";
+} from "@cookie-code/contracts/auth";
+import { managedCapabilityDenial } from "@cookie-code/contracts/managedPolicy";
+import type { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import { DEFAULT_HOSTED_APP_URL } from "@cookie-code/shared/connectAuth";
+import { encodeOAuthScope } from "@cookie-code/shared/oauthScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -90,7 +90,7 @@ export const protectedResourceMetadata = (
   authorization_servers: [urls.issuer],
   scopes_supported: MCP_OAUTH_SCOPES,
   bearer_methods_supported: ["header"],
-  resource_name: "T3 Code",
+  resource_name: "Cookie Code",
 });
 
 export const authorizationServerMetadata = (
@@ -153,7 +153,7 @@ const ClientIdPayload = Schema.Struct({
   v: Schema.Literal(1),
   n: Schema.String,
   r: Schema.Array(Schema.String),
-  /** Registered as another T3 Code environment's peer link. */
+  /** Registered as another Cookie Code environment's peer link. */
   p: Schema.optionalKey(Schema.Literal(1)),
 });
 const decodeClientIdPayload = Schema.decodeUnknownOption(Schema.fromJsonString(ClientIdPayload));
@@ -218,7 +218,7 @@ export class McpOAuth extends Context.Service<
       readonly urls: McpOAuthUrls;
       readonly request: AuthMcpAuthorizationRequest;
     }) => Effect.Effect<AuthorizationRequest, McpOAuthPageError | McpOAuthRedirectError>;
-    /** A browser cookie session, or a T3 Connect session from the hosted app, that may approve. */
+    /** A browser cookie session, or a Cookie Connect session from the hosted app, that may approve. */
     readonly approvingSession: (
       request: HttpServerRequest.HttpServerRequest,
       authorization: AuthorizationRequest,
@@ -242,7 +242,7 @@ export class McpOAuth extends Context.Service<
       readonly token: AuthMcpTokenRequest;
     }) => Effect.Effect<AuthMcpTokenResult, AuthMcpTokenError>;
   }
->()("t3/auth/McpOAuth") {}
+>()("cookie-code/auth/McpOAuth") {}
 
 const redirectWith = (
   redirectUri: string,
@@ -383,7 +383,7 @@ const make = Effect.gen(function* () {
       return yield* new McpOAuthPageError({
         // A local link opened on another computer reaches that computer's own server.
         description: LOOPBACK_HOSTNAMES.has(new URL(urls.issuer).hostname)
-          ? "This T3 Code server doesn't recognize the app. If your agent runs on another computer, open this link on that computer."
+          ? "This Cookie Code server doesn't recognize the app. If your agent runs on another computer, open this link on that computer."
           : "This sign-in link names an unknown app. Start the sign-in again from it.",
       });
     }
@@ -631,13 +631,13 @@ export const layerMcpClientAuthenticator = Layer.effect(
     const environmentId = yield* environment.getEnvironmentId;
     const hostedAppUrl = yield* hostedAppUrlConfig.pipe(
       Effect.catch((cause) =>
-        Effect.logWarning("Outside MCP clients get app.t3.codes thread links", { cause }).pipe(
+        Effect.logWarning("Outside MCP clients get app.pvvvv.cc thread links", { cause }).pipe(
           Effect.as(DEFAULT_HOSTED_APP_URL),
         ),
       ),
     );
     const connectAllowed = ManagedLimits.allowsConnect(yield* ManagedPolicy.ManagedPolicy);
-    // Without T3 Connect the hosted app cannot reach this server; link to the origin the client used.
+    // Without Cookie Connect the hosted app cannot reach this server; link to the origin the client used.
     const threadLinkOrigin = (request: HttpServerRequest.HttpServerRequest) =>
       connectAllowed ? hostedAppUrl : requestUrls(request).issuer;
     return McpHttpServer.McpClientAuthenticator.of({

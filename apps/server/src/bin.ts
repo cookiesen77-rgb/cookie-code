@@ -1,5 +1,5 @@
 // fork: wb-process-defaults -- 进程入口最先应用 COOKIE_CODE_HOME/PORT 别名与遥测关闭，再加载其它模块。
-import "@t3tools/wb-core/processDefaults";
+import "@cookie-code/wb-core/processDefaults";
 // oxlint-disable effecttsgo/node-builtin-import -- The service launcher starts before the CLI runtime.
 import * as NodeFS from "node:fs";
 import * as NodeModule from "node:module";
@@ -54,12 +54,12 @@ if (
     runtimeMain: import.meta.main,
   })
 ) {
-  // oxlint-disable-next-line t3code/no-global-process-runtime -- The bootstrap runs before the CLI runtime.
+  // oxlint-disable-next-line cookie-code/no-global-process-runtime -- The bootstrap runs before the CLI runtime.
   if (process.platform === "linux") {
     // Write /proc/self/comm instead of setting process.title so /proc/self/cmdline and
     // `ps -ww -o args=` keep the full command line for SSH tunnel checks and monitors.
     try {
-      NodeFS.writeFileSync("/proc/self/comm", "t3");
+      NodeFS.writeFileSync("/proc/self/comm", "cookie-code");
     } catch {}
   }
 

@@ -1,9 +1,12 @@
 import {
   capitalizeTerm,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
-import type { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ChatFileAttachment, ChatImageAttachment } from "@t3tools/contracts/chatAttachment";
+} from "@cookie-code/client-runtime/source-control-clients";
+import type { EnvironmentId, MessageId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type {
+  ChatFileAttachment,
+  ChatImageAttachment,
+} from "@cookie-code/contracts/chatAttachment";
 import {
   COMPOSER_CONTEXT_ELEMENT_STYLES_MAX_CHARS,
   COMPOSER_CONTEXT_PREVIEW_COMMENT_MAX_CHARS,
@@ -25,28 +28,28 @@ import {
   type ReviewCommentContextRecord,
   type TerminalContextRecord,
   type ThreadContextRecord,
-} from "@t3tools/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
+} from "@cookie-code/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@cookie-code/contracts/ipc";
 import { mSource, msg, plural as gtPlural, part, select } from "gt-react";
-import { upgradeLegacyContextMessage } from "@t3tools/shared/composerContextLegacy";
-import { graphemeCutIndex, trimCutPrefix } from "@t3tools/shared/String";
-import { encodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
+import { upgradeLegacyContextMessage } from "@cookie-code/shared/composerContextLegacy";
+import { graphemeCutIndex, trimCutPrefix } from "@cookie-code/shared/String";
+import { encodeComposerContextFragment } from "@cookie-code/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   sanitizeComposerContextLabel,
   toKindScopedComposerContextId,
-} from "@t3tools/shared/composerContextReferences";
+} from "@cookie-code/shared/composerContextReferences";
 import {
   clampReviewCommentFenceLanguage,
   clampReviewCommentSectionId,
   clampReviewCommentShortString,
   clampReviewCommentText,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@cookie-code/shared/reviewCommentFormat";
 
 import {
   type ComposerContextReference,
   producerIdFromComposerContextId,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@cookie-code/client-runtime/composer-editor/inline-context-references";
 import type { ComposerFileAttachment, ComposerImageAttachment } from "~/composerDraftStore";
 import type { AttachmentUploadState } from "./attachmentUploadState";
 import {
@@ -63,7 +66,7 @@ import {
 } from "./terminalContext";
 import type { ReviewCommentContext } from "~/reviewCommentContext";
 import type { MessageResolver } from "~/i18n/messages";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+import { voiceMessageDuration } from "@cookie-code/shared/speech";
 import { changeRequestTermKind } from "~/components/pullRequest/changeRequestTerm";
 
 const PREVIEW_LABEL_MAX_CHARS = 48;

@@ -1,14 +1,14 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@cookie-code/client-runtime/machine-symbols";
 import { useAtomValue } from "@effect/atom-react";
-import { settleFormSave, startFormSave } from "@t3tools/client-runtime/environment-form";
+import { settleFormSave, startFormSave } from "@cookie-code/client-runtime/environment-form";
 import {
   environmentWriteFailure,
   matrixState,
   matrixStateLabel,
   sortMatrixEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
-import type { ProvidersEnvironment } from "@t3tools/client-runtime/providers-matrix";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/environment-matrix";
+import type { ProvidersEnvironment } from "@cookie-code/client-runtime/providers-matrix";
+import { runAtomCommand } from "@cookie-code/client-runtime/state/runtime";
 import {
   buildTextGeneratorRows,
   createTextGeneratorModelAtoms,
@@ -31,8 +31,8 @@ import {
   textGeneratorModelsKey,
   textGeneratorView,
   toggleTextGeneratorEnvironment,
-} from "@t3tools/client-runtime/text-generators";
-import type { TextGeneratorConfig } from "@t3tools/contracts/settings";
+} from "@cookie-code/client-runtime/text-generators";
+import type { TextGeneratorConfig } from "@cookie-code/contracts/settings";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Platform } from "nitro-ui-core";

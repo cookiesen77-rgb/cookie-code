@@ -1,13 +1,13 @@
-import { wholeUploadPercent } from "@t3tools/client-runtime/upload-progress";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+import { wholeUploadPercent } from "@cookie-code/client-runtime/upload-progress";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ChatAttachment } from "@cookie-code/contracts/chatAttachment";
+import { voiceMessageDuration } from "@cookie-code/shared/speech";
 import { msg } from "gt-i18n";
 import { Image, ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 import { ImageLoader } from "nitro-ui-renderer/hybrids";
 
 import { useMessages } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { cookiePlatform } from "../../platform/native.ts";
 import { useAssetUrlState } from "../../state/assets.ts";
 import {
   type DraftAttachment,
@@ -101,7 +101,7 @@ function localImageLoader(path: string): ImageLoader {
   const cached = localLoaders.get(path);
   if (cached !== undefined) return cached;
   if (localLoaders.size >= 200) localLoaders.delete(localLoaders.keys().next().value!);
-  const loader = new ImageLoader(() => t3Platform().readCacheFileBytes(path), {
+  const loader = new ImageLoader(() => cookiePlatform().readCacheFileBytes(path), {
     allowCaching: true,
   });
   localLoaders.set(path, loader);

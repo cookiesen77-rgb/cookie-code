@@ -1,43 +1,43 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
+import type { ThreadStructure } from "@cookie-code/client-runtime/state/models";
 import {
   makeQueuedRunEditStore,
   makeQueuedRunsAtom,
   resolveQueuedEditExit,
-} from "@t3tools/client-runtime/queued-run-edit";
-import { resumeThread } from "@t3tools/client-runtime/state/resume-thread";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/shell";
+} from "@cookie-code/client-runtime/queued-run-edit";
+import { resumeThread } from "@cookie-code/client-runtime/state/resume-thread";
+import { runAtomCommand } from "@cookie-code/client-runtime/state/runtime";
+import { threadRuntimeIsActive } from "@cookie-code/client-runtime/state/shell";
 import {
   canResumeThread,
   deriveResumableRunId,
   deriveThreadRuntime,
   deriveThreadStructureRuntime,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
-import { runStopRequested } from "@t3tools/client-runtime/state/thread-workflows";
+} from "@cookie-code/client-runtime/state/thread-execution";
+import { runStopRequested } from "@cookie-code/client-runtime/state/thread-workflows";
 import {
   type EnvironmentId,
   type RunId,
   type ThreadId,
   MessageId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/baseSchemas";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@t3tools/contracts/chatAttachment";
+} from "@cookie-code/contracts/chatAttachment";
 import type {
   ComposerContextRecord,
   OrchestrationMessageContext,
-} from "@t3tools/contracts/composerContext";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/composerContext";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
   restoreAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
-import { trimMessageText } from "@t3tools/shared/model";
-import { subscribeMovedThreadDrafts } from "@t3tools/client-runtime/state/peerLinks";
+} from "@cookie-code/shared/composerContextReferences";
+import { trimMessageText } from "@cookie-code/shared/model";
+import { subscribeMovedThreadDrafts } from "@cookie-code/client-runtime/state/peerLinks";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useMemo } from "react";

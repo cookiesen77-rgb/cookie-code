@@ -1,6 +1,6 @@
-import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
+import { cutLineNoteStart } from "@cookie-code/shared/diffCutLines";
 
-const HIGHLIGHT_NAME = "t3-cut-line-note";
+const HIGHLIGHT_NAME = "cookie-cut-line-note";
 
 let highlight: Highlight | null = null;
 

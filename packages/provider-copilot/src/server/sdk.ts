@@ -2,12 +2,12 @@ import type * as CopilotSdkModule from "@microsoft/copilot-sdk";
 import {
   ProviderDriverKind,
   type ProviderInstanceEnvironment,
-} from "@t3tools/contracts/providerInstance";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { AgentScope, createScopeStopper, trackAgentProcess } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveCommandPath } from "@t3tools/shared/shell";
-import { windowsSystem32Path } from "@t3tools/shared/windowsSystem";
+} from "@cookie-code/contracts/providerInstance";
+import { mergeProviderInstanceEnvironment } from "@cookie-code/provider-core/server/instanceEnvironment";
+import { AgentScope, createScopeStopper, trackAgentProcess } from "@cookie-code/shared/AgentScope";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { resolveCommandPath } from "@cookie-code/shared/shell";
+import { windowsSystem32Path } from "@cookie-code/shared/windowsSystem";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -165,7 +165,7 @@ export interface CopilotSessionHandle {
   readonly compact: () => Promise<boolean>;
   /** `abort` leaves a running `compact` alone. */
   readonly abortCompaction: () => Promise<void>;
-  /** The skills, and those of Copilot's own commands that T3 offers. */
+  /** The skills, and those of Copilot's own commands that Cookie offers. */
   readonly commandNames: () => Promise<ReadonlyArray<string>>;
   /** The prompt a skill or command stands for, as when it is invoked in Copilot's own CLI. */
   readonly commandPrompt: (name: string, input: string) => Promise<string>;
@@ -250,7 +250,7 @@ export function copilotFailureMessage({ reason, operation }: CopilotSdkError): s
     case "not_installed":
       return "GitHub Copilot CLI (`copilot`) was not found. Install it, or set its binary path in Settings > Providers.";
     case "unsupported_version":
-      return "This GitHub Copilot CLI version is not compatible with T3 Code. Run `copilot update`, then try again.";
+      return "This GitHub Copilot CLI version is not compatible with Cookie Code. Run `copilot update`, then try again.";
     case "not_signed_in":
       return "GitHub Copilot is not signed in. Sign in from Settings > Providers, then try again.";
     case "session_missing":
@@ -449,7 +449,7 @@ function sessionHandle(
         ({ name, status }) => name === server && status === "connected",
       ),
     signInToMcp: async (server) =>
-      (await session.rpc.mcp.oauth.login({ serverName: server, clientName: "T3 Code" }))
+      (await session.rpc.mcp.oauth.login({ serverName: server, clientName: "Cookie Code" }))
         .authorizationUrl,
     events: () => session.getEvents(),
     disconnect: () => session.disconnect(),
@@ -782,6 +782,6 @@ export class CopilotSdk extends Context.Reference<{
     CopilotSdkError,
     ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path | Scope.Scope
   >;
-}>("@t3tools/provider-copilot/server/CopilotSdk", {
+}>("@cookie-code/provider-copilot/server/CopilotSdk", {
   defaultValue: () => ({ open: openClient }),
 }) {}

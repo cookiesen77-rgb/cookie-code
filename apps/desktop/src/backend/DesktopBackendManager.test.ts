@@ -4,15 +4,15 @@ import {
   SERVER_EXIT_CODE_STATE_DIR_OWNED,
   DesktopBackendBootstrap,
   type DesktopBackendBootstrap as DesktopBackendBootstrapValue,
-} from "@t3tools/contracts/desktopBootstrap";
-import { DesktopTelemetryControlMessage } from "@t3tools/contracts/resourceTelemetry";
+} from "@cookie-code/contracts/desktopBootstrap";
+import { DesktopTelemetryControlMessage } from "@cookie-code/contracts/resourceTelemetry";
 import {
   DATABASE_MIGRATION_PROGRESS_MESSAGE,
   DATABASE_MIGRATIONS_FINISHED_MESSAGE,
   DATABASE_MIGRATIONS_STARTED_MESSAGE,
-} from "@t3tools/shared/databaseMigrationLog";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+} from "@cookie-code/shared/databaseMigrationLog";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import * as NetService from "@cookie-code/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -60,7 +60,7 @@ const baseConfig: DesktopBackendManager.DesktopBackendStartConfig = {
     mode: "desktop",
     noBrowser: true,
     port: 3773,
-    t3Home: "/tmp/t3",
+    cookieHome: "/tmp/cookie-code",
     host: "127.0.0.1",
     desktopBootstrapToken: "token",
     tailscaleServeEnabled: false,

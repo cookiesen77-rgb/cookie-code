@@ -1,5 +1,5 @@
-import type { DesktopUpdateState } from "@t3tools/contracts/ipc";
-import type { DesktopUpdateRemoteOutcome } from "@t3tools/contracts/resourceTelemetry";
+import type { DesktopUpdateState } from "@cookie-code/contracts/ipc";
+import type { DesktopUpdateRemoteOutcome } from "@cookie-code/contracts/resourceTelemetry";
 
 export type RemoteDesktopUpdateStep =
   | { readonly action: "check" }

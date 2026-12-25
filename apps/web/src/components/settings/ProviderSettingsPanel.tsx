@@ -1,30 +1,33 @@
-import { backgroundActivityOverrideSettings } from "@t3tools/client-runtime/provider-advanced";
-import { isProviderUpdateActive } from "@t3tools/client-runtime/provider-update";
+import { backgroundActivityOverrideSettings } from "@cookie-code/client-runtime/provider-advanced";
+import { isProviderUpdateActive } from "@cookie-code/client-runtime/provider-update";
 import { SettingsGroup } from "./SettingsGroup";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
+import type { AcpRegistryUrlAuthAction } from "@cookie-code/contracts/acpRegistry";
 import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
+} from "@cookie-code/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@cookie-code/contracts/model";
 import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import { type ServerProvider, resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { resolveProviderInstanceEnabled, type UnifiedSettings } from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/providerInstance";
+import { type ServerProvider, resolveEnvironmentMachineKind } from "@cookie-code/contracts/server";
+import {
+  resolveProviderInstanceEnabled,
+  type UnifiedSettings,
+} from "@cookie-code/contracts/settings";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@t3tools/client-runtime/connection";
+import { connectionStatusTitle } from "@cookie-code/client-runtime/connection";
 import {
   errorDisplayMessage,
   safeErrorLogAttributes,
   thrownErrorMessage,
-} from "@t3tools/client-runtime/errors";
+} from "@cookie-code/client-runtime/errors";
 import {
   buildProviderInstanceOverridePatch,
   canManageProviderAccount,
@@ -46,16 +49,16 @@ import {
   settleProviderInstanceSave,
   withCodexSetupMode,
   withProviderEnabled,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@cookie-code/client-runtime/provider-instance-settings";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/state/runtime";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@t3tools/shared/backgroundActivitySettings";
+} from "@cookie-code/shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";
@@ -198,7 +201,7 @@ function ProviderLastChecked({ environmentId }: { environmentId: EnvironmentId }
   );
 }
 
-const T3_CONNECT_NAME = "T3 Connect";
+const COOKIE_CODE_CONNECT_NAME = "Cookie Connect";
 
 function providerEnvironmentDetail(
   environment: EnvironmentPresentation,
@@ -206,7 +209,7 @@ function providerEnvironmentDetail(
 ): string {
   if (environment.entry.target._tag === "PrimaryConnectionTarget")
     return resolve(msg("Primary device"));
-  if (environment.relayManaged) return T3_CONNECT_NAME;
+  if (environment.relayManaged) return COOKIE_CODE_CONNECT_NAME;
   if (environment.entry.target._tag === "SshConnectionTarget") return "SSH";
   if (isDesktopLocalConnectionTarget(environment.entry.target)) return resolve(msg("Local device"));
   return environment.displayUrl ?? resolve(msg("Remote device"));
@@ -1195,7 +1198,7 @@ function ProviderInstanceRow({
         effectiveEnabled: projectOverrideEffectiveEnabled,
         disabled: projectOverrideDisabled,
         denial: projectOverrideDenied
-          ? gt`This environment does not support this setting. Update T3 Code on it.`
+          ? gt`This environment does not support this setting. Update Cookie Code on it.`
           : undefined,
         onChange: (next: boolean) => actions.writeProjectOverride(instanceId, next),
         onReset: () => actions.writeProjectOverride(instanceId, undefined),

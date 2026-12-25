@@ -1,16 +1,16 @@
-import { AgentToolsList } from "@t3tools/contracts/agentTools";
+import { AgentToolsList } from "@cookie-code/contracts/agentTools";
 import {
   McpGatewayServers,
   McpServerIcons,
   ProviderMcpSignInCompleteResult,
-} from "@t3tools/contracts/provider";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/provider";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import {
   HostResourcesSnapshot,
   ResourceTelemetryHistory,
   ResourceTelemetryHistoryInput,
-} from "@t3tools/contracts/resourceTelemetry";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+} from "@cookie-code/contracts/resourceTelemetry";
+import { WS_METHODS } from "@cookie-code/contracts/rpc";
 import {
   ServerProcessResourceHistoryInput,
   ServerProcessResourceHistoryResult,
@@ -19,9 +19,9 @@ import {
   type ServerConfig,
   type ServerLifecycleLegacyThreadMigrationPayload,
   type ServerSelfUpdateOutcome,
-} from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
+} from "@cookie-code/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@cookie-code/contracts/settings";
+import { UsageLimitSourceId } from "@cookie-code/contracts/usageLimitSourceId";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";

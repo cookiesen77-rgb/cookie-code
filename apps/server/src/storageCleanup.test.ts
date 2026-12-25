@@ -26,20 +26,20 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ServerCommand,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
   type WorktreeKeepWhen,
   type StorageCleanupSettings,
-} from "@t3tools/contracts/settings";
-import type { TerminalSummary } from "@t3tools/contracts/terminal";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@cookie-code/contracts/settings";
+import type { TerminalSummary } from "@cookie-code/contracts/terminal";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
 import * as ServerConfig from "./config.ts";
 import * as StorageCleanup from "./storageCleanup.ts";
 import * as CheckpointCaptureIndex from "./vcs/checkpointCaptureIndex.ts";
@@ -54,7 +54,7 @@ import * as ThreadCommandExecutor from "./orchestration-v2/ThreadCommandExecutor
 import * as ProjectionStore from "./orchestration-v2/ProjectionStore.ts";
 import * as ProviderSessionManager from "./orchestration-v2/ProviderSessionManager.ts";
 import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as IdAllocator from "@cookie-code/provider-core/server/IdAllocator";
 import * as EventSink from "./orchestration-v2/EventSink.ts";
 import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
 import * as ThreadManagement from "./orchestration-v2/ThreadManagementService.ts";
@@ -315,11 +315,11 @@ describe("merged pull request cleanup", () => {
     expect(storageCleanupPullRequestMerged(pullRequest(), squashed)).toBe(true);
   });
 
-  it("removes a squash-merged fork pull request T3 checked out under its own branch name", () => {
+  it("removes a squash-merged fork pull request Cookie checked out under its own branch name", () => {
     expect(
       storageCleanupPullRequestMerged(pullRequest({ headRef: "contributor/fix" }), {
         ...squashed,
-        branch: "t3code/pr-7/contributor/fix",
+        branch: "cookie-code/pr-7/contributor/fix",
         checkedOut: true,
       }),
     ).toBe(true);
@@ -376,7 +376,7 @@ const cleanupFixture = (
     yield* fs.makeDirectory(config.worktreesDir, { recursive: true });
     const worktree = `${config.worktreesDir}/feature`;
     yield* command(repo, ["worktree", "add", "-b", "feature", worktree]);
-    let settings: import("@t3tools/contracts/settings").ServerSettings = {
+    let settings: import("@cookie-code/contracts/settings").ServerSettings = {
       ...DEFAULT_SERVER_SETTINGS,
       storageCleanup,
     };
@@ -768,7 +768,7 @@ const runCleanupTest = <A, E>(
 ) => effect.pipe(Effect.provide(cleanupTestLayer));
 
 const legacyCheckpointRef = (threadId: string, turn: number) =>
-  `refs/t3/checkpoints/${Base64Url.encode(threadId)}/turn/${turn}`;
+  `refs/cookie-code/checkpoints/${Base64Url.encode(threadId)}/turn/${turn}`;
 
 const checkpointCleanupFixture = Effect.fn("test.checkpointCleanupFixture")(function* (
   sqlOverride?: SqlClient.SqlClient,
@@ -836,7 +836,7 @@ const checkpointCleanupFixture = Effect.fn("test.checkpointCleanupFixture")(func
       .execute({
         operation: "cleanup-test.list-checkpoints",
         cwd: repo,
-        args: ["for-each-ref", "--format=%(refname)", "refs/t3/"],
+        args: ["for-each-ref", "--format=%(refname)", "refs/cookie-code/"],
         maxOutputBytes: 16 * 1024 * 1024,
       })
       .pipe(Effect.map(({ stdout }) => stdout.trim().split("\n").filter(Boolean).sort()));
@@ -968,9 +968,11 @@ describe("checkpoint ref cleanup", () => {
         yield* service.runNow;
         expect(yield* scopes).toEqual([scopeId]);
         yield* command(repo, [...fileProtocol, "submodule", "update", "--init", "nested"]);
-        expect((yield* command(nested, ["for-each-ref", "refs/t3/"])).stdout).toContain(ref);
+        expect((yield* command(nested, ["for-each-ref", "refs/cookie-code/"])).stdout).toContain(
+          ref,
+        );
         yield* service.runNow;
-        expect((yield* command(nested, ["for-each-ref", "refs/t3/"])).stdout).toBe("");
+        expect((yield* command(nested, ["for-each-ref", "refs/cookie-code/"])).stdout).toBe("");
         expect(yield* scopes).toEqual([]);
       }).pipe(Effect.provide(Sqlite.layerMemory)),
     ),
@@ -994,8 +996,8 @@ describe("checkpoint ref cleanup", () => {
           const live = Array.from({ length: 250_000 }, (_, n) => `${head} ${livePrefix}${n}\n`);
           yield* fs.writeFileString(packedRefs, packed + live.join(""));
           yield* service.runNow;
-          // Every live ref is under refs/t3/orchestration-v2/, so only deleted threads' refs list here.
-          const left = yield* command(repo, ["for-each-ref", "refs/t3/checkpoints/"]);
+          // Every live ref is under refs/cookie-code/orchestration-v2/, so only deleted threads' refs list here.
+          const left = yield* command(repo, ["for-each-ref", "refs/cookie-code/checkpoints/"]);
           expect(left.stdout).toBe("");
         }).pipe(Effect.provide(Sqlite.layerMemory)),
       ),
@@ -1461,7 +1463,7 @@ it.live.each([
       setTaskFolders(taskFolders);
       setThreads([
         shell({
-          branch: detachedReview ? "t3/review-task" : "task",
+          branch: detachedReview ? "cookie-code/review-task" : "task",
           worktreePath: projectCheckout,
           status: "completed",
           createdAt: at(-3 * DAY_MS),
@@ -1665,7 +1667,7 @@ const mergedTaskFolderWithNestedCheckout = (
           `const { execFileSync } = require("node:child_process");
 const { statSync, unlinkSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { T3_WORKTREE_PROJECT_PATH: project, T3_WORKTREE_BRANCH: branch } = process.env;
+const { COOKIE_CODE_WORKTREE_PROJECT_PATH: project, COOKIE_CODE_WORKTREE_BRANCH: branch } = process.env;
 const nested = join(project, "nested");
 const [operation, requiredFile] = process.argv.slice(2);
 if (operation === "create") {
@@ -1678,7 +1680,7 @@ if (operation === "create") {
 }`,
         );
         yield* fs.writeFileString(
-          `${repo}/t3.json`,
+          `${repo}/cookie-code.json`,
           JSON.stringify({
             worktreeLayout: {
               create: "node layout.cjs create",
@@ -1686,7 +1688,7 @@ if (operation === "create") {
             },
           }),
         );
-        yield* command(repo, ["add", "t3.json", "layout.cjs"]);
+        yield* command(repo, ["add", "cookie-code.json", "layout.cjs"]);
       }
       yield* command(repo, ["commit", "-m", "configure nested checkout"]);
       yield* command(repo, ["push", "origin", "main"]);
@@ -1901,7 +1903,7 @@ it.live("removes clean submodules recursively, including deinitialized repositor
       ])).stdout.trim();
       yield* command(submodule, [
         "update-ref",
-        "refs/t3/orchestration-v2/checkpoints/test",
+        "refs/cookie-code/orchestration-v2/checkpoints/test",
         checkpoint,
       ]);
       const admin = (yield* command(worktree, ["rev-parse", "--absolute-git-dir"])).stdout.trim();
@@ -2235,7 +2237,7 @@ describe("subagent worktree ownership", () => {
         });
         fixture.setThreads([
           shell({
-            branch: "t3/review-pr-branch",
+            branch: "cookie-code/review-pr-branch",
             worktreePath: worktree,
             status: "completed",
             settledAt: at(-DAY_MS),
@@ -2369,7 +2371,7 @@ describe("subagent worktree ownership", () => {
           scenario === "null-branch"
             ? null
             : scenario === "stale-branch"
-              ? "t3/15a6e5ae"
+              ? "cookie-code/15a6e5ae"
               : "feature",
         worktreePath: fixture.worktree,
         lineage: {
@@ -2495,7 +2497,7 @@ describe("subagent worktree ownership", () => {
               change === "null-branch"
                 ? null
                 : change === "stale-branch"
-                  ? "t3/15a6e5ae"
+                  ? "cookie-code/15a6e5ae"
                   : child.branch,
             settledAt: change === "settled" ? at(-20 * DAY_MS) : child.settledAt,
             updatedAt: change === "settled" || change === "resettled" ? at(0) : child.updatedAt,
@@ -2863,7 +2865,7 @@ describe("orphan worktree reports", () => {
           const config = yield* ServerConfig.ServerConfig;
           const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "cleanup-dev-checkout-" });
           yield* fs.writeFileString(`${checkout}/.git`, "gitdir: /repo/.git/worktrees/dev\n");
-          const baseDir = worktreeHome ? `${checkout}/.t3` : config.baseDir;
+          const baseDir = worktreeHome ? `${checkout}/.cookie-code` : config.baseDir;
           const fixture = yield* cleanupFixture().pipe(
             Effect.provideService(ServerConfig.ServerConfig, {
               ...config,

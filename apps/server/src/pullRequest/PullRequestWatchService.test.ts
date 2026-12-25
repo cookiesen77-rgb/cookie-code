@@ -1,16 +1,16 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { EventId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import { EventId, ProjectId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@cookie-code/contracts/orchestrationProject";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ServerCommand as OrchestrationCommand,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { PullRequestSummary } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
-import { PullRequestProviderError } from "@t3tools/source-control-core/server/PullRequestProvider";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@cookie-code/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { PullRequestSummary } from "@cookie-code/contracts/pullRequest";
+import { SourceControlProviderKind } from "@cookie-code/contracts/sourceControl";
+import type { ThreadPullRequestLink } from "@cookie-code/contracts/threadPullRequest";
+import { PullRequestProviderError } from "@cookie-code/source-control-core/server/PullRequestProvider";
+import { fakePullRequestProvider } from "@cookie-code/source-control-testing/fakeSourceControlDriver";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -40,16 +40,16 @@ function makeProject(): OrchestrationProjectShell {
     defaultModelSelection: null,
     scripts: [],
     repositoryIdentity: {
-      canonicalKey: "github.com/t3tools/t3code",
+      canonicalKey: "github.com/cookie-code/cookie-code",
       locator: {
         source: "git-remote",
         remoteName: "origin",
-        remoteUrl: "git@github.com:T3Tools/T3Code.git",
+        remoteUrl: "git@github.com:CookieCode/CookieCode.git",
       },
       provider: SourceControlProviderKind.make("github"),
-      displayName: "T3Tools/T3Code",
-      owner: "T3Tools",
-      name: "T3Code",
+      displayName: "CookieCode/CookieCode",
+      owner: "CookieCode",
+      name: "CookieCode",
     },
     createdAt: "2026-08-01T00:00:00.000Z",
     updatedAt: "2026-08-01T00:00:00.000Z",
@@ -100,9 +100,9 @@ function makeLink(
   const { headBranch, ...rest } = overrides;
   return {
     host: "github.com",
-    repository: "t3tools/t3code",
+    repository: "cookie-code/cookie-code",
     number,
-    url: `https://github.com/t3tools/t3code/pull/${number}`,
+    url: `https://github.com/cookie-code/cookie-code/pull/${number}`,
     source: "manual",
     linkedAt: "2026-08-10T00:00:00.000Z",
     snapshot:
@@ -237,7 +237,7 @@ describe("PullRequestWatchService", () => {
         for (const [options, checksPending] of cases) {
           const harness = yield* makeHarness(options);
           const result = yield* harness.setWatching(true, {
-            url: "https://github.com/t3tools/t3code/pull/9",
+            url: "https://github.com/cookie-code/cookie-code/pull/9",
           });
           expect(result).toMatchObject({ number: 9, wasWatching: false });
           const commands = yield* Ref.get(harness.commands);
@@ -246,7 +246,7 @@ describe("PullRequestWatchService", () => {
               type: "thread.pull-request.watch",
               number: 9,
               watching: true,
-              link: { url: "https://github.com/t3tools/t3code/pull/9", source: "agent" },
+              link: { url: "https://github.com/cookie-code/cookie-code/pull/9", source: "agent" },
             },
           ]);
           const [command] = commands;
@@ -267,7 +267,7 @@ describe("PullRequestWatchService", () => {
       Effect.gen(function* () {
         const harness = yield* makeHarness({ readChecksState: "passing" });
         const result = yield* harness.setWatching(true, {
-          url: "https://github.com/t3tools/t3code/pull/9",
+          url: "https://github.com/cookie-code/cookie-code/pull/9",
         });
         expect(result).toMatchObject({ wasWatching: false, checksState: "passing" });
       }),
@@ -280,12 +280,12 @@ describe("PullRequestWatchService", () => {
         const harness = yield* makeHarness();
         expect(yield* harness.setWatching(true, { number: 9 })).toMatchObject({
           host: "github.com",
-          repository: "t3tools/t3code",
+          repository: "cookie-code/cookie-code",
           number: 9,
           watching: true,
         });
         expect(yield* harness.setWatching(false, { number: 9 })).toMatchObject({
-          repository: "t3tools/t3code",
+          repository: "cookie-code/cookie-code",
           number: 9,
           wasWatching: true,
         });
@@ -301,9 +301,9 @@ describe("PullRequestWatchService", () => {
             branch: "feature",
             branchPullRequest: {
               projectId: PROJECT_ID,
-              repository: "t3tools/t3code",
+              repository: "cookie-code/cookie-code",
               number: 9,
-              url: "https://github.com/t3tools/t3code/pull/9",
+              url: "https://github.com/cookie-code/cookie-code/pull/9",
             },
           }),
         });
@@ -330,7 +330,10 @@ describe("PullRequestWatchService", () => {
       Effect.gen(function* () {
         const freshMerged = yield* makeHarness({ readState: "merged" });
         expect(
-          yield* freshMerged.setWatching(true, { repository: "t3tools/t3code", number: 1 }),
+          yield* freshMerged.setWatching(true, {
+            repository: "cookie-code/cookie-code",
+            number: 1,
+          }),
         ).toMatchObject({ number: 1, watching: false, wasWatching: false, state: "merged" });
         expect(yield* Ref.get(freshMerged.commands)).toEqual([]);
 
@@ -360,13 +363,13 @@ describe("PullRequestWatchService", () => {
           ]),
         });
         expect(
-          yield* harness.setWatching(true, { repository: "t3tools/t3code", number: 1 }),
+          yield* harness.setWatching(true, { repository: "cookie-code/cookie-code", number: 1 }),
         ).toMatchObject({ number: 1, watching: false, state: "merged" });
         expect(
-          yield* harness.setWatching(true, { repository: "t3tools/t3code", number: 3 }),
+          yield* harness.setWatching(true, { repository: "cookie-code/cookie-code", number: 3 }),
         ).toMatchObject({ watching: true, wasWatching: true });
         expect(
-          yield* harness.setWatching(false, { repository: "t3tools/t3code", number: 3 }),
+          yield* harness.setWatching(false, { repository: "cookie-code/cookie-code", number: 3 }),
         ).toMatchObject({ wasWatching: true });
         expect(yield* Ref.get(harness.commands)).toMatchObject([
           { type: "thread.pull-request.watch", number: 3, watching: true },
@@ -383,18 +386,18 @@ describe("PullRequestWatchService", () => {
       Effect.gen(function* () {
         // link_pull_request on the old name stores the old repository with the URL the host reports.
         const linked = makeLink(9, {
-          repository: "t3tools/old-name",
-          url: "https://github.com/t3tools/new-name/pull/9",
+          repository: "cookie-code/old-name",
+          url: "https://github.com/cookie-code/new-name/pull/9",
           source: "agent",
           headBranch: "feature",
         });
         const harness = yield* makeHarness({ thread: makeThread([linked]) });
-        yield* harness.setWatching(true, { url: "https://github.com/t3tools/new-name/pull/9" });
+        yield* harness.setWatching(true, { url: "https://github.com/cookie-code/new-name/pull/9" });
         expect(yield* Ref.get(harness.commands)).toMatchObject([
           {
             type: "thread.pull-request.watch",
             host: "github.com",
-            repository: "t3tools/old-name",
+            repository: "cookie-code/old-name",
             number: 9,
             watching: true,
           },
@@ -416,7 +419,7 @@ describe("PullRequestWatchService", () => {
           }),
         });
         const error = yield* harness
-          .setWatching(true, { repository: "t3tools/t3code", number: 1 })
+          .setWatching(true, { repository: "cookie-code/cookie-code", number: 1 })
           .pipe(Effect.flip);
         expect(error).toMatchObject({ _tag: "PullRequestWatchFromSubagentError" });
         expect(yield* Ref.get(harness.commands)).toEqual([]);
@@ -443,7 +446,7 @@ describe("PullRequestWatchService", () => {
           snoozedUntil: "9999-12-31T23:59:59.000Z",
         });
         const result = yield* harness.setWatching(false, {
-          repository: "t3tools/t3code",
+          repository: "cookie-code/cookie-code",
           number: 3,
         });
         expect(result).toMatchObject({ wasWatching: true });

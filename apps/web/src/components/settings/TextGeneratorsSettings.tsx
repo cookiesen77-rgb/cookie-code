@@ -4,19 +4,19 @@ import {
   type TextGeneratorPreset,
   textGeneratorBrand,
   textGeneratorDisplayName,
-} from "@t3tools/client-runtime/text-generators";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { SecretReference } from "@t3tools/contracts/secretReference";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@cookie-code/client-runtime/text-generators";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { SecretReference } from "@cookie-code/contracts/secretReference";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import {
   TextGeneratorConfig,
   type TextGeneratorModel,
   type TextGeneratorUpdate,
-} from "@t3tools/contracts/settings";
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
-import { pickModelSelection } from "@t3tools/shared/model";
-import { foldSearchText } from "@t3tools/shared/path";
+} from "@cookie-code/contracts/settings";
+import { isSecretReference } from "@cookie-code/contracts/settingsSecretValue";
+import { pickModelSelection } from "@cookie-code/shared/model";
+import { foldSearchText } from "@cookie-code/shared/path";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { formatEnvironmentQueryError } from "~/state/query";
 import * as Option from "effect/Option";

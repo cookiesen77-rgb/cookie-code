@@ -8,9 +8,9 @@ import type {
   DesktopPreviewRecordingInputEvent,
   PreviewAnnotationPayload,
   PreviewAnnotationRect,
-} from "@t3tools/contracts/ipc";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { parseKeybindingShortcut } from "@t3tools/shared/keybindings";
+} from "@cookie-code/contracts/ipc";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { parseKeybindingShortcut } from "@cookie-code/shared/keybindings";
 import * as Cause from "effect/Cause";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Deferred from "effect/Deferred";
@@ -144,8 +144,8 @@ vi.mock("electron", () => ({
 const layerBrowserSession = Layer.succeed(
   BrowserSession.BrowserSession,
   BrowserSession.BrowserSession.of({
-    getPartition: () => Effect.succeed("persist:t3code-preview-test"),
-    isPartition: (partition) => partition.startsWith("persist:t3code-preview-"),
+    getPartition: () => Effect.succeed("persist:cookie-code-preview-test"),
+    isPartition: (partition) => partition.startsWith("persist:cookie-code-preview-"),
     getSession: () => Effect.succeed(previewSession as unknown as Electron.Session),
     clearCookies: () => Effect.void,
     cookiesCleared: () => Effect.void,
@@ -153,12 +153,12 @@ const layerBrowserSession = Layer.succeed(
   }),
 );
 
-const environmentLayer = (browserArtifactsDir = "/tmp/t3/dev/browser-artifacts") =>
+const environmentLayer = (browserArtifactsDir = "/tmp/cookie-code/dev/browser-artifacts") =>
   Layer.succeed(
     DesktopEnvironment.DesktopEnvironment,
     DesktopEnvironment.DesktopEnvironment.of({
       browserArtifactsDir,
-      dirname: "/tmp/t3/desktop",
+      dirname: "/tmp/cookie-code/desktop",
       path: {
         join: (...parts: ReadonlyArray<string>) => parts.join("/"),
       },
@@ -1658,7 +1658,7 @@ describe("PreviewManager", () => {
             message: JSON.stringify({
               id: 1,
               method: "Page.captureScreenshot",
-              sessionId: "t3-preview-page",
+              sessionId: "cookie-code-preview-page",
             }),
           }),
         );
@@ -1732,7 +1732,7 @@ describe("PreviewManager", () => {
               id: 1,
               method: "Runtime.evaluate",
               params: { expression: "document.querySelector('a').click()" },
-              sessionId: "t3-preview-page",
+              sessionId: "cookie-code-preview-page",
             }),
           }),
         );
@@ -2526,7 +2526,7 @@ describe("PreviewManager", () => {
     ) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-preview-artifacts-test-" });
+        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cookie-preview-artifacts-test-" });
         return yield* Effect.gen(function* () {
           const manager = yield* PreviewManager.PreviewManager;
           return yield* use(manager, dir, fs);
@@ -2634,19 +2634,23 @@ describe("PreviewManager", () => {
   effectIt.effect("reveals only files inside the configured browser artifact directory", () =>
     withManager((manager) =>
       Effect.gen(function* () {
-        yield* manager.revealArtifact("/tmp/t3/dev/browser-artifacts/browser-screenshot-test.png");
+        yield* manager.revealArtifact(
+          "/tmp/cookie-code/dev/browser-artifacts/browser-screenshot-test.png",
+        );
 
         expect(showItemInFolder).toHaveBeenCalledWith(
-          "/tmp/t3/dev/browser-artifacts/browser-screenshot-test.png",
+          "/tmp/cookie-code/dev/browser-artifacts/browser-screenshot-test.png",
         );
-        const exit = yield* Effect.exit(manager.revealArtifact("/tmp/t3/dev/settings.json"));
+        const exit = yield* Effect.exit(
+          manager.revealArtifact("/tmp/cookie-code/dev/settings.json"),
+        );
         expect(Exit.isFailure(exit)).toBe(true);
         if (Exit.isSuccess(exit)) return;
         const error = Option.getOrThrow(Cause.findErrorOption(exit.cause));
         expect(error).toMatchObject({
           _tag: "PreviewArtifactPathOutsideDirectoryError",
-          artifactPath: "/tmp/t3/dev/settings.json",
-          artifactDirectory: "/tmp/t3/dev/browser-artifacts",
+          artifactPath: "/tmp/cookie-code/dev/settings.json",
+          artifactDirectory: "/tmp/cookie-code/dev/browser-artifacts",
         });
         expect("cause" in error).toBe(false);
       }),

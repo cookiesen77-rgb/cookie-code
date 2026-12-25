@@ -1,9 +1,9 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@cookie-code/client-runtime/state/shell";
 import {
   createThreadJumpHints,
   threadJumpHintLabels,
-} from "@t3tools/client-runtime/thread-jump-hints";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@t3tools/contracts/keybindings";
+} from "@cookie-code/client-runtime/thread-jump-hints";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@cookie-code/contracts/keybindings";
 import { useSyncExternalStore } from "react";
 
 import type { PendingNewTask } from "../../state/pending-new-tasks-model";

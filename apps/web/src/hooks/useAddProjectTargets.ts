@@ -1,7 +1,7 @@
-import { canCreateProjectInEnvironment } from "@t3tools/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { canCreateProjectInEnvironment } from "@cookie-code/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@cookie-code/client-runtime/state/shell";
+import { AuthSourceControlWriteScope } from "@cookie-code/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@cookie-code/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

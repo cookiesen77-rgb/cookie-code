@@ -1,8 +1,8 @@
-import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@t3tools/contracts/device";
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@cookie-code/contracts/device";
 import type {
   ProviderInstanceConfig,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/providerInstance";
 import {
   AntigravitySettings,
   ClaudeSettings,
@@ -12,19 +12,19 @@ import {
   UsageLimitSourceConfig,
   secretSettingsFields,
   type ServerSettings,
-} from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/settings";
 import {
   type SettingsSecretValue,
   isSecretReference,
-} from "@t3tools/contracts/settingsSecretValue";
-import type { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
+} from "@cookie-code/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@cookie-code/contracts/usageLimitSourceId";
 import * as Predicate from "effect/Predicate";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+import { acpRegistryClient } from "@cookie-code/provider-acp-registry/client";
+import { cursorClient } from "@cookie-code/provider-cursor/client";
+import { kiroClient } from "@cookie-code/provider-kiro/client";
+import { museClient } from "@cookie-code/provider-muse/client";
+import { openCodeClient } from "@cookie-code/provider-opencode/client";
+import { piClient } from "@cookie-code/provider-pi/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,

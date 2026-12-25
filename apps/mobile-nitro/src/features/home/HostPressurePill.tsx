@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { minuteTick } from "@t3tools/client-runtime/clock";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { minuteTick } from "@cookie-code/client-runtime/clock";
+import { scopeThreadRef } from "@cookie-code/client-runtime/environment";
 import {
   canHideHostPressureUntilClear,
   type HostPressureHide,
@@ -10,18 +10,24 @@ import {
   hostPressureTitle,
   macOSMemoryMessage,
   shownHostPressureKinds,
-} from "@t3tools/client-runtime/host-pressure-dismissals";
-import { hostReportsMoveBlockers, threadCanMoveNow } from "@t3tools/client-runtime/state/peerLinks";
-import { isAtomCommandInterrupted, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, RunId } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/client-runtime/host-pressure-dismissals";
+import {
+  hostReportsMoveBlockers,
+  threadCanMoveNow,
+} from "@cookie-code/client-runtime/state/peerLinks";
+import {
+  isAtomCommandInterrupted,
+  runAtomCommand,
+} from "@cookie-code/client-runtime/state/runtime";
+import type { EnvironmentId, RunId } from "@cookie-code/contracts/baseSchemas";
 import {
   HOST_PRESSURE_KINDS,
   hostPressureRanking,
   type HostPressure,
   type HostPressureAgent,
   type HostPressureKind,
-} from "@t3tools/contracts/resourceTelemetry";
-import { formatBytes } from "@t3tools/shared/formatBytes";
+} from "@cookie-code/contracts/resourceTelemetry";
+import { formatBytes } from "@cookie-code/shared/formatBytes";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { createContext, use, useEffect, useState, useSyncExternalStore } from "react";
@@ -53,7 +59,7 @@ import { hostPressureAgentUsage } from "./hostPressureAgentUsage.ts";
 
 export type OpenThread = (target: {
   readonly environmentId: EnvironmentId;
-  readonly threadId: import("@t3tools/contracts/baseSchemas").ThreadId;
+  readonly threadId: import("@cookie-code/contracts/baseSchemas").ThreadId;
   readonly title?: string;
 }) => void;
 

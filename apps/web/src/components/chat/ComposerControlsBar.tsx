@@ -11,12 +11,15 @@ import {
   ComposerModelPicker,
   type RuntimeModeOption,
 } from "./ComposerFooterControls";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { EffortDisplay } from "@t3tools/contracts/settings";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import type {
+  ProviderDriverKind,
+  ProviderInstanceId,
+} from "@cookie-code/contracts/providerInstance";
+import type { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import type { EffortDisplay } from "@cookie-code/contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";

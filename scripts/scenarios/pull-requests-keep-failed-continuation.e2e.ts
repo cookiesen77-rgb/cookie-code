@@ -1,16 +1,19 @@
 /// <reference lib="dom" />
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestListInput, PullRequestListResult } from "@t3tools/contracts/pullRequest";
+import type { ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type {
+  PullRequestListInput,
+  PullRequestListResult,
+} from "@cookie-code/contracts/pullRequest";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./t3.ts";
+import { makeState, test, WEB } from "./cookie.ts";
 
 test(
   "Loading more pull requests keeps a failed environment available for retry",
   WEB,
-  async ({ t3, app, screen, browser }) => {
-    await t3.project("demo");
+  async ({ cookie, app, screen, browser }) => {
+    await cookie.project("demo");
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
@@ -122,7 +125,7 @@ test(
         };
       }, new URL(host).host);
 
-      await t3.open("/settings/connections");
+      await cookie.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");
       await dialog.getByPlaceholder("backend.example.com").fill(host);

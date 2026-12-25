@@ -10,7 +10,7 @@
   </developer>
   <description>
     <p>
-      T3 Code is an open-source desktop app for coding agents. Work with your
+      Cookie Code is an open-source desktop app for coding agents. Work with your
       existing agent subscriptions, review code changes, and run commands in
       your projects.
     </p>
@@ -19,14 +19,14 @@
     </p>
   </description>
   <launchable type="desktop-id">com.cookiecode.CookieCode.desktop</launchable>
-  <icon type="stock">t3code</icon>
+  <icon type="stock">cookie-code</icon>
   <provides>
-    <binary>t3code</binary>
+    <binary>cookie-code</binary>
   </provides>
   <categories>
     <category>Development</category>
   </categories>
-  <url type="homepage">https://t3.codes</url>
-  <url type="bugtracker">https://github.com/pingdotgg/t3code/issues</url>
-  <url type="vcs-browser">https://github.com/pingdotgg/t3code</url>
+  <url type="homepage">https://pvvvv.cc</url>
+  <url type="bugtracker">https://github.com/cookiesen77-rgb/cookie-code/issues</url>
+  <url type="vcs-browser">https://github.com/cookiesen77-rgb/cookie-code</url>
 </component>

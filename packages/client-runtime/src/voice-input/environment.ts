@@ -1,14 +1,14 @@
 import {
   EnvironmentInternalError,
   EnvironmentRequestInvalidError,
-} from "@t3tools/contracts/environmentHttp";
+} from "@cookie-code/contracts/environmentHttp";
 import {
   type SpeechSynthesisProvider,
   type SpeechSynthesisRequest,
   SPEECH_SYNTHESIS_AUDIO_PATH,
   SpeechSynthesisError,
-} from "@t3tools/contracts/readAloud";
-import type { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
+} from "@cookie-code/contracts/readAloud";
+import type { SettingsSecretValue } from "@cookie-code/contracts/settingsSecretValue";
 import {
   CloudSpeechError,
   OpenRouterSignInError,
@@ -20,12 +20,12 @@ import {
   type SpeechModelUnloadTimeout,
   type SpeechTranscriptionOptions,
   type SpeechPostProcessingOptions,
-} from "@t3tools/contracts/speech";
+} from "@cookie-code/contracts/speech";
 import {
   encodeSpeechPcmRequest,
   speechPcm16ToFloat32,
   type SpeechUpload,
-} from "@t3tools/shared/speech";
+} from "@cookie-code/shared/speech";
 import { msg } from "gt-i18n";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";

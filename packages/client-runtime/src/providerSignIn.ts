@@ -1,7 +1,7 @@
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import { type Msg, msg } from "gt-i18n";
 
-/** What signing out reaches beyond T3 Code, for a login the provider shares with its own CLI. */
+/** What signing out reaches beyond Cookie Code, for a login the provider shares with its own CLI. */
 export const providerSignOutNote = (
   provider: Pick<ServerProvider, "driver">,
   environment: string,

@@ -1,5 +1,5 @@
-import { canSignOutOfAcpAgent } from "@t3tools/client-runtime/acp-sessions";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { canSignOutOfAcpAgent } from "@cookie-code/client-runtime/acp-sessions";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
 import {
   CHATGPT_ACCOUNT_HINT,
   CHATGPT_SIGN_OUT_HINT,
@@ -7,27 +7,27 @@ import {
   chatGptSignOutWarning,
   savedChatGptAccounts,
   signInChoices,
-} from "@t3tools/client-runtime/chatgpt-accounts";
+} from "@cookie-code/client-runtime/chatgpt-accounts";
 import {
   plaintextStorageQuestion,
   providerSignOutNote,
-} from "@t3tools/client-runtime/provider-sign-in";
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@cookie-code/client-runtime/provider-sign-in";
+import { isProviderCheckPending } from "@cookie-code/client-runtime/state/provider-instance-display";
 import { useMessages, T, useGT, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/state/runtime";
 import {
   providerInstallStep,
   providerNeedsInstall,
-} from "@t3tools/client-runtime/provider-install";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
-import type { ProviderAuthResponse } from "@t3tools/contracts/providerSetup";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@cookie-code/client-runtime/provider-install";
+import { PROVIDER_DISPLAY_NAMES } from "@cookie-code/contracts/model";
+import type { AcpRegistryUrlAuthAction } from "@cookie-code/contracts/acpRegistry";
+import type { ProviderAuthResponse } from "@cookie-code/contracts/providerSetup";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { useRef, useState } from "react";
 import { Pressable, ScrollView, useWindowDimensions, View } from "react-native";
@@ -220,7 +220,7 @@ export function ProviderAccount({
             : signedOutOfAgent
               ? gt`Signed out`
               : needsExternalSetup
-                ? gt`Sign in outside ${{ product: "T3 Code" }}`
+                ? gt`Sign in outside ${{ product: "Cookie Code" }}`
                 : install !== null && install.kind !== "offer"
                   ? install.status
                   : isProviderCheckPending(provider)

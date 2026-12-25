@@ -1,17 +1,17 @@
 import { describe, it } from "@effect/vitest";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { AcpScript, makeAcpContractDriver } from "@t3tools/provider-acp/testing";
-import { FxSettings } from "@t3tools/provider-fx/settings";
+import { ThreadId } from "@cookie-code/contracts/baseSchemas";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import { AcpScript, makeAcpContractDriver } from "@cookie-code/provider-acp/testing";
+import { FxSettings } from "@cookie-code/provider-fx/settings";
 import {
   FX_ACP_CANCEL_BEHAVIOR,
   FX_DRIVER_KIND,
   makeFxAdapter,
-} from "@t3tools/provider-fx/testing";
-import * as AdapterContract from "@t3tools/provider-testing/adapterContract";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
+} from "@cookie-code/provider-fx/testing";
+import * as AdapterContract from "@cookie-code/provider-testing/adapterContract";
+import * as AdapterHarness from "@cookie-code/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@cookie-code/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -123,7 +123,7 @@ const openFxSession = Effect.fn("openFxSession")(function* (input: {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: `t3-fx-${input.scenario}-`,
+    prefix: `cookie-fx-${input.scenario}-`,
   });
   const statusPath = path.join(replayDir, "status.json");
   const transcript = yield* decodeAcpReplayTranscript(
@@ -253,7 +253,7 @@ describe("FxAdapter", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: `t3-fx-${scenario}-`,
+        prefix: `cookie-fx-${scenario}-`,
       });
       const statusPath = path.join(replayDir, "status.json");
       const sent =
@@ -373,7 +373,7 @@ describe("FxAdapter", () => {
       scenario: "supervised-mode-policy",
       runtimeMode: "approval-required",
       modeOptions: [
-        { id: "_t3/session-mode", value: "auto" },
+        { id: "_cookie//session-mode", value: "auto" },
         { id: "mode", value: "auto" },
       ],
       frames: [

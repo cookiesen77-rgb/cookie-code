@@ -1,7 +1,10 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { issueEventSentence, issueWriteAccess } from "@t3tools/client-runtime/issue-presentation";
-import { createIssueCommentPager } from "@t3tools/client-runtime/state/issues";
-import { workflowRunsAboutIssue } from "@t3tools/client-runtime/workflows";
+import {
+  issueEventSentence,
+  issueWriteAccess,
+} from "@cookie-code/client-runtime/issue-presentation";
+import { createIssueCommentPager } from "@cookie-code/client-runtime/state/issues";
+import { workflowRunsAboutIssue } from "@cookie-code/client-runtime/workflows";
 import {
   issueAssigneeHeld,
   issueAssigneeSearchView,
@@ -12,11 +15,14 @@ import {
   issueWriteAfterPicks,
   matchingIssueLabels,
   noIssuePicks,
-} from "@t3tools/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@t3tools/client-runtime/pull-request-selection";
-import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@cookie-code/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@cookie-code/client-runtime/pull-request-selection";
+import {
+  executeAtomQuery,
+  squashAtomCommandFailure,
+} from "@cookie-code/client-runtime/state/runtime";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
 import type {
   IssueAssigneeCandidate,
   IssueComment,
@@ -28,9 +34,9 @@ import type {
   IssueListEntry,
   IssueReaction,
   IssueRef,
-} from "@t3tools/contracts/issue";
-import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
-import { formatCount } from "@t3tools/shared/usageFormat";
+} from "@cookie-code/contracts/issue";
+import type { PullRequestRef } from "@cookie-code/contracts/pullRequest";
+import { formatCount } from "@cookie-code/shared/usageFormat";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -507,7 +513,7 @@ export function IssueDetailPanel({
   const editTitleButtonRef = useRef<HTMLButtonElement>(null);
   const titleFormRef = useRef<HTMLFormElement>(null);
   const editDescriptionButtonRef = useRef<HTMLButtonElement>(null);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
   useLayoutEffect(() => {
     const scroller = scrollRef.current;
     if (scrollKey === null || scroller === null) return;

@@ -1,5 +1,5 @@
-import type { VcsStatusRemoteResult, VcsStatusResult } from "@t3tools/contracts/git";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import type { VcsStatusRemoteResult, VcsStatusResult } from "@cookie-code/contracts/git";
+import { SourceControlProviderKind } from "@cookie-code/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -19,20 +19,20 @@ import {
 
 describe("normalizeGitRemoteUrl", () => {
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
-    expect(normalizeGitRemoteUrl("git@github.com:T3Tools/T3Code.git")).toBe(
-      "github.com/t3tools/t3code",
+    expect(normalizeGitRemoteUrl("git@github.com:CookieCode/CookieCode.git")).toBe(
+      "github.com/cookie-code/cookie-code",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/T3Code.git")).toBe(
-      "github.com/t3tools/t3code",
+    expect(normalizeGitRemoteUrl("https://github.com/CookieCode/CookieCode.git")).toBe(
+      "github.com/cookie-code/cookie-code",
     );
-    expect(normalizeGitRemoteUrl("ssh://git@github.com/T3Tools/T3Code")).toBe(
-      "github.com/t3tools/t3code",
+    expect(normalizeGitRemoteUrl("ssh://git@github.com/CookieCode/CookieCode")).toBe(
+      "github.com/cookie-code/cookie-code",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/T3Code.git?view=compact")).toBe(
-      "github.com/t3tools/t3code",
+    expect(normalizeGitRemoteUrl("https://github.com/CookieCode/CookieCode.git?view=compact")).toBe(
+      "github.com/cookie-code/cookie-code",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/T3Code.git#section")).toBe(
-      "github.com/t3tools/t3code",
+    expect(normalizeGitRemoteUrl("https://github.com/CookieCode/CookieCode.git#section")).toBe(
+      "github.com/cookie-code/cookie-code",
     );
     expect(normalizeGitRemoteUrl("https://code.example.test/team/%C3%84pp.git")).toBe(
       normalizeGitRemoteUrl("git@code.example.test:team/Äpp.git"),
@@ -46,11 +46,11 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("preserves nested group paths for providers like GitLab", () => {
-    expect(normalizeGitRemoteUrl("git@gitlab.com:T3Tools/platform/T3Code.git")).toBe(
-      "gitlab.com/t3tools/platform/t3code",
+    expect(normalizeGitRemoteUrl("git@gitlab.com:CookieCode/platform/CookieCode.git")).toBe(
+      "gitlab.com/cookie-code/platform/cookie-code",
     );
-    expect(normalizeGitRemoteUrl("https://gitlab.com/T3Tools/platform/T3Code.git")).toBe(
-      "gitlab.com/t3tools/platform/t3code",
+    expect(normalizeGitRemoteUrl("https://gitlab.com/CookieCode/platform/CookieCode.git")).toBe(
+      "gitlab.com/cookie-code/platform/cookie-code",
     );
   });
 
@@ -165,12 +165,14 @@ describe("parseOriginUrlFromGitConfig", () => {
       '[remote "upstream"]',
       "\turl = https://github.com/other/repo.git",
       '[remote "origin"]',
-      "\turl = git@github.com:pingdotgg/t3code.git",
+      "\turl = git@github.com:cookiesen77-rgb/cookie-code.git",
       "\tfetch = +refs/heads/*:refs/remotes/origin/*",
       '[branch "main"]',
       "\tremote = origin",
     ].join("\n");
-    expect(parseOriginUrlFromGitConfig(config)).toBe("git@github.com:pingdotgg/t3code.git");
+    expect(parseOriginUrlFromGitConfig(config)).toBe(
+      "git@github.com:cookiesen77-rgb/cookie-code.git",
+    );
   });
 
   it("forgets only the remote whose URL list Git resets", () => {
@@ -371,7 +373,7 @@ describe("formatGeneratedBranchName", () => {
     expect(
       formatGeneratedBranchName("feat/Add Search", {
         mode: "semantic",
-        prefix: "t3code",
+        prefix: "cookie-code",
         instructions: "",
       }),
     ).toBe("feat/add-search");

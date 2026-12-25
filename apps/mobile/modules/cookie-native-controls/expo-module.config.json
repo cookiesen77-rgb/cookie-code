@@ -1,0 +1,21 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CookieNativeControlsModule", "CookieKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "CookieWorkspaceOrientationSubscriber",
+      "CookieMenuDismissTouchGateSubscriber",
+      "CookieBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.cookienativecontrols.CookieNativeControlsModule",
+      "expo.modules.cookienativecontrols.CookieWorkspaceNavigationModule",
+      "expo.modules.cookienativecontrols.CookieKeyboardCommandsModule",
+      "expo.modules.cookienativecontrols.CookieFoldPostureModule",
+      "expo.modules.cookienativecontrols.CookieSecretInputModule",
+      "expo.modules.cookienativecontrols.CookieStoreUpdateModule"
+    ]
+  }
+}

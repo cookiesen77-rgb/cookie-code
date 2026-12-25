@@ -1,8 +1,8 @@
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
-import type { PullRequestRef, PullRequestSummary } from "@t3tools/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import { canonicalizeGitCafePullRequestUrl } from "@t3tools/source-control-definitions/registry";
+import type { OrchestrationProjectShell } from "@cookie-code/contracts/orchestrationProject";
+import type { OrchestrationV2ThreadShell } from "@cookie-code/contracts/orchestrationV2";
+import type { PullRequestRef, PullRequestSummary } from "@cookie-code/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@cookie-code/contracts/sourceControl";
+import { canonicalizeGitCafePullRequestUrl } from "@cookie-code/source-control-definitions/registry";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

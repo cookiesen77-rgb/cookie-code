@@ -11,9 +11,9 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { VcsProcessExitError } from "@t3tools/contracts/vcs";
+} from "@cookie-code/contracts/baseSchemas";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { VcsProcessExitError } from "@cookie-code/contracts/vcs";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

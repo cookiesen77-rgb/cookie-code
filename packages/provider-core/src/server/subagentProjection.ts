@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@cookie-code/shared/graphemes";
 
 import type {
   EventId,
@@ -8,8 +8,8 @@ import type {
   ProviderTurnId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/baseSchemas";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2Actor,
@@ -22,10 +22,10 @@ import {
   type OrchestrationV2TurnItem,
   isOrchestrationV2WorkActive,
   latestProviderTurnForAttempt,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
+} from "@cookie-code/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { backgroundWorkHoldsCompletion } from "@cookie-code/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@cookie-code/shared/orchestrationV2ThreadError";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Struct from "effect/Struct";

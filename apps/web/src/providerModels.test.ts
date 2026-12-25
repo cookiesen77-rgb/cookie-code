@@ -1,6 +1,6 @@
-import type { ModelCapabilities } from "@t3tools/contracts/model";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+import type { ModelCapabilities } from "@cookie-code/contracts/model";
+import { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
+import type { ServerProviderModel } from "@cookie-code/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { getProviderModelCapabilities } from "./providerModels";

@@ -13,13 +13,13 @@ import {
   deviceRevocationCopy,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@t3tools/client-runtime/access-matrix";
+} from "@cookie-code/client-runtime/access-matrix";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
+} from "@cookie-code/client-runtime/state/runtime";
+import { AuthAccessWriteScope } from "@cookie-code/contracts/auth";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "cookieclerk"],
+  "apple": {
+    "moduleName": "CookieClerk"
+  },
+  "android": {
+    "namespace": ["app", "cookieclerk"],
+    "cxxLibName": "CookieClerk"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

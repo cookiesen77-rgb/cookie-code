@@ -1,9 +1,9 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { threadCanChangeProject } from "@t3tools/client-runtime/state/peerLinks";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadWorkspaceDestination } from "@t3tools/contracts/rpc";
+import { scopedThreadKey } from "@cookie-code/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@cookie-code/client-runtime/state/models";
+import { threadCanChangeProject } from "@cookie-code/client-runtime/state/peerLinks";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { ThreadWorkspaceDestination } from "@cookie-code/contracts/rpc";
 import * as Atom from "effect/reactivity/Atom";
 
 import {

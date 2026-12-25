@@ -1,9 +1,9 @@
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import { isProviderCheckPending } from "@cookie-code/client-runtime/state/provider-instance-display";
+import { AuthProvidersManageScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@cookie-code/contracts/managedPolicy";
+import type { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";

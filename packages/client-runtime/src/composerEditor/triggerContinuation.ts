@@ -2,8 +2,8 @@ import {
   detectComposerTrigger,
   isLineReferenceQuery,
   type ComposerTrigger,
-} from "@t3tools/shared/composerTrigger";
-import { foldSearchText } from "@t3tools/shared/path";
+} from "@cookie-code/shared/composerTrigger";
+import { foldSearchText } from "@cookie-code/shared/path";
 
 export interface ComposerTriggerSnapshot {
   /** Null when only the active trigger's range is known, before the first tracked edit. */

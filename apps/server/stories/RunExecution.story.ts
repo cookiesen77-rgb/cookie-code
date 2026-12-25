@@ -1,9 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ChatAttachmentId, ChatFileAttachment } from "@t3tools/contracts/chatAttachment";
-import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ChatAttachmentId, ChatFileAttachment } from "@cookie-code/contracts/chatAttachment";
+import type { OrchestrationV2ThreadProjection } from "@cookie-code/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
-import * as Quiescence from "@t3tools/shared/Quiescence";
+import * as Quiescence from "@cookie-code/shared/Quiescence";
 import * as Effect from "effect/Effect";
 import { CodexAppServerRequestError } from "effect-codex-app-server/errors";
 import { vi } from "vite-plus/test";
@@ -681,26 +681,28 @@ describe("Regressions: Run Execution", () => {
 
   const streamEnds: ReadonlyArray<{
     readonly name: string;
-    readonly raisedByT3: boolean;
+    readonly raisedByCookie: boolean;
     readonly expected: "failed" | "running";
   }> = [
-    { name: "[#37290] a dead provider fails it", raisedByT3: false, expected: "failed" },
+    { name: "[#37290] a dead provider fails it", raisedByCookie: false, expected: "failed" },
     {
-      name: "[#40724] a release T3 started leaves it to Stop",
-      raisedByT3: true,
+      name: "[#40724] a release Cookie started leaves it to Stop",
+      raisedByCookie: true,
       expected: "running",
     },
   ];
   it.effect.each(streamEnds)(
     "a native child that outlived its root when the stream ends: $name",
-    ({ raisedByT3, expected }) => {
-      const parent = Thread.ref(`outlived-parent-${raisedByT3 ? "released" : "dead"}`);
-      const child = Thread.ref(`outlived-child-${raisedByT3 ? "released" : "dead"}`);
+    ({ raisedByCookie, expected }) => {
+      const parent = Thread.ref(`outlived-parent-${raisedByCookie ? "released" : "dead"}`);
+      const child = Thread.ref(`outlived-child-${raisedByCookie ? "released" : "dead"}`);
       return story(
         Story.runningTurn(parent, "spawn and finish"),
         Story.emit(Provider.nativeChild(parent, { child, status: "running" })),
         Story.emit(Provider.turnCompleted(parent)),
-        Story.emit(Provider.streamFailed(parent, { cause: "provider process exited", raisedByT3 })),
+        Story.emit(
+          Provider.streamFailed(parent, { cause: "provider process exited", raisedByCookie }),
+        ),
         Story.runs(parent, ["completed"]),
         Story.projection(parent, (p) => {
           assert.equal(p.subagents[0]?.status, expected);

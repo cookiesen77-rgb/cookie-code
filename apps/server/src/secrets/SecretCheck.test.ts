@@ -1,17 +1,17 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { SecretProviderId, type SecretReference } from "@t3tools/contracts/secretReference";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { SecretProviderKind } from "@t3tools/contracts/settings";
-import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
-import type { AnyProviderDriver, ProviderInstance } from "@t3tools/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import { defineSecretProviderDriver } from "@t3tools/secret-provider-core/server/driver";
-import { defineSecretProvider } from "@t3tools/secret-provider-core/shared/definition";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { SecretProviderId, type SecretReference } from "@cookie-code/contracts/secretReference";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import { SecretProviderKind } from "@cookie-code/contracts/settings";
+import { SettingsSecretValue } from "@cookie-code/contracts/settingsSecretValue";
+import type { AnyProviderDriver, ProviderInstance } from "@cookie-code/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@cookie-code/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@cookie-code/provider-core/server/ProviderLatestVersions";
+import * as SecretResolver from "@cookie-code/secret-provider-core/server/SecretResolver";
+import { defineSecretProviderDriver } from "@cookie-code/secret-provider-core/server/driver";
+import { defineSecretProvider } from "@cookie-code/secret-provider-core/shared/definition";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -167,7 +167,7 @@ const setup = Effect.fn("SecretCheckTest.setup")(function* (
 });
 
 const layerTest = Layer.mergeAll(
-  ServerConfig.layerTest(process.cwd(), { prefix: "t3-secret-check-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "cookie-secret-check-" }),
   ModelManifest.layerTest,
   ProviderLatestVersions.layer,
   ServerSettings.layerTest(),

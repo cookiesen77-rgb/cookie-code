@@ -1,14 +1,14 @@
 import * as Schema from "effect/Schema";
 
 /**
- * Cookie Code 的 home 目录与端口约定。上游代码只认 T3CODE_HOME / T3CODE_PORT 和 ~/.t3、3773，
- * fork 在这里给出自己的默认值和环境变量别名，上游文件只引用这里的常量与函数。
+ * Cookie Code 的 home 目录与端口约定。上游代码读 COOKIE_CODE_HOME / COOKIE_CODE_PORT，默认值从
+ * 原版的 ~/.t3、3773 换成 ~/.cookie-code、4773，fork 自有进程也通过这里解析。
  */
 
 /** 默认数据目录名（相对用户主目录）。原版 T3 Code 的 `~/.t3` 是在用数据，绝不能落到那里。 */
 export const COOKIE_CODE_HOME_DIR_NAME = ".cookie-code";
 
-/** 原版 T3 Code 的数据目录名，只用于识别并拒绝误指向它的配置。 */
+/** 原版数据目录名，只用于识别并拒绝误指向它的配置；升级自原版的用户可能把它带进来。 */
 const UPSTREAM_T3_HOME_DIR_NAME = ".t3";
 
 /** 原版占 3773，fork 换到 4773 才能与在跑的原版共存。 */
@@ -16,8 +16,7 @@ export const COOKIE_CODE_DEFAULT_PORT = 4773;
 
 export const COOKIE_CODE_HOME_ENV = "COOKIE_CODE_HOME";
 export const COOKIE_CODE_PORT_ENV = "COOKIE_CODE_PORT";
-const UPSTREAM_HOME_ENV = "T3CODE_HOME";
-const UPSTREAM_PORT_ENV = "T3CODE_PORT";
+const TELEMETRY_ENABLED_ENV = "COOKIE_CODE_TELEMETRY_ENABLED";
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -64,35 +63,33 @@ export interface ProcessEnvPatch {
 
 /**
  * 进程启动时对环境变量的改动（纯函数，顶层只负责应用）：
- * - COOKIE_CODE_HOME / COOKIE_CODE_PORT 优先，展开后写回 T3CODE_HOME / T3CODE_PORT；
- * - 继承来指向原版 ~/.t3 的 T3CODE_HOME 删除，显式 COOKIE_CODE_HOME 指向它则抛错；
- * - 遥测锁死为关；未配置 home 时不写 T3CODE_HOME（上游把显式 home 当正式库、隐式当 dev）。
+ * - COOKIE_CODE_HOME 展开后写回；指向原版 ~/.t3 时抛错，默认 home（~/.cookie-code）原样保留；
+ * - 遥测锁死为关。
  */
 export const computeProcessEnvPatch = (
   env: Env,
   homeDirectory: string,
   path: HomePathApi,
 ): ProcessEnvPatch => {
-  const set: Record<string, string> = { T3CODE_TELEMETRY_ENABLED: "false" };
-  const unset: string[] = [];
+  const set: Record<string, string> = { [TELEMETRY_ENABLED_ENV]: "false" };
 
-  const explicit = nonEmpty(env[COOKIE_CODE_HOME_ENV]);
-  const home = explicit ?? nonEmpty(env[UPSTREAM_HOME_ENV]);
+  const home = nonEmpty(env[COOKIE_CODE_HOME_ENV]);
   if (home !== undefined) {
     const expanded = expandHomePath(home, homeDirectory, path);
-    if (!isUpstreamLiveHome(expanded, homeDirectory, path)) set[UPSTREAM_HOME_ENV] = expanded;
-    else if (explicit !== undefined) throw new UpstreamHomeRefusedError({ home: expanded });
-    else unset.push(UPSTREAM_HOME_ENV);
+    if (isUpstreamLiveHome(expanded, homeDirectory, path)) {
+      throw new UpstreamHomeRefusedError({ home: expanded });
+    }
+    set[COOKIE_CODE_HOME_ENV] = expanded;
   }
 
-  const port = nonEmpty(env[COOKIE_CODE_PORT_ENV]) ?? nonEmpty(env[UPSTREAM_PORT_ENV]);
-  if (port !== undefined) set[UPSTREAM_PORT_ENV] = port;
+  const port = nonEmpty(env[COOKIE_CODE_PORT_ENV]);
+  if (port !== undefined) set[COOKIE_CODE_PORT_ENV] = port;
 
-  return { set, unset };
+  return { set, unset: [] };
 };
 
 /** 已配置的 home（展开后）或默认 ~/.cookie-code；wb-daemon 等 fork 自有进程用它定位数据目录。 */
 export const resolveCookieCodeHome = (env: Env, homeDirectory: string, path: HomePathApi) => {
   const patch = computeProcessEnvPatch(env, homeDirectory, path);
-  return patch.set[UPSTREAM_HOME_ENV] ?? defaultCookieCodeHome(homeDirectory, path);
+  return patch.set[COOKIE_CODE_HOME_ENV] ?? defaultCookieCodeHome(homeDirectory, path);
 };

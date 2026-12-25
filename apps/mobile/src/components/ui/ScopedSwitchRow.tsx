@@ -1,5 +1,5 @@
-import type { ScopedSwitch } from "@t3tools/client-runtime/scoped-switch";
-import type { MatrixEnvironment } from "@t3tools/client-runtime/environment-matrix";
+import type { ScopedSwitch } from "@cookie-code/client-runtime/scoped-switch";
+import type { MatrixEnvironment } from "@cookie-code/client-runtime/environment-matrix";
 import { useGT } from "gt-react-native";
 import { Pressable, View } from "react-native";
 

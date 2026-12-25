@@ -1,24 +1,28 @@
-import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
+import {
+  type ProjectId,
+  type ThreadId,
+  trimAsciiWhitespace,
+} from "@cookie-code/contracts/baseSchemas";
 import {
   GitCommandError,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
-} from "@t3tools/contracts/git";
+} from "@cookie-code/contracts/git";
 import {
   managedPolicyDeniedMessage,
   managedRuntimeModeDenial,
-} from "@t3tools/contracts/managedPolicy";
+} from "@cookie-code/contracts/managedPolicy";
 import {
   linkOriginIsFenced,
   type OrchestrationV2LinkOrigin,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProjectTrackedFolder } from "@t3tools/contracts/project";
+} from "@cookie-code/contracts/orchestrationV2";
+import type { ProjectTrackedFolder } from "@cookie-code/contracts/project";
 import {
   isRuntimeModeAbove,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3ProjectFile";
+} from "@cookie-code/contracts/providerPolicy";
+import { COOKIE_CODE_PROJECT_FILE_NAME } from "@cookie-code/contracts/cookieProjectFile";
 import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   TaskFolderError,
@@ -26,18 +30,18 @@ import {
   type TaskFolderRepository,
   type WorkspaceLayoutCommandsResult,
   type WorktreeLayoutCommandKind,
-} from "@t3tools/contracts/workspaceFolders";
-import { isNetworkPath, isSameOrInsideProjectPath, isWslSharePath } from "@t3tools/shared/path";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+} from "@cookie-code/contracts/workspaceFolders";
+import { isNetworkPath, isSameOrInsideProjectPath, isWslSharePath } from "@cookie-code/shared/path";
+import { resolveProjectSettings } from "@cookie-code/shared/projectSettings";
 import {
   flattenTemporaryWorktreeBranchName,
   isTemporaryWorktreeBranch,
   resolveBranchNameSuffix,
-} from "@t3tools/shared/git";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { windowsSystem32Path } from "@t3tools/shared/windowsSystem";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
+} from "@cookie-code/shared/git";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { windowsSystem32Path } from "@cookie-code/shared/windowsSystem";
+import * as KeyedLock from "@cookie-code/shared/KeyedLock";
+import { parseCookieProjectFile } from "@cookie-code/shared/cookieProjectFile";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -285,12 +289,12 @@ export class TaskFolders extends Context.Service<
       readonly branch: string;
       readonly recreate: (checkout: TaskFolderCheckout) => Effect.Effect<void, E>;
     }) => Effect.Effect<void, TaskFolderError | TaskFolderCheckoutBlockedError | E>;
-    /** The project's layout commands as its `t3.json` holds them now, and whether each is approved. */
+    /** The project's layout commands as its `cookie-code.json` holds them now, and whether each is approved. */
     readonly layoutCommands: (
       projectId: ProjectId,
     ) => Effect.Effect<WorkspaceLayoutCommandsResult, TaskFolderError>;
   }
->()("t3/workspace/TaskFolders") {}
+>()("cookie-code/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -322,7 +326,7 @@ export type ProjectCommands = "permitted" | "request-not-permitted" | "agent-bel
 export type ProjectCommandsNow = ProjectCommands | Effect.Effect<ProjectCommands>;
 
 /**
- * A layout command is the project owner's own code. A link paired below full access grants T3's
+ * A layout command is the project owner's own code. A link paired below full access grants Cookie's
  * tools only (see `mcp/linkOrigin.ts`), so work it started never runs one.
  */
 export const projectCommandsForLink = (
@@ -354,7 +358,7 @@ export const projectCommandsForAgent = (
 };
 
 /** Only `layoutCommand` makes one, so nothing runs that was not checked there. */
-const cleared: unique symbol = Symbol("t3/workspace/TaskFolders/cleared");
+const cleared: unique symbol = Symbol("cookie-code/workspace/TaskFolders/cleared");
 interface ClearedLayoutCommand {
   readonly [cleared]: true;
   readonly text: string;
@@ -365,7 +369,7 @@ interface ClearedLayoutCommand {
 }
 
 const layoutRefusedDetail = (refusal: string) =>
-  `This project lays out its worktrees with its own command (worktreeLayout in ${T3_PROJECT_FILE_NAME}), ${refusal}`;
+  `This project lays out its worktrees with its own command (worktreeLayout in ${COOKIE_CODE_PROJECT_FILE_NAME}), ${refusal}`;
 
 /**
  * The bindings whose path is `worktreePath` or inside it, as written or once both sides are
@@ -522,10 +526,10 @@ const make = Effect.gen(function* () {
     (cause: unknown): TaskFolderError =>
       new TaskFolderError({ operation, detail: `${prefix}: ${failureDetail(cause)}`, cause });
 
-  // A project that lays its own thread folder out says so in its `t3.json`.
+  // A project that lays its own thread folder out says so in its `cookie-code.json`.
   const projectFile = (projectRoot: string) =>
-    fileSystem.readFileString(path.join(projectRoot, T3_PROJECT_FILE_NAME)).pipe(
-      Effect.map(parseT3ProjectFile),
+    fileSystem.readFileString(path.join(projectRoot, COOKIE_CODE_PROJECT_FILE_NAME)).pipe(
+      Effect.map(parseCookieProjectFile),
       Effect.orElseSucceed(() => null),
     );
   const worktreeLayout = (projectRoot: string) =>
@@ -629,12 +633,12 @@ const make = Effect.gen(function* () {
               ...hostEnvironment,
               // A `GIT_DIR` the server inherited would point the command's Git at another repository.
               ...VcsProcess.unsetInheritedRepositoryEnv(hostEnvironment, hostPlatform),
-              T3_PROJECT_ROOT: taskFolder.projectRoot,
-              T3_WORKTREE_ROOT: taskFolder.root,
-              T3_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
-              T3_WORKTREE_BRANCH: branch,
-              T3_WORKTREE_BASE: baseBranch ?? "",
-              T3_WORKTREE_REPOSITORIES: repositories.join("\n"),
+              COOKIE_CODE_PROJECT_ROOT: taskFolder.projectRoot,
+              COOKIE_CODE_WORKTREE_ROOT: taskFolder.root,
+              COOKIE_CODE_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
+              COOKIE_CODE_WORKTREE_BRANCH: branch,
+              COOKIE_CODE_WORKTREE_BASE: baseBranch ?? "",
+              COOKIE_CODE_WORKTREE_REPOSITORIES: repositories.join("\n"),
             },
             timeoutMs: LAYOUT_COMMAND_TIMEOUT_MS,
           })

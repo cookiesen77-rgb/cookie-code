@@ -1,6 +1,6 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { threadSearchMatchKey } from "@t3tools/client-runtime/state/thread-search";
+import { scopedThreadKey, scopeThreadRef } from "@cookie-code/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@cookie-code/client-runtime/state/models";
+import { threadSearchMatchKey } from "@cookie-code/client-runtime/state/thread-search";
 import { useGT } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ComponentProps, RefObject } from "react";

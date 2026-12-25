@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ProjectScript } from "@t3tools/contracts/project";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@cookie-code/contracts/auth";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { ProjectScript } from "@cookie-code/contracts/project";
 import {
   projectScriptCwd,
   projectScriptRuntimeEnv,
   projectScriptTerminalInput,
   resolveProjectScripts,
-} from "@t3tools/shared/projectScripts";
-import { projectScriptMenuLabel } from "@t3tools/shared/projectScriptsCopy";
+} from "@cookie-code/shared/projectScripts";
+import { projectScriptMenuLabel } from "@cookie-code/shared/projectScriptsCopy";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 
 import { useMessages } from "../../i18n/messages.ts";

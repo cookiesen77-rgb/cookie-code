@@ -27,10 +27,10 @@ interface RecordedRegistration {
 const ICON_BYTES = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
 const HANDLER_PATH = "/home/alice/.local/share/com.cookiecode.CookieCode/open-url";
 const CURRENT_HANDLER = DesktopLinuxUrlHandler.renderAppImageUrlHandler({
-  appImagePath: "/home/alice/Applications/T3-Code.AppImage",
+  appImagePath: "/home/alice/Applications/Cookie-Code.AppImage",
   executablePath: process.execPath,
   pid: process.pid,
-  t3Home: Option.none(),
+  cookieHome: Option.none(),
 });
 
 const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {}) =>
@@ -42,8 +42,8 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     linuxDesktopEntryName: "com.cookiecode.CookieCode.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
-    appImagePath: Option.some("/home/alice/Applications/T3-Code.AppImage"),
-    configuredT3Home: Option.none(),
+    appImagePath: Option.some("/home/alice/Applications/Cookie-Code.AppImage"),
+    configuredCookieHome: Option.none(),
     path,
     ...overrides,
   } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]);
@@ -207,15 +207,19 @@ const emptyRecording = (): RecordedRegistration => ({
 
 describe("DesktopLinuxUrlHandler", () => {
   it.each([
-    { from: "T3-Code-0.1.8-x86_64.AppImage", to: "T3-Code-x86_64.AppImage", restored: true },
-    { from: "T3-Code-x86_64.AppImage", to: "T3-Code-x86_64.AppImage", restored: false },
+    {
+      from: "Cookie-Code-0.1.8-x86_64.AppImage",
+      to: "Cookie-Code-x86_64.AppImage",
+      restored: true,
+    },
+    { from: "Cookie-Code-x86_64.AppImage", to: "Cookie-Code-x86_64.AppImage", restored: false },
   ])("finds the launch path an update from $from to $to removed", ({ from, to, restored }) => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
         displayName: "Cookie Code (Beta)",
         execTarget: previous,
-        scheme: "t3code",
+        scheme: "cookie-code",
       });
       assert.equal(
         DesktopLinuxUrlHandler.replacedVersionedAppImagePath({
@@ -242,7 +246,7 @@ describe("DesktopLinuxUrlHandler", () => {
           "/home/alice/.local/share/applications/com.cookiecode.CookieCode.desktop",
         );
         assert.include(recorded.files[0]?.content, `Exec=${HANDLER_PATH} %U`);
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/t3code;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/cookie-code;");
         assert.deepEqual(recorded.commands, [
           {
             command: "update-desktop-database",
@@ -250,7 +254,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "com.cookiecode.CookieCode.desktop", "x-scheme-handler/t3code"],
+            args: ["default", "com.cookiecode.CookieCode.desktop", "x-scheme-handler/cookie-code"],
           },
         ]);
       });
@@ -264,18 +268,18 @@ describe("DesktopLinuxUrlHandler", () => {
       yield* runRegister(recorded, { existingHandler: "" });
 
       assert.equal(recorded.files[0]?.content, CURRENT_HANDLER);
-      assert.notInclude(CURRENT_HANDLER, "T3CODE_HOME");
+      assert.notInclude(CURRENT_HANDLER, "COOKIE_CODE_HOME");
       assert.deepEqual(recorded.renames, [{ from: recorded.files[0]?.path, to: HANDLER_PATH }]);
       assert.include(recorded.files[1]?.content, `Exec=${HANDLER_PATH} %U`);
 
       const refreshed = emptyRecording();
       yield* runRegister(refreshed, {
         existingHandler: CURRENT_HANDLER,
-        environment: { configuredT3Home: Option.some("/home/alice/T3's $HOME") },
+        environment: { configuredCookieHome: Option.some("/home/alice/Cookie's $HOME") },
       });
       assert.include(
         refreshed.files[0]?.content,
-        `[ -n "$T3CODE_HOME" ] || export T3CODE_HOME='/home/alice/T3'"'"'s $HOME'`,
+        `[ -n "$COOKIE_CODE_HOME" ] || export COOKIE_CODE_HOME='/home/alice/Cookie'"'"'s $HOME'`,
       );
       assert.deepEqual(refreshed.renames, [{ from: refreshed.files[0]?.path, to: HANDLER_PATH }]);
     });
@@ -292,7 +296,7 @@ describe("DesktopLinuxUrlHandler", () => {
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
           displayName: "Cookie Code (Alpha)",
           execTarget: process.execPath,
-          scheme: "t3code",
+          scheme: "cookie-code",
           iconPath: "/home/alice/.local/share/icons/com.cookiecode.CookieCode.desktop.png",
         }),
       );
@@ -304,14 +308,14 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/Cookie Code (Beta)/t3code";
+      process.execPath = "/opt/Cookie Code (Beta)/cookie-code";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.
       const entry = recorded.files.find(({ path }) => path.endsWith(".desktop"))?.content ?? "";
       const command = /^Exec=(\S+)/mu.exec(entry)?.[1];
       assert.match(command ?? "", /^\/[^"]*\/[^/"]+$/u);
-      assert.notEqual(command, "/opt/T3");
+      assert.notEqual(command, "/opt/Cookie");
       assert.equal(recorded.links[0]?.target, process.execPath);
       assert.deepEqual(recorded.renames, [{ from: recorded.links[0]?.path, to: command }]);
     }).pipe(

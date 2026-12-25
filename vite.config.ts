@@ -5,11 +5,11 @@ import { remoteCacheUrl } from "./infra/task-cache/src/remoteCache.ts";
 import { cachedTestInclude, cachedTestTasks } from "./scripts/lib/cached-tests.ts";
 import { cliTestFiles } from "./scripts/lib/cli-test-files.ts";
 import { testWorkerLimit } from "./packages/shared/src/testing/workerLimit.ts";
-import legacyMockSoupAllowlist from "./oxlint-plugin-t3code/legacy-mock-soup-allowlist.json" with { type: "json" };
+import legacyMockSoupAllowlist from "./oxlint-plugin-cookie-code/legacy-mock-soup-allowlist.json" with { type: "json" };
 
 const TEST_EXCLUDE = [
   "**/.repos/**",
-  "**/.t3/**",
+  "**/.cookie-code/**",
   "**/node_modules/**",
   "**/dist/**",
   "**/dist-electron/**",
@@ -54,14 +54,14 @@ const RESTRICTED_IMPORT_PATHS = [
       "Use LegendList from @legendapp/list/react-native, with renderScrollComponent={NativeScrollView} in a screen. Pass whatever renderItem reads through extraData: rows only re-render when their item or extraData changes.",
   },
   {
-    name: "@t3tools/client-runtime",
+    name: "@cookie-code/client-runtime",
     message:
-      "Import from an explicit @t3tools/client-runtime/* subpath. The package has no root export.",
+      "Import from an explicit @cookie-code/client-runtime/* subpath. The package has no root export.",
   },
   {
-    name: "@t3tools/contracts",
+    name: "@cookie-code/contracts",
     message:
-      "Import from an explicit @t3tools/contracts/* subpath. The package has no root export: a barrel loads every schema.",
+      "Import from an explicit @cookie-code/contracts/* subpath. The package has no root export: a barrel loads every schema.",
   },
   {
     name: "@pierre/diffs/react",
@@ -317,14 +317,14 @@ export const untranslatedCopy = {
     "apps/mobile/src/features/development/**",
     "packages/client-runtime/src/rpc/**",
   ],
-  rules: { "t3code/no-untranslated-copy": "error" as const },
+  rules: { "cookie-code/no-untranslated-copy": "error" as const },
 };
 
 export default defineConfig({
   run: {
     cache: taskCacheConfig,
     tasks: {
-      ...cachedTestTasks(process.env.T3_CACHED_TESTS_FILE),
+      ...cachedTestTasks(process.env.COOKIE_CODE_CACHED_TESTS_FILE),
     },
   },
   resolve: {
@@ -336,7 +336,7 @@ export default defineConfig({
     ...testWorkerLimit(),
     environment: "node",
     // Fixture subprocesses must not inherit the outer task runner’s cache policy.
-    env: { VP_REMOTE_CACHE: "off", VP_REMOTE_CACHE_URL: "", T3_CACHED_TEST_INCLUDE: "" },
+    env: { VP_REMOTE_CACHE: "off", VP_REMOTE_CACHE_URL: "", COOKIE_CODE_CACHED_TEST_INCLUDE: "" },
     include: cachedInclude ?? ["**/*.{test,spec,story}.?(c|m)[jt]s?(x)"],
     exclude: TEST_EXCLUDE,
     hookTimeout: 60_000,
@@ -417,11 +417,11 @@ export default defineConfig({
       "apps/mobile/ios/**",
       "apps/mobile/uniwind-types.d.ts",
       // Vendored and generated C.
-      "apps/mobile/modules/t3-highlights/Vendor/**",
-      "apps/mobile/modules/t3-highlights/cpp/generated/**",
-      "apps/mobile/modules/t3-highlights/nitrogen/generated/**",
-      "apps/mobile-nitro/Modules/T3Highlights/lexer/Vendor/**",
-      "apps/mobile-nitro/Modules/T3Highlights/lexer/generated/**",
+      "apps/mobile/modules/cookie-highlights/Vendor/**",
+      "apps/mobile/modules/cookie-highlights/cpp/generated/**",
+      "apps/mobile/modules/cookie-highlights/nitrogen/generated/**",
+      "apps/mobile-nitro/Modules/CookieHighlights/lexer/Vendor/**",
+      "apps/mobile-nitro/Modules/CookieHighlights/lexer/generated/**",
       "*.icon/**",
     ],
     sortPackageJson: {},
@@ -453,7 +453,7 @@ export default defineConfig({
       // Only the Effect build of Oxlint knows this plugin, so lint runs through `effect-tsgo vp`.
       "effecttsgo" as never,
     ],
-    jsPlugins: ["./oxlint-plugin-t3code/index.ts", "@shadcn/lint"],
+    jsPlugins: ["./oxlint-plugin-cookie-code/index.ts", "@shadcn/lint"],
     settings: {
       shadcn: { ui: "~/components/ui" },
     },
@@ -536,29 +536,29 @@ export default defineConfig({
         { paths: [...RESTRICTED_IMPORT_PATHS, RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS] },
       ],
       ...EFFECT_RULES,
-      "t3code/no-global-process-runtime": "error",
-      "t3code/no-inline-schema-compile": "error",
-      "t3code/no-low-value-comments": "error",
-      "t3code/no-manual-effect-runtime-in-tests": "error",
-      "t3code/no-native-title-tooltip": "error",
+      "cookie-code/no-global-process-runtime": "error",
+      "cookie-code/no-inline-schema-compile": "error",
+      "cookie-code/no-low-value-comments": "error",
+      "cookie-code/no-manual-effect-runtime-in-tests": "error",
+      "cookie-code/no-native-title-tooltip": "error",
       // Test files only (the rule checks the filename).
-      "t3code/no-polling-loop-in-tests": "error",
-      "t3code/no-layout-command-approval-writes": "error",
-      "t3code/no-raw-mcp-registration": "error",
-      "t3code/no-real-time-wait-in-tests": "error",
-      "t3code/no-test-in-loop": "error",
-      "t3code/no-test-timeout-or-unreasoned-skip": "error",
-      "t3code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
-      "t3code/no-unbounded-retry": "error",
-      "t3code/no-unscoped-has": "error",
-      "t3code/no-wall-clock-in-tests": "error",
-      "t3code/namespace-node-imports": "error",
-      "t3code/prefer-catch-tags": "error",
-      "t3code/prefer-effect-fn": "error",
-      "t3code/prefer-redacted-config": "error",
-      "t3code/require-centered-scroll-gutter": "error",
-      "t3code/require-error-cause": "error",
-      "t3code/require-suppression-reason": "error",
+      "cookie-code/no-polling-loop-in-tests": "error",
+      "cookie-code/no-layout-command-approval-writes": "error",
+      "cookie-code/no-raw-mcp-registration": "error",
+      "cookie-code/no-real-time-wait-in-tests": "error",
+      "cookie-code/no-test-in-loop": "error",
+      "cookie-code/no-test-timeout-or-unreasoned-skip": "error",
+      "cookie-code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
+      "cookie-code/no-unbounded-retry": "error",
+      "cookie-code/no-unscoped-has": "error",
+      "cookie-code/no-wall-clock-in-tests": "error",
+      "cookie-code/namespace-node-imports": "error",
+      "cookie-code/prefer-catch-tags": "error",
+      "cookie-code/prefer-effect-fn": "error",
+      "cookie-code/prefer-redacted-config": "error",
+      "cookie-code/require-centered-scroll-gutter": "error",
+      "cookie-code/require-error-cause": "error",
+      "cookie-code/require-suppression-reason": "error",
     },
     overrides: [
       {
@@ -567,7 +567,7 @@ export default defineConfig({
           "**/{test,tests,testkit,testing,fixtures}/**",
           "packages/provider-testing/**",
         ],
-        rules: { "t3code/prefer-effect-fn": "off" },
+        rules: { "cookie-code/prefer-effect-fn": "off" },
       },
       {
         files: [
@@ -618,29 +618,31 @@ export default defineConfig({
           "**/testkit/**/*.{ts,tsx}",
         ],
         excludeFiles: legacyMockSoupAllowlist,
-        rules: { "t3code/no-mock-soup-in-tests": "error" },
+        rules: { "cookie-code/no-mock-soup-in-tests": "error" },
       },
       {
         files: ["apps/web/src/**", "apps/mobile/src/**", "apps/desktop/src/**"],
         // Users still pick their own project icon from the full Lucide set.
         excludeFiles: ["apps/web/src/projectIconOptions.ts"],
-        rules: { "t3code/no-sparkles-icon": "error" },
+        rules: { "cookie-code/no-sparkles-icon": "error" },
       },
       {
         files: ["apps/web/**/*.test.{ts,tsx}"],
-        rules: { "t3code/require-disposable-render": "error" },
+        rules: { "cookie-code/require-disposable-render": "error" },
       },
       {
         files: ["apps/web/src/**/*.browser.test.{ts,tsx}"],
-        rules: { "t3code/no-frame-waits-in-browser-tests": "error" },
+        rules: { "cookie-code/no-frame-waits-in-browser-tests": "error" },
       },
       {
         files: ["apps/**/src/**", "packages/**/src/**"],
-        rules: { "t3code/no-dom-test-environment": "error" },
+        rules: { "cookie-code/no-dom-test-environment": "error" },
       },
       {
         files: ["packages/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
-        rules: { "t3code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
+        rules: {
+          "cookie-code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }],
+        },
       },
       {
         files: [
@@ -648,7 +650,7 @@ export default defineConfig({
           "packages/client-runtime/src/state/vcsAction.ts",
         ],
         rules: {
-          "t3code/no-rpc-permission-bypass": [
+          "cookie-code/no-rpc-permission-bypass": [
             "error",
             { allowGuardInstallation: true, allowRawClientAccess: false },
           ],
@@ -661,34 +663,36 @@ export default defineConfig({
           "apps/web/src/components/device/DevicePhoneViewport.tsx",
           "apps/web/src/components/device/DeviceDuoViewport.tsx",
         ],
-        rules: { "t3code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
+        rules: {
+          "cookie-code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
+        },
       },
       {
         files: ["packages/client-runtime/src/connection/outdatedHostUpdate.ts"],
-        rules: { "t3code/no-rpc-permission-bypass": "off" },
+        rules: { "cookie-code/no-rpc-permission-bypass": "off" },
       },
       {
         files: [
           "packages/client-runtime/src/rpc/**",
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "t3code/no-rpc-permission-bypass": "off" },
+        rules: { "cookie-code/no-rpc-permission-bypass": "off" },
       },
       {
         files: ["packages/shared/src/HostProcess.ts"],
-        rules: { "t3code/no-global-process-runtime": "off" },
+        rules: { "cookie-code/no-global-process-runtime": "off" },
       },
       {
-        // The `t3` npm launcher is published as plain, dependency-free Node.
+        // The `cookie-code` npm launcher is published as plain, dependency-free Node.
         files: ["scripts/npm-launcher/**"],
         rules: {
-          "t3code/no-global-process-runtime": "off",
-          "t3code/namespace-node-imports": "off",
+          "cookie-code/no-global-process-runtime": "off",
+          "cookie-code/namespace-node-imports": "off",
         },
       },
       {
         files: ["apps/server/src/mcp/McpHttpServer.ts"],
-        rules: { "t3code/no-raw-mcp-registration": "off" },
+        rules: { "cookie-code/no-raw-mcp-registration": "off" },
       },
       {
         // The client RPC, the layer that builds it, and the tests that stand in for a person.
@@ -698,7 +702,7 @@ export default defineConfig({
           "apps/server/src/ws.test.ts",
           "apps/server/src/workspace/TaskFolders.testkit.ts",
         ],
-        rules: { "t3code/no-layout-command-approval-writes": "off" },
+        rules: { "cookie-code/no-layout-command-approval-writes": "off" },
       },
       {
         files: ["apps/web/src/**"],
@@ -735,16 +739,16 @@ export default defineConfig({
                     "expo",
                     "expo-*",
                     "lucide-react",
-                    "@t3tools/client-runtime",
-                    "@t3tools/client-runtime/*",
+                    "@cookie-code/client-runtime",
+                    "@cookie-code/client-runtime/*",
                     "../client/*",
                     "../server/*",
                     "../../client/*",
                     "../../server/*",
                     "../../../client/*",
                     "../../../server/*",
-                    "@t3tools/source-control-*/client/*",
-                    "@t3tools/source-control-*/server/*",
+                    "@cookie-code/source-control-*/client/*",
+                    "@cookie-code/source-control-*/server/*",
                   ],
                   message:
                     "Shared forge definitions load on the server and every client; keep UI and server code out.",
@@ -764,7 +768,7 @@ export default defineConfig({
               patterns: [
                 {
                   group: [
-                    "@t3tools/source-control-*/client/*",
+                    "@cookie-code/source-control-*/client/*",
                     "../client/*",
                     "../../client/*",
                     "../../../client/*",
@@ -773,9 +777,9 @@ export default defineConfig({
                     "A forge's client entry is UI-only; the server reads its `shared/definition`.",
                 },
                 {
-                  group: ["@t3tools/shared/*Copy"],
+                  group: ["@cookie-code/shared/*Copy"],
                   message:
-                    "The server stays English without gt-i18n; import the non-Copy sibling from @t3tools/shared.",
+                    "The server stays English without gt-i18n; import the non-Copy sibling from @cookie-code/shared.",
                 },
               ],
             },
@@ -785,8 +789,8 @@ export default defineConfig({
       {
         files: ["apps/mobile/src/**"],
         rules: {
-          "t3code/no-mobile-uniwind-theme-escape-hatches": "error",
-          "t3code/require-registered-list-scroll": "error",
+          "cookie-code/no-mobile-uniwind-theme-escape-hatches": "error",
+          "cookie-code/require-registered-list-scroll": "error",
         },
       },
       {
@@ -796,12 +800,12 @@ export default defineConfig({
           "apps/mobile/src/components/ui/AppSymbol.android.tsx",
           "apps/mobile/src/features/pull-requests/pullRequestGlyphs.ts",
         ],
-        rules: { "t3code/no-mobile-pull-request-glyph-literals": "error" },
+        rules: { "cookie-code/no-mobile-pull-request-glyph-literals": "error" },
       },
       {
         files: ["apps/mobile/src/**"],
         excludeFiles: ["**/*.test.{ts,tsx}"],
-        rules: { "t3code/no-ambiguous-detail-navigation": "error" },
+        rules: { "cookie-code/no-ambiguous-detail-navigation": "error" },
       },
       {
         // Raw ResizeObserver state commits miss the paint; observeResize flushes derived layout together.
@@ -810,7 +814,7 @@ export default defineConfig({
           "apps/web/src/lib/observeResize.ts",
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "t3code/no-raw-resize-observer": "error" },
+        rules: { "cookie-code/no-raw-resize-observer": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -818,11 +822,11 @@ export default defineConfig({
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "t3code/no-outset-state-indicators": "error" },
+        rules: { "cookie-code/no-outset-state-indicators": "error" },
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "t3code/max-settings-description-length": "error" },
+        rules: { "cookie-code/max-settings-description-length": "error" },
       },
       {
         files: ["apps/*/src/**", "packages/*/src/**"],
@@ -833,7 +837,7 @@ export default defineConfig({
           // Real user quotes stay verbatim.
           "apps/marketing/src/lib/tweets.ts",
         ],
-        rules: { "t3code/no-em-dash-copy": "error" },
+        rules: { "cookie-code/no-em-dash-copy": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -900,7 +904,7 @@ export default defineConfig({
           "react/jsx-no-constructed-context-values": "off",
           "react/memo-dependencies": "error",
           "react/preserve-manual-memoization": "error",
-          // Render-time clock reads use @t3tools/client-runtime/clock or state seeded with the
+          // Render-time clock reads use @cookie-code/client-runtime/clock or state seeded with the
           // time; any other read carries a suppression that says why. oxlint also flags time reads
           // inside event handlers (oxc#27309); those suppressions cite it.
           "react/purity": "error",
@@ -909,7 +913,7 @@ export default defineConfig({
           "react/set-state-in-render": "error",
           "react/static-components": "error",
           "react/unsupported-syntax": "error",
-          "t3code/no-manual-memo": "error",
+          "cookie-code/no-manual-memo": "error",
         },
       },
       {
@@ -921,22 +925,22 @@ export default defineConfig({
           "packages/shared/src/**",
         ],
         excludeFiles: ["**/*.{test,story}.{ts,tsx}"],
-        rules: { "t3code/no-hermes-unsupported-apis": "error" },
+        rules: { "cookie-code/no-hermes-unsupported-apis": "error" },
       },
       {
         // Directives hide bailouts from mobile's compiler-coverage check; retain hooks until its allowlist is empty.
         files: ["apps/mobile/src/**/*.{ts,tsx}"],
-        rules: { "t3code/no-manual-memo": ["error", { allowMemoHooks: true }] },
+        rules: { "cookie-code/no-manual-memo": ["error", { allowMemoHooks: true }] },
       },
       {
         files: ["apps/web/src/**", "apps/mobile/src/**", "packages/*/src/**"],
-        rules: { "t3code/no-unreasoned-state-sync": "error" },
+        rules: { "cookie-code/no-unreasoned-state-sync": "error" },
       },
       {
         // React Compiler caches use* functions only if they call a hook.
         files: ["apps/web/src/**/*.{ts,tsx}", "apps/mobile/src/**/*.{ts,tsx}"],
         excludeFiles: ["**/*.{test,story}.{ts,tsx}"],
-        rules: { "t3code/no-hookless-use-function": "error" },
+        rules: { "cookie-code/no-hookless-use-function": "error" },
       },
       {
         files: [
@@ -959,13 +963,16 @@ export default defineConfig({
           "apps/mobile/src/features/threads/thread-list-items.tsx",
           "apps/mobile/src/components/ui/SecretTextInput.android.tsx",
           "apps/mobile/src/lib/useMobileNavigationTheme.ts",
-          "apps/mobile/src/native/T3ComposerEditor.ios.tsx",
-          "apps/mobile/src/native/T3ComposerEditor.native.tsx",
+          "apps/mobile/src/native/CookieComposerEditor.ios.tsx",
+          "apps/mobile/src/native/CookieComposerEditor.native.tsx",
           "apps/mobile/src/native/SelectableMarkdownText.tsx",
           "apps/mobile/src/native/useEnrichedLinkVariants.ts",
         ],
         rules: {
-          "t3code/no-mobile-uniwind-theme-escape-hatches": ["error", { allowUniwindTheme: true }],
+          "cookie-code/no-mobile-uniwind-theme-escape-hatches": [
+            "error",
+            { allowUniwindTheme: true },
+          ],
         },
       },
     ],

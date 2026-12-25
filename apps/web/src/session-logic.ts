@@ -1,8 +1,11 @@
-import type { ThreadStructure, ThreadStructureRuntime } from "@t3tools/client-runtime/state/shell";
+import type {
+  ThreadStructure,
+  ThreadStructureRuntime,
+} from "@cookie-code/client-runtime/state/shell";
 import { mSource, msg, plural, part } from "gt-react";
-import { resolveThreadWorkingStartedAt } from "@t3tools/client-runtime/state/models";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { RunId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import { resolveThreadWorkingStartedAt } from "@cookie-code/client-runtime/state/models";
+import type { AssetResource } from "@cookie-code/contracts/assets";
+import type { RunId, ThreadId, TurnItemId } from "@cookie-code/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2ExecutionNode,
@@ -11,41 +14,44 @@ import type {
   OrchestrationV2RunAttempt,
   OrchestrationV2TurnItem,
   OrchestrationV2RunStatus,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@cookie-code/contracts/orchestrationV2";
 import type {
   ToolActivitySurface,
   ToolActivityIcon,
   ToolActivitySource,
-} from "@t3tools/contracts/providerRuntime";
-import { extractToolActivityPresentation } from "@t3tools/client-runtime/work-log/tool-presentation";
-import { classifyToolActivity, collectToolFilePaths } from "@t3tools/shared/toolActivity";
-import { formatReadToolLabel, formatSearchToolLabel } from "@t3tools/shared/toolActivityCopy";
-import type { HtmlRenderReference } from "@t3tools/shared/htmlRender";
-import { turnItemDetailRevision } from "@t3tools/client-runtime/work-log/item-detail";
-import type { McpAppReference } from "@t3tools/shared/mcpApp";
+} from "@cookie-code/contracts/providerRuntime";
+import { extractToolActivityPresentation } from "@cookie-code/client-runtime/work-log/tool-presentation";
+import { classifyToolActivity, collectToolFilePaths } from "@cookie-code/shared/toolActivity";
+import { formatReadToolLabel, formatSearchToolLabel } from "@cookie-code/shared/toolActivityCopy";
+import type { HtmlRenderReference } from "@cookie-code/shared/htmlRender";
+import { turnItemDetailRevision } from "@cookie-code/client-runtime/work-log/item-detail";
+import type { McpAppReference } from "@cookie-code/shared/mcpApp";
 import {
   homeWidgetIdFromToolItem,
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   sentMessageFromToolItem,
-} from "@t3tools/shared/toolOutput";
+} from "@cookie-code/shared/toolOutput";
 import {
   contextCompactionLabel,
   providerErrorPresentation,
   workEntryIndicatesToolFailure,
-} from "@t3tools/client-runtime/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@t3tools/client-runtime/state/thread-checkpoints";
-import type { ThreadHistoryGapSeam } from "@t3tools/client-runtime/state/threads";
+} from "@cookie-code/client-runtime/work-log/presentation";
+import type { ThreadCheckpointSummary } from "@cookie-code/client-runtime/state/thread-checkpoints";
+import type { ThreadHistoryGapSeam } from "@cookie-code/client-runtime/state/threads";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@t3tools/client-runtime/state/thread-requests";
-import type { ThreadRunSummary, ThreadRuntimeSummary } from "@t3tools/client-runtime/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@t3tools/client-runtime/state/thread-execution";
+} from "@cookie-code/client-runtime/state/thread-requests";
+import type {
+  ThreadRunSummary,
+  ThreadRuntimeSummary,
+} from "@cookie-code/client-runtime/state/shell";
+import { threadRuntimeHasInterruptibleRun } from "@cookie-code/client-runtime/state/thread-execution";
 import {
   turnItemIsWithdrawnReply,
   turnItemIsWorkspacePreparation,
-} from "@t3tools/client-runtime/state/turn-item-presentation";
+} from "@cookie-code/client-runtime/state/turn-item-presentation";
 
 import {
   isImageAttachment,
@@ -60,7 +66,7 @@ import * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
 
-export { workEntryDisplayIndicatesToolFailure } from "@t3tools/client-runtime/work-log/presentation";
+export { workEntryDisplayIndicatesToolFailure } from "@cookie-code/client-runtime/work-log/presentation";
 
 export type WorkLogToolLifecycleStatus =
   | "idle"
@@ -71,7 +77,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-  readonly questionAnswer?: import("@t3tools/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@cookie-code/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly runId?: RunId | null;

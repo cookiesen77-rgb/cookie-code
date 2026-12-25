@@ -1,9 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthRelayReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@t3tools/contracts/environmentHttp";
-import { type CloudLinkTarget, createCloudLinkStateAtom } from "@t3tools/client-runtime/cloud-link";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { AuthRelayReadScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@cookie-code/contracts/environmentHttp";
+import {
+  type CloudLinkTarget,
+  createCloudLinkStateAtom,
+} from "@cookie-code/client-runtime/cloud-link";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -51,7 +54,7 @@ export function useCloudLinkState(environmentId: EnvironmentId | null) {
     const cause = Cause.squash(result.cause);
     error =
       (cause instanceof Error ? thrownErrorMessage(cause, resolve) : null) ??
-      gt`Could not read T3 Connect link state.`;
+      gt`Could not read Cookie Connect link state.`;
   }
 
   return {

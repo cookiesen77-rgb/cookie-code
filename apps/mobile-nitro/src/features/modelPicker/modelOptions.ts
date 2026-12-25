@@ -1,14 +1,14 @@
-import { resolveModelShortName } from "@t3tools/client-runtime/provider-clients";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
-import type { ModelCapabilities, ProviderOptionSelection } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { isProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { resolveReportedProviderEnabled } from "@t3tools/contracts/settings";
-import { getProviderOptionDescriptors } from "@t3tools/shared/model";
+import { resolveModelShortName } from "@cookie-code/client-runtime/provider-clients";
+import { resolveProviderInstanceDisplayName } from "@cookie-code/client-runtime/state/provider-instance-display";
+import type { ProjectId } from "@cookie-code/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@cookie-code/contracts/managedPolicy";
+import type { ModelCapabilities, ProviderOptionSelection } from "@cookie-code/contracts/model";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import { isProviderDriverKind } from "@cookie-code/contracts/providerInstance";
+import type { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import type { ServerConfig } from "@cookie-code/contracts/server";
+import { resolveReportedProviderEnabled } from "@cookie-code/contracts/settings";
+import { getProviderOptionDescriptors } from "@cookie-code/shared/model";
 
 export type ModelOption = {
   readonly key: string;

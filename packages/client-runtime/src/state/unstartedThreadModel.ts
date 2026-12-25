@@ -1,5 +1,5 @@
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import { isProviderCheckPending } from "./providerInstanceDisplay.ts";

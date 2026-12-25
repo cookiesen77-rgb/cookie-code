@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@cookie-code/contracts/settings";
+import { UsageLimitSourceId } from "@cookie-code/contracts/usageLimitSourceId";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

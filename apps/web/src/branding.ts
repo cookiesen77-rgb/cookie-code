@@ -1,5 +1,5 @@
-import type { DesktopAppBranding } from "@t3tools/contracts/ipc";
-import { CLI_RELEASES_PAGE_URL } from "@t3tools/shared/cliRelease";
+import type { DesktopAppBranding } from "@cookie-code/contracts/ipc";
+import { CLI_RELEASES_PAGE_URL } from "@cookie-code/shared/cliRelease";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

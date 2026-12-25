@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 
@@ -9,26 +9,26 @@ import { T, useGT, useMessages, Var } from "gt-react";
 import {
   deriveAvailableInstanceId,
   deriveInstanceId,
-} from "@t3tools/client-runtime/provider-instance-ids";
-import { acpRegistryAgentConfig } from "@t3tools/client-runtime/acp-agents";
+} from "@cookie-code/client-runtime/provider-instance-ids";
+import { acpRegistryAgentConfig } from "@cookie-code/client-runtime/acp-agents";
 import {
   NEW_PROVIDER_DEFINITIONS,
   newProviderInstance,
   newProviderInstanceId,
   newProviderInstanceIdProblem,
   takenProviderInstanceIds,
-} from "@t3tools/client-runtime/new-provider";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
-import type { AcpRegistrySearchAgent } from "@t3tools/contracts/acpRegistry";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
+} from "@cookie-code/client-runtime/new-provider";
+import { squashAtomCommandFailure } from "@cookie-code/client-runtime/state/runtime";
+import type { ProviderClientDefinition } from "@cookie-code/provider-core/client";
+import type { AcpRegistrySearchAgent } from "@cookie-code/contracts/acpRegistry";
+import { AuthProvidersManageScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@cookie-code/contracts/managedPolicy";
 import {
   ProviderInstanceId,
   ProviderDriverKind,
   type ProviderInstanceEnvironmentVariable,
-} from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/providerInstance";
 
 import {
   useEnvironmentSettings,
@@ -36,7 +36,7 @@ import {
 } from "../../hooks/useSettings";
 
 import { cn } from "../../lib/utils";
-import { managedInstanceLocks } from "@t3tools/client-runtime/provider-instance-settings";
+import { managedInstanceLocks } from "@cookie-code/client-runtime/provider-instance-settings";
 import { useManagedPolicy } from "../../state/managedPolicy";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { Button } from "../ui/button";
@@ -50,7 +50,7 @@ import { providerClients } from "./providerDriverMeta";
 import { ProviderAccentColorPicker } from "./ProviderAccentColorPicker";
 import { SettingsGroup } from "./SettingsGroup";
 import { SettingsRow } from "./settingsLayout";
-import { deriveProviderSettingsFields } from "@t3tools/client-runtime/provider-settings-form";
+import { deriveProviderSettingsFields } from "@cookie-code/client-runtime/provider-settings-form";
 import { ProviderSettingsForm } from "./ProviderSettingsForm";
 import { WizardPanel, WizardPopup, WizardHeader, WizardFooter } from "../ui/wizard";
 import {

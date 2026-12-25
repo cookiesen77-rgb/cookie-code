@@ -1,4 +1,4 @@
-import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@t3tools/contracts/ipc";
+import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@cookie-code/contracts/ipc";
 import type { ReactNode } from "react";
 
 import { useThreadPopoutStore } from "./threadPopoutStore";

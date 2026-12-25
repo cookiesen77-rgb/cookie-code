@@ -1,6 +1,6 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
-// fork: wb-home -- 默认数据目录改为 ~/.cookie-code，避免碰原版 ~/.t3。
-import { defaultCookieCodeHome } from "@t3tools/wb-core/home";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+// fork: wb-home -- 默认数据目录改为 ~/.cookie-code，避免碰原版 ~/.cookie-code。
+import { defaultCookieCodeHome } from "@cookie-code/wb-core/home";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -18,7 +18,7 @@ import {
   setWindowsPath,
   WindowsPathRegistry,
   WindowsShellEnvironment,
-} from "@t3tools/shared/shell";
+} from "@cookie-code/shared/shell";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -51,17 +51,20 @@ const LOGIN_SHELL_ENV_NAMES = [
   "__MISE_DIFF",
   "FNM_MULTISHELL_PATH",
   "JAVA_HOME",
-  "T3CODE_FEATURE_FLAGS",
+  "COOKIE_CODE_FEATURE_FLAGS",
 ] as const;
 const LOGIN_SHELL_TIMEOUT = Duration.seconds(5);
 const SLOW_LOGIN_SHELL_TIMEOUT = Duration.seconds(20);
 
-export const PosixShellProbe = Context.Reference<PosixProbe>("t3/os-jank/PosixShellProbe", {
-  defaultValue: () => runPosixProbe,
-});
+export const PosixShellProbe = Context.Reference<PosixProbe>(
+  "cookie-code/os-jank/PosixShellProbe",
+  {
+    defaultValue: () => runPosixProbe,
+  },
+);
 
 export const PosixAccountShell = Context.Reference<() => string | undefined>(
-  "t3/os-jank/PosixAccountShell",
+  "cookie-code/os-jank/PosixAccountShell",
   { defaultValue: () => readUserLoginShell },
 );
 
@@ -103,8 +106,8 @@ function applyLoginShellEnvironment(
     env.JAVA_HOME = shellEnvironment.JAVA_HOME;
   }
   // A headless server (systemd, launchd) reads no profile, yet flags belong where users export them.
-  if (env.T3CODE_FEATURE_FLAGS === undefined && shellEnvironment.T3CODE_FEATURE_FLAGS) {
-    env.T3CODE_FEATURE_FLAGS = shellEnvironment.T3CODE_FEATURE_FLAGS;
+  if (env.COOKIE_CODE_FEATURE_FLAGS === undefined && shellEnvironment.COOKIE_CODE_FEATURE_FLAGS) {
+    env.COOKIE_CODE_FEATURE_FLAGS = shellEnvironment.COOKIE_CODE_FEATURE_FLAGS;
   }
 }
 

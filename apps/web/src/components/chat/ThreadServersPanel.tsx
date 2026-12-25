@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { AuthPreviewOperateScope, AuthTerminalOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
+import { scopeThreadRef } from "@cookie-code/client-runtime/environment";
+import { AuthPreviewOperateScope, AuthTerminalOperateScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@cookie-code/contracts/preview";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { isLoopbackHost } from "@t3tools/shared/preview";
+} from "@cookie-code/client-runtime/state/runtime";
+import { isLoopbackHost } from "@cookie-code/shared/preview";
 import { useMessages, T, useGT, Var } from "gt-react";
 
 import { CableIcon, GlobeIcon, SquareIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";

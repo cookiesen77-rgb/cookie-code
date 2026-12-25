@@ -1,5 +1,5 @@
 // fork: wb-process-defaults -- 主进程入口最先应用 COOKIE_CODE_HOME/PORT 别名与遥测关闭。
-import "@t3tools/wb-core/processDefaults";
+import "@cookie-code/wb-core/processDefaults";
 import * as MacPermissions from "./permissions/MacPermissions.ts";
 import { handleStdioError } from "./app/stdioErrors.ts";
 
@@ -21,9 +21,9 @@ import * as Layer from "effect/Layer";
 
 import * as Electron from "electron";
 
-import * as NetService from "@t3tools/shared/Net";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { WindowsPathRegistry, makeWindowsPathReader } from "@t3tools/shared/shell";
+import * as NetService from "@cookie-code/shared/Net";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { WindowsPathRegistry, makeWindowsPathReader } from "@cookie-code/shared/shell";
 
 import * as DesktopIpc from "./ipc/DesktopIpc.ts";
 import * as ElectronApp from "./electron/ElectronApp.ts";

@@ -2,11 +2,11 @@ import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
-} from "@t3tools/client-runtime/image-attachment-size";
-import { isHeicImage } from "@t3tools/shared/image";
+} from "@cookie-code/client-runtime/image-attachment-size";
+import { isHeicImage } from "@cookie-code/shared/image";
 import { msg } from "gt-react";
 
-import { translatableError } from "@t3tools/client-runtime/errors";
+import { translatableError } from "@cookie-code/client-runtime/errors";
 import { base64Bytes } from "./base64";
 import { loadHeicDecoder } from "./heicDecoder";
 import {

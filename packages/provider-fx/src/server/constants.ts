@@ -1,11 +1,11 @@
-import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { AcpProviderCapabilities } from "@t3tools/provider-acp/server/capabilities";
+import type { ProviderOptionDescriptor } from "@cookie-code/contracts/model";
+import type { OrchestrationV2ProviderCapabilities } from "@cookie-code/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
+import type { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import { AcpProviderCapabilities } from "@cookie-code/provider-acp/server/capabilities";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");
-/** T3's slug for "Default": the model `fx status` reports, never an fx model id. */
+/** Cookie's slug for "Default": the model `fx status` reports, never an fx model id. */
 export const FX_DEFAULT_MODEL_SLUG = "default";
 export const FX_MODE_CONFIG_ID = "mode";
 export const FX_EFFORT_CONFIG_ID = "effort";

@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { defaultHandoffTarget } from "@t3tools/client-runtime/state/peerLinks";
+import { defaultHandoffTarget } from "@cookie-code/client-runtime/state/peerLinks";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@cookie-code/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";

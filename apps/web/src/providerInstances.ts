@@ -1,18 +1,21 @@
 import * as Function from "effect/Function";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_MODEL_BY_PROVIDER } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ProjectId } from "@cookie-code/contracts/baseSchemas";
+import { DEFAULT_MODEL_BY_PROVIDER } from "@cookie-code/contracts/model";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   defaultInstanceIdForDriver,
   ProviderInstanceId,
   type ProviderDriverKind,
-} from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/providerInstance";
 import type {
   ServerProvider,
   ServerProviderModel,
   ServerProviderState,
-} from "@t3tools/contracts/server";
-import { resolveReportedProviderEnabled, type ServerSettings } from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/server";
+import {
+  resolveReportedProviderEnabled,
+  type ServerSettings,
+} from "@cookie-code/contracts/settings";
 import {
   isProviderSnapshotHealthy,
   isProviderSnapshotPickerReady,
@@ -20,13 +23,13 @@ import {
   resolveProviderInstanceDisplayName,
   resolveProviderInstanceInitials,
   shouldShowInstanceBadge,
-} from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@cookie-code/client-runtime/state/provider-instance-display";
 
 export { normalizeProviderAccentColor, resolveProviderInstanceInitials, shouldShowInstanceBadge };
 
 /** Placeholder for untargetable drafts. Never persist or dispatch it; disable send until replaced. */
 export const NO_PROVIDER_MODEL_SELECTION: ModelSelection = {
-  instanceId: ProviderInstanceId.make("t3code_no_provider"),
+  instanceId: ProviderInstanceId.make("cookie_code_no_provider"),
   model: "",
 };
 

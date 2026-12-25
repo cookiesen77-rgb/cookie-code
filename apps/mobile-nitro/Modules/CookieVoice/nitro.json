@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "cookievoice"],
+  "apple": {
+    "moduleName": "CookieVoice"
+  },
+  "android": {
+    "namespace": ["app", "cookievoice"],
+    "cxxLibName": "CookieVoice"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

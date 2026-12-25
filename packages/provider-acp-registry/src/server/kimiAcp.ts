@@ -1,7 +1,7 @@
-import type { OrchestrationV2ProviderFailure } from "@t3tools/contracts/orchestrationV2";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
+import type { OrchestrationV2ProviderFailure } from "@cookie-code/contracts/orchestrationV2";
+import { makeProviderFailure } from "@cookie-code/provider-core/server/failure";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { directoryCandidateNames } from "@cookie-code/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

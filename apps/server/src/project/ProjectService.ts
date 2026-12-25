@@ -1,6 +1,6 @@
-import { CommandId, ProjectId, type ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import { isListedThreadLineage } from "@t3tools/contracts/orchestrationV2";
+import { CommandId, ProjectId, type ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@cookie-code/contracts/orchestrationProject";
+import { isListedThreadLineage } from "@cookie-code/contracts/orchestrationV2";
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   type Project,
@@ -8,11 +8,11 @@ import {
   type ProjectTrackedFolder,
   type ProjectUpdatePayload,
   type ProjectSnapshot,
-} from "@t3tools/contracts/project";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
+} from "@cookie-code/contracts/project";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import * as KeyedLock from "@cookie-code/shared/KeyedLock";
 import * as Clock from "effect/Clock";
-import { isWslSharePath, normalizeProjectPathForComparison } from "@t3tools/shared/path";
+import { isWslSharePath, normalizeProjectPathForComparison } from "@cookie-code/shared/path";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -27,7 +27,7 @@ import * as Semaphore from "effect/Semaphore";
 
 import { withCommandMetrics } from "../observability/Metrics.ts";
 import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as IdAllocator from "@cookie-code/provider-core/server/IdAllocator";
 import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/LegacyV1ThreadImporter.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import {
@@ -202,7 +202,7 @@ export class ProjectService extends Context.Service<
     /** Monotonic counter bumped whenever projects or their workspace/tracked folders change. */
     readonly topologyRevision: Effect.Effect<number>;
   }
->()("t3/project/ProjectService") {}
+>()("cookie-code/project/ProjectService") {}
 
 const FOLDER_SYNC_INTERVAL_MS = 30_000;
 

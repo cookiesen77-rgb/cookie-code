@@ -16,13 +16,15 @@ describe("prompt-link-model", () => {
     expect(
       promptLinkSearchFromParams({
         prompt: "Review this",
-        repo: "pingdotgg/t3code",
+        repo: "cookiesen77-rgb/cookie-code",
         extra: "ignored",
       }),
-    ).toBe("prompt=Review+this&repo=pingdotgg%2Ft3code");
+    ).toBe("prompt=Review+this&repo=cookiesen77-rgb%2Fcookie-code");
     expect(
-      promptLinkSearchFromQuery(new URLSearchParams("prompt=Hi&pr=pingdotgg/t3code/12&foo=bar")),
-    ).toBe("prompt=Hi&pr=pingdotgg%2Ft3code%2F12");
+      promptLinkSearchFromQuery(
+        new URLSearchParams("prompt=Hi&pr=cookiesen77-rgb/cookie-code/12&foo=bar"),
+      ),
+    ).toBe("prompt=Hi&pr=cookiesen77-rgb%2Fcookie-code%2F12");
     expect(withoutPromptLinkParams({ prompt: "Hi", repo: "a/b", keep: 1 })).toEqual({ keep: 1 });
   });
 

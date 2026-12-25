@@ -1,22 +1,22 @@
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import { AuthOrchestrationReadScope, AuthDiagnosticsReadScope } from "@t3tools/contracts/auth";
+import { AuthOrchestrationReadScope, AuthDiagnosticsReadScope } from "@cookie-code/contracts/auth";
 import {
   CLIENT_CAPABILITIES_QUERY_PARAM,
   HTTP_USAGE_LIMIT_SOURCES_CAPABILITY,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@t3tools/contracts/environment";
-import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
-import { WS_METHODS, WsRpcGroup } from "@t3tools/contracts/rpc";
-import type { ServerConfig as ServerConfigSnapshot } from "@t3tools/contracts/server";
-import { UsageDay, type UsageSummary } from "@t3tools/contracts/usage";
+} from "@cookie-code/contracts/environment";
+import type { ServerProviderUsageWindow } from "@cookie-code/contracts/providerUsageLimits";
+import { WS_METHODS, WsRpcGroup } from "@cookie-code/contracts/rpc";
+import type { ServerConfig as ServerConfigSnapshot } from "@cookie-code/contracts/server";
+import { UsageDay, type UsageSummary } from "@cookie-code/contracts/usage";
 import {
   collectHttpQuotaSources,
   collectLimitAccounts,
   collectLimitNotices,
   remainingPercent,
-} from "@t3tools/shared/usageLimits";
-import { CacheSavings } from "@t3tools/shared/usageMerge";
+} from "@cookie-code/shared/usageLimits";
+import { CacheSavings } from "@cookie-code/shared/usageMerge";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -169,7 +169,8 @@ const runUsage = Effect.fn("cli.usage")(
     const state = yield* readLiveServerRuntimeState(config.serverRuntimeStatePath);
     if (Option.isNone(state)) {
       return yield* new UsageCommandError({
-        message: "Usage requires a running T3 Code server. Start t3 or select its --base-dir.",
+        message:
+          "Usage requires a running Cookie Code server. Start cookie-code or select its --base-dir.",
       });
     }
     const url = new URL("/ws", state.value.origin);
@@ -186,7 +187,7 @@ const runUsage = Effect.fn("cli.usage")(
         auth.issueSession({
           scopes: [name === "limits" ? AuthOrchestrationReadScope : AuthDiagnosticsReadScope],
           subject: "cli",
-          label: "t3 usage cli",
+          label: "cookie-code usage cli",
           ttl: Duration.minutes(1),
         }),
         (session) =>
@@ -256,7 +257,7 @@ const runUsage = Effect.fn("cli.usage")(
                   : new UsageCommandError({
                       cause,
                       message:
-                        "Could not read usage from the running T3 Code server. Check that it is running and up to date.",
+                        "Could not read usage from the running Cookie Code server. Check that it is running and up to date.",
                     }),
               ),
             );

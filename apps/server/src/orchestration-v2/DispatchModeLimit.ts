@@ -1,10 +1,10 @@
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
+import type { ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@cookie-code/contracts/orchestrationV2";
 import {
   isRuntimeModeAbove,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
+} from "@cookie-code/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import type * as Ref from "effect/Ref";
 
@@ -24,7 +24,7 @@ export interface DispatchModeLimitValue extends DispatchModes {
 }
 
 export const DispatchModeLimit = Context.Reference<DispatchModeLimitValue | undefined>(
-  "t3/orchestration-v2/DispatchModeLimit",
+  "cookie-code/orchestration-v2/DispatchModeLimit",
   { defaultValue: () => undefined },
 );
 

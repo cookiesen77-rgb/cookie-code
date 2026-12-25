@@ -1,5 +1,5 @@
-import { CustomModelSetting } from "@t3tools/contracts/model";
-import { makeBinaryPathSetting, makeProviderSettingsSchema } from "@t3tools/contracts/settings";
+import { CustomModelSetting } from "@cookie-code/contracts/model";
+import { makeBinaryPathSetting, makeProviderSettingsSchema } from "@cookie-code/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

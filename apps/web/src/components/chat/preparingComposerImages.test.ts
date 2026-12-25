@@ -1,6 +1,6 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { scopeThreadRef } from "@cookie-code/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { composerTargetKey, useComposerDraftStore } from "../../composerDraftStore";

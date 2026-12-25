@@ -21,26 +21,29 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@t3tools/desktop", "@t3tools/mobile", "@t3tools/web", "t3"]],
+  [
+    /^scripts\/lib\//,
+    ["@cookie-code/desktop", "@cookie-code/mobile", "@cookie-code/web", "cookie-code"],
+  ],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
-  [/^apps\/desktop\/gnome-extension\//, ["@t3tools/scripts"]],
-  [/^native\/browser-secret\//, ["@t3tools/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@t3tools/desktop"]],
-  [/^native\/libghostty-vt\//, ["@t3tools/web", "@t3tools/mobile-nitro"]],
+  [/^apps\/desktop\/gnome-extension\//, ["@cookie-code/scripts"]],
+  [/^native\/browser-secret\//, ["@cookie-code/desktop"]],
+  [/^native\/kde-snap-shot\//, ["@cookie-code/desktop"]],
+  [/^native\/libghostty-vt\//, ["@cookie-code/web", "@cookie-code/mobile-nitro"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["t3"]],
+  [/^docs\/user\/cookie-connect-troubleshooting\.md$/, ["cookie-code"]],
   // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
-  [/^apps\/mobile\/gt\.config\.json$/, ["@t3tools/mobile-nitro"]],
-  [/^apps\/mobile\/src\/i18n\/translations\//, ["@t3tools/mobile-nitro"]],
-  [/^apps\/mobile\/assets\//, ["@t3tools/mobile-nitro"]],
+  [/^apps\/mobile\/gt\.config\.json$/, ["@cookie-code/mobile-nitro"]],
+  [/^apps\/mobile\/src\/i18n\/translations\//, ["@cookie-code/mobile-nitro"]],
+  [/^apps\/mobile\/assets\//, ["@cookie-code/mobile-nitro"]],
   [
     /^apps\/mobile\/src\/features\/(browser\/preview-stream|devices\/device-stream)\.browser\.ts$/,
-    ["@t3tools/mobile-nitro"],
+    ["@cookie-code/mobile-nitro"],
   ],
-  [/^apps\/mobile\/modules\/(t3-highlights|t3-terminal)\//, ["@t3tools/mobile-nitro"]],
+  [/^apps\/mobile\/modules\/(cookie-highlights|cookie-terminal)\//, ["@cookie-code/mobile-nitro"]],
   [
-    /^apps\/mobile\/modules\/t3-preview-tunnel\/ios\/T3SocksListener\.swift$/,
-    ["@t3tools/mobile-nitro"],
+    /^apps\/mobile\/modules\/cookie-preview-tunnel\/ios\/CookieSocksListener\.swift$/,
+    ["@cookie-code/mobile-nitro"],
   ],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
@@ -49,24 +52,24 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text, and each client's search
   // order to test where results land.
-  "@t3tools/evals": [
-    "t3",
-    "@t3tools/client-runtime",
-    "@t3tools/mobile",
-    "@t3tools/mobile-nitro",
-    "@t3tools/web",
+  "@cookie-code/evals": [
+    "cookie-code",
+    "@cookie-code/client-runtime",
+    "@cookie-code/mobile",
+    "@cookie-code/mobile-nitro",
+    "@cookie-code/web",
   ],
-  "@t3tools/provider-pi": ["@t3tools/client-runtime"],
-  "@t3tools/scripts": [
-    "@t3tools/desktop",
-    "@t3tools/mobile",
-    "@t3tools/web",
-    "t3",
-    "@t3tools/provider-cursor",
+  "@cookie-code/provider-pi": ["@cookie-code/client-runtime"],
+  "@cookie-code/scripts": [
+    "@cookie-code/desktop",
+    "@cookie-code/mobile",
+    "@cookie-code/web",
+    "cookie-code",
+    "@cookie-code/provider-cursor",
   ],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { t3: ["@t3tools/web"] };
+const BUILD_ONLY_DEPS = { "cookie-code": ["@cookie-code/web"] };
 
 const MOBILE_NATIVE =
   /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile-native-static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//s;
@@ -86,30 +89,30 @@ const DESKTOP_LAUNCH = [
   /^scripts\/(smoke-desktop-app\.ts|fixtures\/desktop-launch\/)/,
 ];
 
-const OWN_TEST_JOB = new Set(["t3", "@t3tools/web", "@t3tools/monorepo"]);
+const OWN_TEST_JOB = new Set(["cookie-code", "@cookie-code/web", "@cookie-code/monorepo"]);
 // Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
 const VITE_TASK_TEST_PACKAGES = new Set([
-  "@t3tools/client-runtime",
-  "@t3tools/contracts",
-  "@t3tools/desktop",
-  "@t3tools/evals",
-  "@t3tools/mobile",
-  "@t3tools/oxlint-plugin-t3code",
-  "@t3tools/provider-acp",
-  "@t3tools/provider-core",
-  "@t3tools/provider-cursor",
-  "@t3tools/provider-fx",
-  "@t3tools/provider-kiro",
-  "@t3tools/provider-muse",
-  "@t3tools/provider-opencode",
-  "@t3tools/provider-pi",
-  "@t3tools/provider-testing",
-  "@t3tools/shared",
-  "@t3tools/source-control-github",
-  "@t3tools/source-control-gitlab",
-  "@t3tools/source-control-tanstack-source",
+  "@cookie-code/client-runtime",
+  "@cookie-code/contracts",
+  "@cookie-code/desktop",
+  "@cookie-code/evals",
+  "@cookie-code/mobile",
+  "@cookie-code/oxlint-plugin-cookie-code",
+  "@cookie-code/provider-acp",
+  "@cookie-code/provider-core",
+  "@cookie-code/provider-cursor",
+  "@cookie-code/provider-fx",
+  "@cookie-code/provider-kiro",
+  "@cookie-code/provider-muse",
+  "@cookie-code/provider-opencode",
+  "@cookie-code/provider-pi",
+  "@cookie-code/provider-testing",
+  "@cookie-code/shared",
+  "@cookie-code/source-control-github",
+  "@cookie-code/source-control-gitlab",
+  "@cookie-code/source-control-tanstack-source",
   "effect-acp",
-  "t3code-relay",
+  "cookie-code-relay",
 ]);
 
 function readWorkspace() {
@@ -159,7 +162,7 @@ function ownersOf(file, roots) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // scripts/build-desktop-artifact.test.ts reads the crates' sources.
-  if (RUST.test(file)) return ["@t3tools/scripts", ...extra];
+  if (RUST.test(file)) return ["@cookie-code/scripts", ...extra];
 
   let end = file.lastIndexOf("/");
   while (end > 0) {
@@ -203,7 +206,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@t3tools/scripts");
+    scriptsChanged = affected.has("@cookie-code/scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -222,13 +225,17 @@ function decide(files, packages, full) {
   return {
     affected: [...affected].sort(),
     outputs: {
-      build: has("@t3tools/desktop") || has("t3") || has("@t3tools/web") || desktopLaunch,
+      build:
+        has("@cookie-code/desktop") ||
+        has("cookie-code") ||
+        has("@cookie-code/web") ||
+        desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@t3tools/web"),
-      test_server: has("t3"),
+      test_web: has("@cookie-code/web"),
+      test_server: has("cookie-code"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
       mobile_native: files === null || files.some((file) => MOBILE_NATIVE.test(file)),

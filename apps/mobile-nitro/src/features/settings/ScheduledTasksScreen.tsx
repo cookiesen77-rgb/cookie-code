@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@cookie-code/client-runtime/contract-labels";
 import {
   DEFAULT_WEBHOOK_PROMPT,
   emptyWebhookFilterDraft,
@@ -10,46 +10,50 @@ import {
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
   cannotInheritWebhookSettings,
-} from "@t3tools/client-runtime/scheduled-task-webhook";
-import { nextLocalHour } from "@t3tools/client-runtime/scheduled-task-time-zone";
-import { weekdayShortLabel } from "@t3tools/client-runtime/weekday-label";
-import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
+} from "@cookie-code/client-runtime/scheduled-task-webhook";
+import { nextLocalHour } from "@cookie-code/client-runtime/scheduled-task-time-zone";
+import { weekdayShortLabel } from "@cookie-code/client-runtime/weekday-label";
+import { scheduledTaskDefaultModel } from "@cookie-code/client-runtime/scheduled-task-model";
 import {
   SCHEDULED_TASK_TEMPLATES,
   type ScheduledTaskTemplate,
-} from "@t3tools/client-runtime/scheduled-task-templates";
-import { scheduledTaskWorktreeBaseRef } from "@t3tools/client-runtime/scheduled-task-worktree";
+} from "@cookie-code/client-runtime/scheduled-task-templates";
+import { scheduledTaskWorktreeBaseRef } from "@cookie-code/client-runtime/scheduled-task-worktree";
 import {
   SCHEDULED_TASK_SEND_MODE_COPY,
   SCHEDULED_TASK_SEND_MODES,
-} from "@t3tools/client-runtime/scheduled-task-send-mode";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+} from "@cookie-code/client-runtime/scheduled-task-send-mode";
+import type { EnvironmentProject } from "@cookie-code/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   atomCommandFailureMessage,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { webhookAddress } from "@t3tools/client-runtime/webhook-address";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import { ProjectId, trimAsciiWhitespace, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/client-runtime/state/runtime";
+import { webhookAddress } from "@cookie-code/client-runtime/webhook-address";
+import { AuthOrchestrationOperateScope } from "@cookie-code/contracts/auth";
+import {
+  ProjectId,
+  trimAsciiWhitespace,
+  type EnvironmentId,
+} from "@cookie-code/contracts/baseSchemas";
 import {
   clampManagedRuntimeMode,
   managedRuntimeModeDenial,
-} from "@t3tools/contracts/managedPolicy";
-import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@t3tools/contracts/providerPolicy";
+} from "@cookie-code/contracts/managedPolicy";
+import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@cookie-code/contracts/providerPolicy";
 import {
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
   MAX_WEBHOOK_FILTERS,
   type ScheduledTask,
   type ScheduledTaskThreadMode,
   type ScheduledTaskUpsertInput,
-} from "@t3tools/contracts/scheduledTask";
+} from "@cookie-code/contracts/scheduledTask";
 import {
   resolveProjectProviderInstanceEnabled,
   resolveReportedProviderEnabled,
-} from "@t3tools/contracts/settings";
-import { resolvePastedPath } from "@t3tools/shared/path";
+} from "@cookie-code/contracts/settings";
+import { resolvePastedPath } from "@cookie-code/shared/path";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
@@ -663,7 +667,7 @@ function ScheduledTaskEditor(props: {
       void showAlert(
         m(msg("Once is not available here")),
         m(
-          msg`This environment runs an older ${{ product: "T3 Code" }}. Update it to schedule a one-time task, or pick another schedule.`,
+          msg`This environment runs an older ${{ product: "Cookie Code" }}. Update it to schedule a one-time task, or pick another schedule.`,
         ),
       );
       return;
@@ -1325,7 +1329,7 @@ function ScheduledTaskEditor(props: {
             <FormField
               key={base.gateScript}
               label={m(msg("Gate script (optional)"))}
-              // oxlint-disable-next-line t3code/no-untranslated-copy -- example shell command
+              // oxlint-disable-next-line cookie-code/no-untranslated-copy -- example shell command
               placeholder='test -n "$(git status --porcelain)"'
               defaultValue={draft.gateScript}
               disabled={disabled}
@@ -1539,7 +1543,7 @@ function WebhookFilterRows(props: {
           {filter.op === "exists" ? null : (
             <FormField
               label={filter.op === "in" ? m(msg("Values, comma-separated")) : m(msg("Value"))}
-              // oxlint-disable-next-line t3code/no-untranslated-copy -- webhook action values
+              // oxlint-disable-next-line cookie-code/no-untranslated-copy -- webhook action values
               placeholder={filter.op === "in" ? "opened, reopened" : "opened"}
               defaultValue={filter.value}
               disabled={props.disabled}

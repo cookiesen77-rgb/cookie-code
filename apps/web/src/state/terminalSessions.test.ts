@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { TerminalSummary } from "@t3tools/contracts/terminal";
+import { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { TerminalSummary } from "@cookie-code/contracts/terminal";
 import {
   applyTerminalMetadataStreamEvent,
   selectRunningSubprocessTerminalIds,
-} from "@t3tools/client-runtime/state/terminal";
+} from "@cookie-code/client-runtime/state/terminal";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

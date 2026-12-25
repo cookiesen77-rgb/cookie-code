@@ -1,20 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deriveThreadCheckpointSummaries } from "@t3tools/client-runtime/state/thread-checkpoints";
-import { reviewTurnDiffText } from "@t3tools/client-runtime/state/thread-repositories";
-import { buildCheckpointDiffTargets } from "@t3tools/client-runtime/state/threads";
+import { deriveThreadCheckpointSummaries } from "@cookie-code/client-runtime/state/thread-checkpoints";
+import { reviewTurnDiffText } from "@cookie-code/client-runtime/state/thread-repositories";
+import { buildCheckpointDiffTargets } from "@cookie-code/client-runtime/state/threads";
 import {
   branchChangesStatusRevision,
   revisionedQuery,
   workingTreeStatusRevision,
-} from "@t3tools/client-runtime/state/revisionedQuery";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { VcsStatusResult } from "@t3tools/contracts/git";
+} from "@cookie-code/client-runtime/state/revisionedQuery";
+import type { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { VcsStatusResult } from "@cookie-code/contracts/git";
 import {
   buildReviewCommentTarget,
   formatReviewSelectedRangeLabel,
   getSelectedReviewCommentLines,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@cookie-code/shared/reviewCommentFormat";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, plural, part } from "gt-i18n";
 import { useEffect, useMemo, useRef, useState } from "react";

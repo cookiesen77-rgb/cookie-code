@@ -1,17 +1,17 @@
-import { resolveQueuedEditExit } from "@t3tools/client-runtime/queued-run-edit";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { resolveQueuedEditExit } from "@cookie-code/client-runtime/queued-run-edit";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import type {
   ChatAttachment,
   ChatFileAttachment,
   ChatImageAttachment,
-} from "@t3tools/contracts/chatAttachment";
+} from "@cookie-code/contracts/chatAttachment";
 import type {
   ComposerContextId,
   ComposerContextRecord,
   OrchestrationMessageContext,
   ResponseContextRecord,
-} from "@t3tools/contracts/composerContext";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/composerContext";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,
@@ -33,7 +33,7 @@ import {
   attachmentContextRecord,
   isSameComposerContextPayload,
 } from "../../lib/composerContextRecords";
-import { removeInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { removeInlineContextReference } from "@cookie-code/client-runtime/composer-editor/inline-context-references";
 
 export function isQueuedImageAttachment(
   attachment: ChatAttachment,

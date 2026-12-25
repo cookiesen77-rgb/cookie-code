@@ -1,4 +1,4 @@
-import { filePreviewKind } from "@t3tools/shared/filePreview";
+import { filePreviewKind } from "@cookie-code/shared/filePreview";
 
 import { isZipFile } from "./zipFile.ts";
 

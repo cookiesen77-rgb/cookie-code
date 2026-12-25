@@ -1,10 +1,10 @@
-import { parseAssistantCitationHref } from "@t3tools/shared/assistantCitations";
-import { parseComposerContextHref } from "@t3tools/shared/composerContextReferences";
+import { parseAssistantCitationHref } from "@cookie-code/shared/assistantCitations";
+import { parseComposerContextHref } from "@cookie-code/shared/composerContextReferences";
 import {
   isWindowsDrivePathHref,
   parseMarkdownSandboxFileLink,
-} from "@t3tools/shared/markdownLinks";
-import { parseThreadLinkHref } from "@t3tools/shared/threadLinks";
+} from "@cookie-code/shared/markdownLinks";
+import { parseThreadLinkHref } from "@cookie-code/shared/threadLinks";
 
 import { isLocalEditorFileHref, rewriteMarkdownFileUriHref } from "../../markdown-links";
 

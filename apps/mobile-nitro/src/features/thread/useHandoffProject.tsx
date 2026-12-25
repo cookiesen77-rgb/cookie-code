@@ -2,15 +2,15 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   getCloneDirectoryName,
   projectSubdirectory,
-} from "@t3tools/client-runtime/operations/projects";
+} from "@cookie-code/client-runtime/operations/projects";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId, TurnItemId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadHandoffProjectChoice } from "@t3tools/contracts/rpc";
-import { withoutRemoteUrlCredentials } from "@t3tools/shared/cloneUrl";
+} from "@cookie-code/contracts/auth";
+import type { EnvironmentId, ProjectId, TurnItemId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@cookie-code/contracts/rpc";
+import { withoutRemoteUrlCredentials } from "@cookie-code/shared/cloneUrl";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

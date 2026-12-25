@@ -3,18 +3,21 @@ import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
-} from "@t3tools/contracts/auth";
+} from "@cookie-code/contracts/auth";
 import {
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
   EnvironmentVoiceBodyLimit,
-} from "@t3tools/contracts/environmentHttp";
-import { TextGenerationError } from "@t3tools/contracts/git";
-import { SpeechSynthesisError, type SpeechSynthesisCatalog } from "@t3tools/contracts/readAloud";
-import { requiredScopesForServerSettingsPatch } from "@t3tools/contracts/settings";
-import type { EnvironmentSpeechModels } from "@t3tools/contracts/speech";
-import { hasM4aHeader } from "@t3tools/shared/m4a";
-import { decodeSpeechUpload } from "@t3tools/shared/speech";
+} from "@cookie-code/contracts/environmentHttp";
+import { TextGenerationError } from "@cookie-code/contracts/git";
+import {
+  SpeechSynthesisError,
+  type SpeechSynthesisCatalog,
+} from "@cookie-code/contracts/readAloud";
+import { requiredScopesForServerSettingsPatch } from "@cookie-code/contracts/settings";
+import type { EnvironmentSpeechModels } from "@cookie-code/contracts/speech";
+import { hasM4aHeader } from "@cookie-code/shared/m4a";
+import { decodeSpeechUpload } from "@cookie-code/shared/speech";
 import * as ByteSize from "effect/ByteSize";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -343,7 +346,7 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           if (callbackUrl !== null && !isOpenRouterCallback(callbackUrl))
             return yield* failEnvironmentInvalidRequest("invalid_command");
           const { label } = yield* environment.getDescriptor;
-          return yield* openRouter.start({ callbackUrl, label: `T3 Code (${label})` });
+          return yield* openRouter.start({ callbackUrl, label: `Cookie Code (${label})` });
         }),
       )
       .handle(
@@ -373,10 +376,10 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
             signInPage(
               signedIn ? "Signed in to OpenRouter" : "OpenRouter sign-in didn’t finish",
               signedIn
-                ? "Return to T3 Code. You can close this tab."
+                ? "Return to Cookie Code. You can close this tab."
                 : outcome?._tag === "Failure"
                   ? outcome.failure.message
-                  : "OpenRouter didn’t send a sign-in. Return to T3 Code and sign in again.",
+                  : "OpenRouter didn’t send a sign-in. Return to Cookie Code and sign in again.",
             ),
             {
               status: signedIn ? 200 : 400,

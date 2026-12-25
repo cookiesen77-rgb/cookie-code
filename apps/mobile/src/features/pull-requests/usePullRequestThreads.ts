@@ -1,9 +1,9 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
+import { visibleLinkedThreads } from "@cookie-code/client-runtime/state/threads";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, useGT, select } from "gt-react-native";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@cookie-code/client-runtime/state/runtime";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   StackActions,
@@ -11,20 +11,20 @@ import {
   useNavigationState,
   useRoute,
 } from "@react-navigation/native";
-import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@cookie-code/client-runtime/thread-pull-request-compatibility";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/auth";
+import { ThreadId } from "@cookie-code/contracts/baseSchemas";
 import type {
   PullRequestDetail,
   PullRequestLinkedThreadsResult,
-} from "@t3tools/contracts/pullRequest";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@cookie-code/contracts/pullRequest";
+import { formatComposerContextReference } from "@cookie-code/shared/composerContextReferences";
+import { sourceControlClients } from "@cookie-code/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { normalizeThreadPullRequestKey } from "@t3tools/client-runtime/thread-pull-requests";
+import { normalizeThreadPullRequestKey } from "@cookie-code/client-runtime/thread-pull-requests";
 import { useRef, useState } from "react";
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { uuidv4 } from "../../lib/uuid";
@@ -49,7 +49,7 @@ import {
   pullRequestAgentPrompt,
   pullRequestComposerContext,
   type PullRequestAgentTask,
-} from "@t3tools/client-runtime/pull-request-agent-tasks";
+} from "@cookie-code/client-runtime/pull-request-agent-tasks";
 
 type LinkedThread = PullRequestLinkedThreadsResult["threads"][number];
 

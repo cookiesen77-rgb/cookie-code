@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "cookiereviewdiff"],
+  "apple": {
+    "moduleName": "CookieReviewDiff"
+  },
+  "android": {
+    "namespace": ["app", "cookiereviewdiff"],
+    "cxxLibName": "CookieReviewDiff"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

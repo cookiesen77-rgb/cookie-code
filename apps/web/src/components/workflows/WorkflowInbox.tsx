@@ -5,7 +5,7 @@ import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/state/runtime";
 import {
   allWorkflowRunNodes,
   groupWorkflowRuns,
@@ -16,16 +16,16 @@ import {
   type WorkflowQuestionChoice,
   type WorkflowRunNode,
   withWorkflowRun,
-} from "@t3tools/client-runtime/workflows";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { CLI_RELEASE_REPOSITORY } from "@t3tools/shared/cliRelease"; // fork: wb-update
+} from "@cookie-code/client-runtime/workflows";
+import { scopeThreadRef } from "@cookie-code/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import { CLI_RELEASE_REPOSITORY } from "@cookie-code/shared/cliRelease"; // fork: wb-update
 import {
   type WorkflowRunReference,
   type WorkflowRunSubject,
   type WorkflowStep,
   WorkflowRequestError,
-} from "@t3tools/contracts/workflow";
+} from "@cookie-code/contracts/workflow";
 import { useMessages, part, plural, T, useGT, Var } from "gt-react";
 import {
   ArrowLeftIcon,
@@ -45,7 +45,7 @@ import { useStableCallback } from "../../hooks/useStableCallback";
 import { resolveShortcutCommand } from "../../keybindings";
 import { latinLetterKey } from "../../lib/surfaceShortcutKey";
 import { cn, isMacPlatform } from "../../lib/utils";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@cookie-code/client-runtime/relative-time";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { useEnvironmentQuery } from "../../state/query";
 import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/server";
@@ -907,7 +907,7 @@ export function WorkflowInbox({
           : null,
     );
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to document keys and focus for the list's shortcuts and their hints
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- subscribes to document keys and focus for the list's shortcuts and their hints
   useEffect(() => {
     // Focus that leaves for another element is told by that element's focusin.
     const later = (event: FocusEvent) => {
@@ -922,7 +922,7 @@ export function WorkflowInbox({
       document.removeEventListener("focusout", later);
     };
   }, []);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- returns DOM focus to what opened a layer once the layer has closed and that element is no longer inert or hidden
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- returns DOM focus to what opened a layer once the layer has closed and that element is no longer inert or hidden
   useEffect(() => {
     const target = refocusUnderLinked.current;
     if (target === null || target.closest("[inert],[hidden]") !== null) return;
@@ -944,7 +944,7 @@ export function WorkflowInbox({
       void list.current.scrollIndexIntoView({ index: currentIndex, animated: false });
     }
   };
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- moves the DOM scroller only when the picked row changes
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- moves the DOM scroller only when the picked row changes
   useEffect(scrollToPick);
   const handleListLoad = () => {
     listLoaded.current = true;

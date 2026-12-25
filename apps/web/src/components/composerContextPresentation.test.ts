@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ChatAttachmentId } from "@t3tools/contracts/chatAttachment";
-import { ComposerContextId } from "@t3tools/contracts/composerContext";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { ChatAttachmentId } from "@cookie-code/contracts/chatAttachment";
+import { ComposerContextId } from "@cookie-code/contracts/composerContext";
 import { describe, expect, it } from "vite-plus/test";
 
 import { composerFileNeedsReattach } from "~/composerDraftStore";

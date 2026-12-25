@@ -1,36 +1,36 @@
-import { resolveThreadRequest } from "@t3tools/client-runtime/state/thread-status";
-import { hasPendingMergeBack } from "@t3tools/client-runtime/state/thread-workflows";
+import { resolveThreadRequest } from "@cookie-code/client-runtime/state/thread-status";
+import { hasPendingMergeBack } from "@cookie-code/client-runtime/state/thread-workflows";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
   resolveThreadWorkingStartedAt,
   type ThreadStructure,
   threadRuntimeCanArchive,
-} from "@t3tools/client-runtime/state/models";
+} from "@cookie-code/client-runtime/state/models";
 import {
   threadCanChangeProject,
   threadHandoffClosesComposer,
-} from "@t3tools/client-runtime/state/peerLinks";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@cookie-code/client-runtime/state/peerLinks";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
+import { scopedThreadKey } from "@cookie-code/client-runtime/environment";
 import {
   finishThreadMessageJump,
   pendingThreadMessageJump,
   subscribeThreadMessageJump,
   threadMessageJumpStep,
-} from "@t3tools/client-runtime/thread-message-jump";
-import { iosThreadMenuTitle } from "@t3tools/client-runtime/mobile-thread-title";
-import { resolveProjectDisplayTitle } from "@t3tools/client-runtime/state/project-grouping";
-import { scratchProjectDefaultLabel } from "@t3tools/client-runtime/state/scratch-project-title";
+} from "@cookie-code/client-runtime/thread-message-jump";
+import { iosThreadMenuTitle } from "@cookie-code/client-runtime/mobile-thread-title";
+import { resolveProjectDisplayTitle } from "@cookie-code/client-runtime/state/project-grouping";
+import { scratchProjectDefaultLabel } from "@cookie-code/client-runtime/state/scratch-project-title";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/state/runtime";
 import {
   type EnvironmentProject,
   SYNCING_SHOW_DELAY_MS,
-} from "@t3tools/client-runtime/state/shell";
+} from "@cookie-code/client-runtime/state/shell";
 import {
   backgroundWorkRefusedRunId,
   deriveProviderSubagentStatus,
@@ -41,12 +41,12 @@ import {
   formatModelSelectionEffort,
   isBackgroundWorkRefusal,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@cookie-code/client-runtime/state/thread-execution";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   threadErrorText,
-} from "@t3tools/client-runtime/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+} from "@cookie-code/client-runtime/state/threads";
+import { workspacePreparationRetryRunIds } from "@cookie-code/client-runtime/state/turn-item-presentation";
 import {
   buildThreadFeed,
   createThreadFeedCache,
@@ -61,17 +61,17 @@ import {
   type ThreadFeedLatestRun,
   type WorkRowCopyCoordinator,
   threadFeedRunIsUnsettled,
-} from "@t3tools/client-runtime/work-log/thread-feed";
-import { resolveUserMessageGrouping } from "@t3tools/client-runtime/user-message";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { MessageId, RunId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadGuestMessage } from "@t3tools/contracts/guestShare";
-import { isProviderNativeSubagentThread } from "@t3tools/contracts/orchestrationV2";
-import { imageMimeType } from "@t3tools/shared/image";
-import { formatModelSlugName } from "@t3tools/shared/model";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@cookie-code/client-runtime/work-log/thread-feed";
+import { resolveUserMessageGrouping } from "@cookie-code/client-runtime/user-message";
+import { AuthOrchestrationOperateScope } from "@cookie-code/contracts/auth";
+import type { MessageId, RunId } from "@cookie-code/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { ThreadGuestMessage } from "@cookie-code/contracts/guestShare";
+import { isProviderNativeSubagentThread } from "@cookie-code/contracts/orchestrationV2";
+import { imageMimeType } from "@cookie-code/shared/image";
+import { formatModelSlugName } from "@cookie-code/shared/model";
+import { voiceMessageDuration } from "@cookie-code/shared/speech";
+import { videoMimeType } from "@cookie-code/shared/video";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -114,7 +114,7 @@ import { usePromptSuggestion } from "./usePromptSuggestion.ts";
 import { useCanMoveThreads } from "../../state/peerLinks.ts";
 import { useServerBrowserEnabled, useThreadServerBrowserTabCount } from "../../state/preview.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@cookie-code/client-runtime/state/projects";
 import { preferencesAtom, readPreferences, savePreferences } from "../../state/preferences.ts";
 import {
   readEnvironmentScope,

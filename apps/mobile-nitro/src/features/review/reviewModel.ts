@@ -3,11 +3,11 @@ import type { ChangeTypes, FileDiffMetadata } from "@pierre/diffs/types";
 import {
   createReviewDiffCache,
   createReviewMetadataCache,
-} from "@t3tools/client-runtime/review-diff-reuse";
-import type { ThreadCheckpointSummary } from "@t3tools/client-runtime/state/thread-checkpoints";
-import { turnChanges, turnHasChanges } from "@t3tools/client-runtime/state/thread-repositories";
-import type { ReviewDiffPreviewSource } from "@t3tools/contracts/review";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
+} from "@cookie-code/client-runtime/review-diff-reuse";
+import type { ThreadCheckpointSummary } from "@cookie-code/client-runtime/state/thread-checkpoints";
+import { turnChanges, turnHasChanges } from "@cookie-code/client-runtime/state/thread-repositories";
+import type { ReviewDiffPreviewSource } from "@cookie-code/contracts/review";
+import { quoteGitPatchPath } from "@cookie-code/shared/gitPatchPath";
 import * as Arr from "effect/Array";
 import * as Function from "effect/Function";
 import * as Order from "effect/Order";

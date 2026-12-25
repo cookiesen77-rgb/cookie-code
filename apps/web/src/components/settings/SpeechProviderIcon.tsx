@@ -1,7 +1,11 @@
-import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@t3tools/client-runtime/provider-clients";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ReadAloudSettings } from "@t3tools/contracts/readAloud";
-import { CLOUD_SPEECH_LABELS, type CloudSpeechProvider } from "@t3tools/contracts/speech";
+import {
+  elevenLabsIcon,
+  openRouterIcon,
+  xaiIcon,
+} from "@cookie-code/client-runtime/provider-clients";
+import { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
+import type { ReadAloudSettings } from "@cookie-code/contracts/readAloud";
+import { CLOUD_SPEECH_LABELS, type CloudSpeechProvider } from "@cookie-code/contracts/speech";
 import { CpuIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { ProviderPackageIcon } from "../chat/ProviderPackageIcon";

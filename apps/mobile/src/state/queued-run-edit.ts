@@ -1,26 +1,26 @@
-import { withoutVoiceReferences } from "@t3tools/client-runtime/user-message";
-import type { MessageId, RunId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment, UploadChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { withoutVoiceReferences } from "@cookie-code/client-runtime/user-message";
+import type { MessageId, RunId } from "@cookie-code/contracts/baseSchemas";
+import type { ChatAttachment, UploadChatAttachment } from "@cookie-code/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@cookie-code/contracts/composerContext";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import * as Equal from "effect/Equal";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-react-native";
 import {
   replaceComposerContextReferences,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
+} from "@cookie-code/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   restoreTrailingTokenSpace,
-} from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
+} from "@cookie-code/shared/composerInlineTokens";
+import { markdownMathRanges } from "@cookie-code/shared/markdownMath";
+import { collectComposerModelMentions } from "@cookie-code/client-runtime/composer-model-mentions";
 import {
   makeQueuedRunEditStore,
   resolveQueuedEditExit,
   type QueuedRunsAtom,
-} from "@t3tools/client-runtime/queued-run-edit";
+} from "@cookie-code/client-runtime/queued-run-edit";
 
 import { referencedComposerContext, uploadedComposerContext } from "../lib/composerContext";
 import { appAtomRegistry } from "./atom-registry";

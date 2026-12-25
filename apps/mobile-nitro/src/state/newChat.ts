@@ -1,24 +1,24 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+import type { EnvironmentProject } from "@cookie-code/client-runtime/state/shell";
+import { managedRuntimeModeDenial } from "@cookie-code/client-runtime/contract-labels";
+import { deriveThreadTitleSeed } from "@cookie-code/client-runtime/operations";
 import {
   CommandId,
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/baseSchemas";
+import type { OrchestrationMessageContext } from "@cookie-code/contracts/composerContext";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   DEFAULT_PROVIDER_INTERACTION_MODE,
   type RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+} from "@cookie-code/contracts/providerPolicy";
+import type { ServerConfig } from "@cookie-code/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@cookie-code/contracts/settings";
+import { resolveProjectSettings } from "@cookie-code/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@cookie-code/shared/usageLimits";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 
@@ -38,7 +38,7 @@ import {
   forgetNewChatTarget,
   waitForComposerDraftsLoaded,
 } from "./composerDrafts.ts";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@cookie-code/client-runtime/state/projects";
 import { readNewChatSeed } from "./newThreadProject.ts";
 import { readPreferences, savePreferences } from "./preferences.ts";
 import { appAtomRegistry } from "./registry.ts";
@@ -280,7 +280,7 @@ export function projectSettingsOf(config: ServerConfig | null, project: Environm
 /**
  * The model a new thread starts on when the composer has no pick, as apps/mobile resolves it:
  * the project's default, else the provider default, swapped for the fallback while its limit is
- * spent. The t3.json project file's overrides are not read.
+ * spent. The cookie-code.json project file's overrides are not read.
  */
 export function defaultNewThreadModel(
   config: ServerConfig | null,

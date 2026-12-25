@@ -5,12 +5,12 @@ import {
   canImportAcpSession,
   createAcpSessionList,
   needsAcpSessionImport,
-} from "@t3tools/client-runtime/acp-sessions";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { AcpRegistrySession } from "@t3tools/contracts/acpRegistry";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@cookie-code/client-runtime/acp-sessions";
+import { runAtomCommand } from "@cookie-code/client-runtime/state/runtime";
+import type { AcpRegistrySession } from "@cookie-code/contracts/acpRegistry";
+import { AuthOrchestrationOperateScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId, ProjectId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import { msg } from "gt-i18n";
 import { useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

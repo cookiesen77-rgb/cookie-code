@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import type { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import { modelSelectionsEqual } from "@cookie-code/shared/model";
 
-import type { ProviderContinuationIdentity } from "@t3tools/provider-core/server/driver";
-import type { ProviderSelectionTransitionPlan } from "@t3tools/provider-core/server/selectionTransition";
+import type { ProviderContinuationIdentity } from "@cookie-code/provider-core/server/driver";
+import type { ProviderSelectionTransitionPlan } from "@cookie-code/provider-core/server/selectionTransition";
 
 export type ProviderSessionTransition =
   | { readonly type: "reuse" }

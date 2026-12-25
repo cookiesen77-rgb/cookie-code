@@ -1,27 +1,27 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+import { cloudSpeechDisclosure } from "@cookie-code/shared/speechCopy";
+import type { PreparedConnection } from "@cookie-code/client-runtime/connection";
+import { hasFeatureFlag } from "@cookie-code/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+} from "@cookie-code/client-runtime/secret-request";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,
   setCloudSpeechKey,
-} from "@t3tools/client-runtime/voice-input";
+} from "@cookie-code/client-runtime/voice-input";
 import {
   AuthOrchestrationOperateScope,
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
-} from "@t3tools/contracts/auth";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { VoiceTranscriptionDestination } from "@t3tools/contracts/settings";
+} from "@cookie-code/contracts/auth";
+import type { SecretProviderId } from "@cookie-code/contracts/secretReference";
+import type { VoiceTranscriptionDestination } from "@cookie-code/contracts/settings";
 import {
   isSecretReference,
   type SettingsSecretValue,
-} from "@t3tools/contracts/settingsSecretValue";
+} from "@cookie-code/contracts/settingsSecretValue";
 import {
   CloudSpeechApiKey,
   DEFAULT_OPENROUTER_TRANSCRIPTION_MODEL,
@@ -29,7 +29,7 @@ import {
   CLOUD_SPEECH_PROVIDER_NAMES,
   type CloudSpeechModel,
   type CloudSpeechProvider,
-} from "@t3tools/contracts/speech";
+} from "@cookie-code/contracts/speech";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

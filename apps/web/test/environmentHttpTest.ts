@@ -6,16 +6,16 @@ import type {
   AuthEnvironmentScope,
   AuthPairingCredentialResult,
   AuthSessionState,
-} from "@t3tools/contracts/auth";
-import { AuthSessionId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
+} from "@cookie-code/contracts/auth";
+import { AuthSessionId } from "@cookie-code/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@cookie-code/contracts/environment";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
   EnvironmentVoiceBodyLimit,
   type EnvironmentAuthInvalidError,
-} from "@t3tools/contracts/environmentHttp";
+} from "@cookie-code/contracts/environmentHttp";
 import * as DateTime from "effect/DateTime";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -38,7 +38,7 @@ Download the latest build for macOS, Windows, or Linux from [Releases](https://g
 
 ### Command line
 
-The installer downloads the `t3` CLI from this repository's GitHub releases:
+The installer downloads the `cookie-code` CLI from this repository's GitHub releases:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/cookiesen77-rgb/cookie-code/main/scripts/install.sh | sh
@@ -50,7 +50,7 @@ On Windows, in PowerShell:
 irm https://raw.githubusercontent.com/cookiesen77-rgb/cookie-code/main/scripts/install.ps1 | iex
 ```
 
-Run `t3` to start the server and open the web app. On Linux, `t3` is also available as an AppImage or `.deb` from [Releases](https://github.com/cookiesen77-rgb/cookie-code/releases).
+Run `cookie-code` to start the server and open the web app. On Linux, `cookie-code` is also available as an AppImage or `.deb` from [Releases](https://github.com/cookiesen77-rgb/cookie-code/releases).
 
 ### Sign in to an agent
 

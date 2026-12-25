@@ -1,12 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest.
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ProviderInstallState } from "@t3tools/contracts/providerSetup";
-import type { ServerProviderCompatibilityAdvisory } from "@t3tools/contracts/server";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/appImageRuntimeEnv";
-import { cliArchiveTarCommand, parseChecksums } from "@t3tools/shared/cliRelease";
-import { compareSemverVersions } from "@t3tools/shared/semver";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@t3tools/shared/shell";
+import { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
+import type { ProviderInstallState } from "@cookie-code/contracts/providerSetup";
+import type { ServerProviderCompatibilityAdvisory } from "@cookie-code/contracts/server";
+import { stripAppImageRuntimeEnv } from "@cookie-code/shared/appImageRuntimeEnv";
+import { cliArchiveTarCommand, parseChecksums } from "@cookie-code/shared/cliRelease";
+import { compareSemverVersions } from "@cookie-code/shared/semver";
+import * as HostProcess from "@cookie-code/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@cookie-code/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -170,7 +170,7 @@ interface CodexInstallationService {
 export class CodexInstallation extends Context.Service<
   CodexInstallation,
   CodexInstallationService
->()("t3/provider/CodexInstallation") {
+>()("cookie-code/provider/CodexInstallation") {
   static readonly layer = Layer.effect(
     CodexInstallation,
     Effect.gen(function* () {
@@ -392,7 +392,7 @@ export const makeCodexInstallation = Effect.fn("makeCodexInstallation")(function
       return executable;
     },
     Effect.mapError(
-      wrapFailure("resolve", "Codex is not installed in T3 Code. Install it to continue."),
+      wrapFailure("resolve", "Codex is not installed in Cookie Code. Install it to continue."),
     ),
   );
   const acquire = Effect.fn("CodexInstallation.acquire")(function* () {

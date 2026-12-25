@@ -1,6 +1,6 @@
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { scopeProjectRef } from "@cookie-code/client-runtime/environment";
+import { ProjectId } from "@cookie-code/contracts/baseSchemas";
+import { WS_METHODS } from "@cookie-code/contracts/rpc";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import { expect, it, vi } from "vite-plus/test";

@@ -1,4 +1,4 @@
-import { parseKeybindingShortcut } from "@t3tools/shared/keybindings";
+import { parseKeybindingShortcut } from "@cookie-code/shared/keybindings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -69,7 +69,7 @@ describe("accessibleWindowElementTree", () => {
   });
 
   it("omits bounds for elements Chromium reports as a 1 point sliver at a scroll edge", async () => {
-    // Frames read from T3 Code's own Settings list on macOS: "Worktrees" is visible, the
+    // Frames read from Cookie Code's own Settings list on macOS: "Worktrees" is visible, the
     // rows below it are scrolled out of view and Chromium clamps each to a 1 point
     // rect on the list's bottom edge instead of omitting it.
     const window = { x: 170, y: 30, width: 1_100, height: 780 };

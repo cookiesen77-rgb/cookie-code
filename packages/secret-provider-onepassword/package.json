@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/secret-provider-onepassword",
+  "name": "@cookie-code/secret-provider-onepassword",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,10 +10,10 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/provider-core": "workspace:*",
-    "@t3tools/secret-provider-core": "workspace:*",
-    "@t3tools/shared": "workspace:*",
+    "@cookie-code/contracts": "workspace:*",
+    "@cookie-code/provider-core": "workspace:*",
+    "@cookie-code/secret-provider-core": "workspace:*",
+    "@cookie-code/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

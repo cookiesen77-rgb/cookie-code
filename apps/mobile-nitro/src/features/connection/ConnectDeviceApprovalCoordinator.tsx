@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deviceRowKey } from "@t3tools/client-runtime/access-matrix";
+import { deviceRowKey } from "@cookie-code/client-runtime/access-matrix";
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
-} from "@t3tools/client-runtime/connect-device-notices";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/connect-device-notices";
+import { runAtomCommand } from "@cookie-code/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthConnectDevice,
   type AuthPairingLink,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/auth";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, part, plural } from "gt-i18n";
 import { Fragment, useEffect, useRef } from "react";
@@ -32,7 +32,7 @@ import {
 } from "./connectDeviceApproval.ts";
 
 /**
- * apps/mobile's ConnectDeviceApprovalCoordinator: asks to approve T3 Connect devices waiting on
+ * apps/mobile's ConnectDeviceApprovalCoordinator: asks to approve Cookie Connect devices waiting on
  * hosts that require it and this phone manages, and alerts on devices that got in on hosts that
  * do not.
  */
@@ -174,7 +174,7 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
           ),
       notice.devices.length === 1
         ? m(
-            msg`${{ device: firstDevice }} connected through ${{ product: "T3 Connect" }}. If this was not you, revoke it in Settings → Sharing & access.`,
+            msg`${{ device: firstDevice }} connected through ${{ product: "Cookie Connect" }}. If this was not you, revoke it in Settings → Sharing & access.`,
           )
         : m(
             msg`${plural(
@@ -183,7 +183,7 @@ const newDeviceNotices = createApprovalPromptQueue<NewDeviceNotice>((_notice, an
                 one: part`${{ count: notice.devices.length }} device`,
                 other: part`${{ count: notice.devices.length }} devices`,
               },
-            )} connected through ${{ product: "T3 Connect" }}. If this was not you, revoke them in Settings → Sharing & access.`,
+            )} connected through ${{ product: "Cookie Connect" }}. If this was not you, revoke them in Settings → Sharing & access.`,
           ),
       [
         {

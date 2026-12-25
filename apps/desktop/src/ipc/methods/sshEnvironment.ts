@@ -3,17 +3,17 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@t3tools/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client-runtime/environment";
-import { AuthAccessTokenResult, AuthSessionState } from "@t3tools/contracts/auth";
-import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import { EnvironmentScopeRequiredError } from "@t3tools/contracts/environmentConnectHttp";
+} from "@cookie-code/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@cookie-code/client-runtime/environment";
+import { AuthAccessTokenResult, AuthSessionState } from "@cookie-code/contracts/auth";
+import { ExecutionEnvironmentDescriptor } from "@cookie-code/contracts/environment";
+import { EnvironmentScopeRequiredError } from "@cookie-code/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentInternalError,
   EnvironmentOperationForbiddenError,
   EnvironmentRequestInvalidError,
-} from "@t3tools/contracts/environmentHttp";
+} from "@cookie-code/contracts/environmentHttp";
 import {
   DesktopDiscoveredSshHostSchema,
   DesktopSshBearerBootstrapInputSchema,
@@ -24,9 +24,9 @@ import {
   DesktopSshHttpBaseUrlInputSchema,
   DesktopSshPasswordPromptCancelledType,
   DesktopSshPasswordPromptResolutionInputSchema,
-} from "@t3tools/contracts/ipc";
-import { SshHttpBridgeError } from "@t3tools/ssh/errors";
-import { resolveLoopbackSshHttpBaseUrl } from "@t3tools/ssh/tunnel";
+} from "@cookie-code/contracts/ipc";
+import { SshHttpBridgeError } from "@cookie-code/ssh/errors";
+import { resolveLoopbackSshHttpBaseUrl } from "@cookie-code/ssh/tunnel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Electron from "electron";

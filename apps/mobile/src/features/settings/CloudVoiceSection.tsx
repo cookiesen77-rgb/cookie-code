@@ -1,22 +1,22 @@
 import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
-import { setCloudSpeechKey } from "@t3tools/client-runtime/voice-input";
+import { cloudSpeechDisclosure } from "@cookie-code/shared/speechCopy";
+import { setCloudSpeechKey } from "@cookie-code/client-runtime/voice-input";
 import { OpenRouterSignIn } from "./OpenRouterSignIn";
 import { VoiceStatusRow } from "./VoiceModelSection";
 import { CatalogPicker } from "./CatalogPicker";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+import { hasFeatureFlag } from "@cookie-code/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
-import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { VoiceTranscriptionDestination } from "@t3tools/contracts/settings";
+} from "@cookie-code/client-runtime/secret-request";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@cookie-code/contracts/auth";
+import type { SecretProviderId } from "@cookie-code/contracts/secretReference";
+import type { VoiceTranscriptionDestination } from "@cookie-code/contracts/settings";
 import {
   isSecretReference,
   type SettingsSecretValue,
-} from "@t3tools/contracts/settingsSecretValue";
+} from "@cookie-code/contracts/settingsSecretValue";
 import {
   CLOUD_SPEECH_LABELS,
   CLOUD_SPEECH_PROVIDER_NAMES,
@@ -25,7 +25,7 @@ import {
   DEFAULT_OPENROUTER_TRANSCRIPTION_MODEL,
   type CloudSpeechModelId,
   type CloudSpeechModel,
-} from "@t3tools/contracts/speech";
+} from "@cookie-code/contracts/speech";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type ReactNode, useState } from "react";

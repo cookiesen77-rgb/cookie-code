@@ -1,7 +1,7 @@
-import { AcpRegistryOperationError } from "@t3tools/contracts/acpRegistry";
-import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import { AcpRegistryOperationError } from "@cookie-code/contracts/acpRegistry";
+import { EnvironmentId, ProjectId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";

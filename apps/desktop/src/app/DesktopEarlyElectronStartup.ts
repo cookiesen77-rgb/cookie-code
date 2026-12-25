@@ -1,6 +1,6 @@
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
-// fork: wb-home -- COOKIE_CODE_HOME 优先于 T3CODE_HOME。
-import { COOKIE_CODE_HOME_ENV } from "@t3tools/wb-core/home";
+import { fromLenientJson } from "@cookie-code/shared/schemaJson";
+// fork: wb-home -- COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME。
+import { COOKIE_CODE_HOME_ENV } from "@cookie-code/wb-core/home";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -58,19 +58,19 @@ function resolveEarlyDesktopSettingsPath(input: {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
 }): string {
-  const t3Home = Option.orElse(Option.fromUndefinedOr(input.env[COOKIE_CODE_HOME_ENV]), () =>
-    Option.fromUndefinedOr(input.env.T3CODE_HOME),
+  const cookieHome = Option.orElse(Option.fromUndefinedOr(input.env[COOKIE_CODE_HOME_ENV]), () =>
+    Option.fromUndefinedOr(input.env.COOKIE_CODE_HOME),
   );
   const baseDir = resolveDesktopBaseDir({
     homeDirectory: input.homeDirectory,
     joinPath: input.joinPath,
-    t3Home,
+    cookieHome,
   });
   const stateDir = resolveDesktopStateDir({
     baseDir,
     isDevelopment: isDevelopmentEnvironment(input.env),
     joinPath: input.joinPath,
-    t3Home,
+    cookieHome,
   });
   return input.joinPath(stateDir, "desktop-settings.json");
 }

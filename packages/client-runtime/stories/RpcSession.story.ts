@@ -1,22 +1,22 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { WS_METHODS } from "@cookie-code/contracts/rpc";
 import {
   serverConfigSnapshotDigest,
   serverConfigSnapshotUnchangedEvent,
   type ServerConfig as ServerConfigType,
-} from "@t3tools/contracts/server";
+} from "@cookie-code/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   diffServerSettingsWire,
-} from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
+} from "@cookie-code/contracts/settings";
+import { UsageLimitSourceId } from "@cookie-code/contracts/usageLimitSourceId";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   KEYBINDINGS_DEFAULTS_DIGEST,
   compileResolvedKeybindingsConfig,
-} from "@t3tools/shared/keybindings";
+} from "@cookie-code/shared/keybindings";
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

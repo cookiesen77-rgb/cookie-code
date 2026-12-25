@@ -1,7 +1,7 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@t3tools/contracts/environment";
-import { IssueTrackerKind } from "@t3tools/contracts/issue";
-import { PullRequestOperationError, type PullRequestRef } from "@t3tools/contracts/pullRequest";
+import { ProjectId } from "@cookie-code/contracts/baseSchemas";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@cookie-code/contracts/environment";
+import { IssueTrackerKind } from "@cookie-code/contracts/issue";
+import { PullRequestOperationError, type PullRequestRef } from "@cookie-code/contracts/pullRequest";
 import { describe, expect, it } from "@effect/vitest";
 
 import { SshConnectionProfile } from "../src/connection/catalog.ts";

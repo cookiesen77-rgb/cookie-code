@@ -8,18 +8,18 @@ import {
   secretRequestPrivacyNote,
   secretRequestReference,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
+} from "@cookie-code/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { type SecureTextFieldView, T3UIKit } from "app-t3uikit";
+} from "@cookie-code/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@cookie-code/client-runtime/state/server";
+import { AuthProvidersManageScope } from "@cookie-code/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { SecretProviderId } from "@cookie-code/contracts/secretReference";
+import type { ServerSettings } from "@cookie-code/contracts/settings";
+import { type SecureTextFieldView, CookieUIKit } from "app-cookieuikit";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";
@@ -50,9 +50,9 @@ interface SheetTarget {
 
 const sheetTargetAtom = Atom.make<SheetTarget | null>(null).pipe(Atom.keepAlive);
 let sheet: ViewController | undefined;
-let native: T3UIKit | undefined;
+let native: CookieUIKit | undefined;
 let sessions = 0;
-const uikit = () => (native ??= new T3UIKit());
+const uikit = () => (native ??= new CookieUIKit());
 
 /** apps/mobile's ComposerAddSecretSheet; resolves nothing, `onAdded` gets the reference. */
 export function openComposerSecretSheet(input: Omit<SheetTarget, "session">): void {

@@ -1,27 +1,27 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
-import { provideAtomRuntime, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
+import { scopedThreadKey } from "@cookie-code/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@cookie-code/client-runtime/state/shell";
+import { asLaunchingThread } from "@cookie-code/client-runtime/state/thread-inbox";
+import { provideAtomRuntime, runAtomCommand } from "@cookie-code/client-runtime/state/runtime";
 import {
   pendingThreadCreationShell,
   resolveThreadOutboxDeliveryAction,
   shouldRetryThreadOutboxDelivery,
   threadOutboxRetryDelayMs,
-} from "@t3tools/client-runtime/state/thread-outbox";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+} from "@cookie-code/client-runtime/state/thread-outbox";
+import { AuthOrchestrationOperateScope } from "@cookie-code/contracts/auth";
 import {
   CommandId,
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
+} from "@cookie-code/contracts/baseSchemas";
+import type { ChatAttachment } from "@cookie-code/contracts/chatAttachment";
+import { OrchestrationMessageContext } from "@cookie-code/contracts/composerContext";
+import { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import { ProviderInteractionMode, RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@cookie-code/shared/composerContextReferences";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -32,7 +32,7 @@ import { msg } from "gt-i18n";
 import { connectionAtomRuntime } from "../connection/runtime.ts";
 import { OutboxPairings } from "../connection/storage.ts";
 import { m as mNow } from "../i18n/messages.ts";
-import { t3Platform } from "../platform/native.ts";
+import { cookiePlatform } from "../platform/native.ts";
 import { discardAttachmentFiles, SavedDraftAttachment } from "./attachmentCache.ts";
 import { unsentAttachmentsAtom, uploadAttachmentsForSend } from "./composerAttachments.ts";
 import { environmentShell } from "./environments.ts";
@@ -230,7 +230,7 @@ function publishOutbox(chats: ReadonlyArray<QueuedNewChat>) {
 }
 
 async function writeOutbox(chats: ReadonlyArray<QueuedNewChat>): Promise<void> {
-  await t3Platform().writeCacheFile(OUTBOX_FILE, encodeFile({ chats }));
+  await cookiePlatform().writeCacheFile(OUTBOX_FILE, encodeFile({ chats }));
   if (pendingDiskCleanup) {
     discardAttachmentFiles(pendingDiskCleanup);
     pendingDiskCleanup = undefined;
@@ -504,7 +504,7 @@ function readPairings() {
  * resolves false and is retried by the next send, so the saved file is never overwritten unread.
  */
 export function startThreadOutbox(): Promise<boolean> {
-  started ??= t3Platform()
+  started ??= cookiePlatform()
     .readCacheFile(OUTBOX_FILE)
     .then(
       async (raw) => {

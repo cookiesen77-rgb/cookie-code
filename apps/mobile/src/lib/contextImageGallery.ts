@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ComposerContextRecord } from "@t3tools/contracts/composerContext";
-import { imageMimeType } from "@t3tools/shared/image";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@cookie-code/contracts/composerContext";
+import { imageMimeType } from "@cookie-code/shared/image";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { composerImageGallery } from "./composerImageGallery";
 import type { DraftComposerAttachment } from "./composerImages";

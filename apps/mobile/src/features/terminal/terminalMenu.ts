@@ -1,10 +1,10 @@
-import { type KnownTerminalSession } from "@t3tools/client-runtime/state/terminal";
-import type { ProjectScript } from "@t3tools/contracts/project";
-import { DEFAULT_TERMINAL_ID } from "@t3tools/contracts/terminal";
-import { fileBasename, isWindowsAbsolutePath } from "@t3tools/shared/path";
-import { projectScriptMenuLabel } from "@t3tools/shared/projectScriptsCopy";
-import { nextTerminalId } from "@t3tools/shared/terminalLabels";
-import { resolveTerminalSessionLabel } from "@t3tools/shared/terminalLabelsCopy";
+import { type KnownTerminalSession } from "@cookie-code/client-runtime/state/terminal";
+import type { ProjectScript } from "@cookie-code/contracts/project";
+import { DEFAULT_TERMINAL_ID } from "@cookie-code/contracts/terminal";
+import { fileBasename, isWindowsAbsolutePath } from "@cookie-code/shared/path";
+import { projectScriptMenuLabel } from "@cookie-code/shared/projectScriptsCopy";
+import { nextTerminalId } from "@cookie-code/shared/terminalLabels";
+import { resolveTerminalSessionLabel } from "@cookie-code/shared/terminalLabelsCopy";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 import { mSource, msg } from "gt-react-native";
@@ -12,7 +12,7 @@ import { mSource, msg } from "gt-react-native";
 import type { AppBarMenu, AppBarMenuItem } from "../../components/ui/AppBar.types";
 import type { MessageResolver } from "../../i18n/messages";
 
-export { resolveTerminalSessionLabel } from "@t3tools/shared/terminalLabelsCopy";
+export { resolveTerminalSessionLabel } from "@cookie-code/shared/terminalLabelsCopy";
 
 export interface TerminalMenuSession {
   readonly terminalId: string;

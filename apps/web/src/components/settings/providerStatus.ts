@@ -1,4 +1,4 @@
-import type { ProviderStatusKey } from "@t3tools/client-runtime/provider-status";
+import type { ProviderStatusKey } from "@cookie-code/client-runtime/provider-status";
 
 export const PROVIDER_STATUS_STYLES = {
   disabled: {

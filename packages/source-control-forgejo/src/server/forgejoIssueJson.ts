@@ -7,8 +7,13 @@
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@t3tools/contracts/issue";
-import type { TrackerIssueSummary } from "@t3tools/source-control-core/server/IssueTracker";
+import type {
+  IssueComment,
+  IssueEvent,
+  IssueState,
+  IssueTemplate,
+} from "@cookie-code/contracts/issue";
+import type { TrackerIssueSummary } from "@cookie-code/source-control-core/server/IssueTracker";
 
 import {
   ForgejoComment,

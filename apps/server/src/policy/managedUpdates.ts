@@ -2,8 +2,8 @@ import {
   managedNightlyDeniedMessage,
   managedUpdatesMessage,
   type ManagedPolicyDocument,
-} from "@t3tools/contracts/managedPolicy";
-import type { CliReleaseChannel } from "@t3tools/shared/cliRelease";
+} from "@cookie-code/contracts/managedPolicy";
+import type { CliReleaseChannel } from "@cookie-code/shared/cliRelease";
 
 /**
  * The update mirror the policy sends updates to, or `undefined` for the public releases. It wins

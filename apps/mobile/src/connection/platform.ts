@@ -1,12 +1,15 @@
-import { ClientCapabilities, PlatformConnectionSource } from "@t3tools/client-runtime/platform";
+import { ClientCapabilities, PlatformConnectionSource } from "@cookie-code/client-runtime/platform";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
   Wakeups,
-} from "@t3tools/client-runtime/connection";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
+} from "@cookie-code/client-runtime/connection";
+import {
+  managedRelayAccountChanges,
+  managedRelaySessionAtom,
+} from "@cookie-code/client-runtime/relay";
 import * as Clock from "effect/Clock";
-import { translatableDetail } from "@t3tools/client-runtime/errors";
+import { translatableDetail } from "@cookie-code/client-runtime/errors";
 import { msg } from "gt-react-native";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -83,7 +86,7 @@ const layerCapabilities = Layer.effectContext(
             return yield* new ConnectionBlockedError({
               reason: "authentication",
               ...translatableDetail(
-                msg`Sign in to ${{ product: "T3 Connect" }} to connect this environment.`,
+                msg`Sign in to ${{ product: "Cookie Connect" }} to connect this environment.`,
               ),
             });
           }
@@ -99,7 +102,9 @@ const layerCapabilities = Layer.effectContext(
           if (token === null) {
             return yield* new ConnectionBlockedError({
               reason: "authentication",
-              ...translatableDetail(msg`The ${{ product: "T3 Connect" }} session is unavailable.`),
+              ...translatableDetail(
+                msg`The ${{ product: "Cookie Connect" }} session is unavailable.`,
+              ),
             });
           }
           return token;

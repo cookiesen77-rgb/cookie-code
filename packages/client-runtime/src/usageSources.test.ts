@@ -1,5 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@cookie-code/contracts/settings";
+import { applyServerSettingsPatch } from "@cookie-code/shared/serverSettings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { usageSourceId } from "./usageSources.ts";

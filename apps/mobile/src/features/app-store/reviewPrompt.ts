@@ -1,5 +1,5 @@
-import { createReviewPrompt } from "@t3tools/client-runtime/app-store";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { createReviewPrompt } from "@cookie-code/client-runtime/app-store";
+import { runAtomCommand } from "@cookie-code/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as StoreReview from "expo-store-review";
 

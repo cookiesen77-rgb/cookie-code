@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettings, UsageLimitSourceConfig } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
-import { parseUrl } from "@t3tools/shared/url";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ServerSettings, UsageLimitSourceConfig } from "@cookie-code/contracts/settings";
+import { UsageLimitSourceId } from "@cookie-code/contracts/usageLimitSourceId";
+import { parseUrl } from "@cookie-code/shared/url";
 import { type M, mSource, msg } from "gt-i18n";
 
 import {

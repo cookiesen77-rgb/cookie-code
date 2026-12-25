@@ -1,10 +1,10 @@
 // oxlint-disable effecttsgo/node-builtin-import -- 常驻进程入口，先应用 env 补丁再加载其它模块。
-import "@t3tools/wb-core/processDefaults";
+import "@cookie-code/wb-core/processDefaults";
 
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { resolveCookieCodeHome } from "@t3tools/wb-core/home";
+import { resolveCookieCodeHome } from "@cookie-code/wb-core/home";
 
 import packageJson from "../package.json" with { type: "json" };
 import { startWbDaemon } from "./daemon.ts";

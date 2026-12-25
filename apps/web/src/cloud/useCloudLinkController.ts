@@ -1,15 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useAuth } from "@clerk/react";
-import { findErrorTraceId, thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { type CloudLinkDesiredState, reconcileCloudLink } from "@t3tools/client-runtime/cloud-link";
+import { findErrorTraceId, thrownErrorMessage } from "@cookie-code/client-runtime/errors";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import {
+  type CloudLinkDesiredState,
+  reconcileCloudLink,
+} from "@cookie-code/client-runtime/cloud-link";
 import { useState } from "react";
 import { useMessages, msg } from "gt-react";
 
 import { toastManager } from "../components/ui/toast";
 
 import { stackedThreadToast } from "../components/ui/toastHelpers";
-import { relayFailureReason } from "@t3tools/client-runtime/relay";
+import { relayFailureReason } from "@cookie-code/client-runtime/relay";
 import { relayEnvironmentDiscovery } from "../state/relay";
 import {
   readEnvironmentCanConfigureRelay,
@@ -27,7 +30,7 @@ import { readCachedCloudLinkState, useCloudLinkState } from "./cloudLinkState";
 import {
   cloudChangeReplacesLink,
   isManagedTunnelActive,
-} from "@t3tools/client-runtime/t3-connect-state";
+} from "@cookie-code/client-runtime/cookie-connect-state";
 import { resolveRelayClerkTokenOptions } from "./publicConfig";
 
 export function useCloudLinkController(environmentId: EnvironmentId | null) {
@@ -54,14 +57,15 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
   const [tunnelLimit, setTunnelLimit] = useState<number | null>(null);
 
   const reportUpdateFailure = (cause: unknown, reason?: string) => {
-    const message = thrownErrorMessage(cause, m) ?? m(msg("Could not update T3 Connect access."));
+    const message =
+      thrownErrorMessage(cause, m) ?? m(msg("Could not update Cookie Connect access."));
     const traceId = findErrorTraceId(cause);
-    console.error("[t3-connect] Could not update T3 Connect", { message, traceId, cause });
+    console.error("[cookie-connect] Could not update Cookie Connect", { message, traceId, cause });
     setOperationError(traceId ? m(msg`${{ message }} Trace ID: ${{ traceId }}`) : message);
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: m(msg("Could not update T3 Connect")),
+        title: m(msg("Could not update Cookie Connect")),
         description: reason ?? relayFailureReason(cause, m) ?? message,
         ...(traceId
           ? {

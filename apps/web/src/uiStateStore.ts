@@ -1,20 +1,20 @@
 import { Debouncer } from "@tanstack/react-pacer";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { PullRequestMergeMethod } from "@t3tools/contracts/pullRequest";
+import { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import { PullRequestMergeMethod } from "@cookie-code/contracts/pullRequest";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
-import { normalizeProjectPathForComparison } from "@t3tools/client-runtime/state/projects";
+import { normalizeProjectPathForComparison } from "@cookie-code/client-runtime/state/projects";
 
-export const PERSISTED_STATE_KEY = "t3code:ui-state:v1";
-const TAB_PROJECT_SCOPE_KEY = "t3code:sidebar-project-scope:v1";
+export const PERSISTED_STATE_KEY = "cookie-code:ui-state:v1";
+const TAB_PROJECT_SCOPE_KEY = "cookie-code:sidebar-project-scope:v1";
 const isEnvironmentId = Schema.is(EnvironmentId);
 const LEGACY_PERSISTED_STATE_KEYS = [
-  "t3code:renderer-state:v8",
-  "t3code:renderer-state:v7",
-  "t3code:renderer-state:v6",
-  "t3code:renderer-state:v5",
-  "t3code:renderer-state:v4",
-  "t3code:renderer-state:v3",
+  "cookie-code:renderer-state:v8",
+  "cookie-code:renderer-state:v7",
+  "cookie-code:renderer-state:v6",
+  "cookie-code:renderer-state:v5",
+  "cookie-code:renderer-state:v4",
+  "cookie-code:renderer-state:v3",
   "codething:renderer-state:v4",
   "codething:renderer-state:v3",
   "codething:renderer-state:v2",

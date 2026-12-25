@@ -17,9 +17,9 @@ import {
   frontendFingerprint,
   frontendProof,
   isDevProxiedPath,
-} from "@t3tools/shared/devProxy";
+} from "@cookie-code/shared/devProxy";
 // fork: wb-home -- 默认数据目录改为 ~/.cookie-code。
-import { defaultCookieCodeHome } from "@t3tools/wb-core/home";
+import { defaultCookieCodeHome } from "@cookie-code/wb-core/home";
 
 // Keep the private key outside Vite's served workspace. A new checkout at a reused path
 // must not inherit the trust granted to the previous one.
@@ -51,7 +51,7 @@ export function desktopFrontendPlugin(
   keyDirectory = NodePath.join(defaultCookieCodeHome(NodeOS.homedir(), NodePath), "frontend-keys"),
 ): Plugin {
   return {
-    name: "t3code:desktop-frontend",
+    name: "cookie-code:desktop-frontend",
     apply: "serve",
     configureServer(server) {
       let identity: ReturnType<typeof worktreeKey> | undefined;
@@ -71,7 +71,7 @@ export function desktopFrontendPlugin(
         res.setHeader("Cache-Control", "no-store");
         res.setHeader(DESKTOP_FRONTEND_HEADER, instance);
         if (url === DESKTOP_FRONTEND_WATCH_PATH) {
-          server.config.logger.info(`[T3 Code] Frontend fingerprint ${fingerprint}`);
+          server.config.logger.info(`[Cookie Code] Frontend fingerprint ${fingerprint}`);
           res.setHeader(DESKTOP_FRONTEND_KEY, publicKey);
           res.setHeader(
             DESKTOP_FRONTEND_PROOF,

@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/wb-daemon",
+  "name": "@cookie-code/wb-daemon",
   "version": "0.1.17",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@t3tools/wb-contracts": "workspace:*",
-    "@t3tools/wb-core": "workspace:*",
+    "@cookie-code/wb-contracts": "workspace:*",
+    "@cookie-code/wb-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

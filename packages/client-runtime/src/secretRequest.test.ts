@@ -1,7 +1,7 @@
-import { ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
-import { SecretRequestError } from "@t3tools/contracts/secretRequest";
-import { SecretProviderKind } from "@t3tools/contracts/settings";
+import { ThreadId, TurnItemId } from "@cookie-code/contracts/baseSchemas";
+import { SecretProviderId } from "@cookie-code/contracts/secretReference";
+import { SecretRequestError } from "@cookie-code/contracts/secretRequest";
+import { SecretProviderKind } from "@cookie-code/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -247,7 +247,7 @@ describe("detectPastedSecret", () => {
     });
     expect(detectPastedSecret(`ghp_${base62(36)}`)?.name).toBe("GITHUB_TOKEN");
     expect(detectPastedSecret(`sk-ant-api03-${base62(93)}AA`)?.name).toBe("ANTHROPIC_API_KEY");
-    expect(detectPastedSecret(`sk-proj-${base62(74)}T3BlbkFJ${base62(74)}`)?.name).toBe(
+    expect(detectPastedSecret(`sk-proj-${base62(74)}CookieBlbkFJ${base62(74)}`)?.name).toBe(
       "OPENAI_API_KEY",
     );
     expect(detectPastedSecret(`hf_${"aBCdefGH".repeat(5).slice(0, 34)}`)?.name).toBe("HF_TOKEN");

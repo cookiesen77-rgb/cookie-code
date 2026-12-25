@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["cookiehighlights"],
+  "ios": {
+    "iosModuleName": "CookieHighlightsNative"
+  },
+  "android": {
+    "androidNamespace": ["cookiehighlights"],
+    "androidCxxLibName": "cookiehighlights"
+  },
+  "autolinking": {
+    "CookieHighlights": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridCookieHighlights"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules", "Vendor"]
+}

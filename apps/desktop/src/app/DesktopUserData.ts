@@ -12,7 +12,7 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
     if (input.isDevelopment && input.userDataDirectoryOverride !== undefined) {
       return path.resolve(input.userDataDirectoryOverride);
     }
-    // fork: wb-identity -- 独立 profile cookie-code*，不与原版 T3 Code 的 t3code-v2 共用。
+    // fork: wb-identity -- 独立 profile cookie-code*，不与原版 Cookie Code 的 cookie-code-v2 共用。
     const name = input.isDevelopment ? "cookie-code-dev" : "cookie-code";
     return path.join(input.appDataDirectory, name);
   },

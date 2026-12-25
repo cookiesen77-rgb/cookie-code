@@ -1,7 +1,7 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
-import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
-import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
+import { formatInlineContextReference } from "@cookie-code/client-runtime/composer-editor/inline-context-references";
+import { threadContextRecord } from "@cookie-code/shared/composerContextReferences";
 
 import {
   answerContextRecords,

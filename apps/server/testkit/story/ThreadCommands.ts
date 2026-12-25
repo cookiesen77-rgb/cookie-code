@@ -7,9 +7,9 @@ import {
   IsoDateTime,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@cookie-code/contracts/baseSchemas";
+import type { ChatAttachment } from "@cookie-code/contracts/chatAttachment";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import type {
   OrchestrationV2Command,
   OrchestrationV2LinkedSender,
@@ -19,14 +19,14 @@ import type {
   OrchestrationV2ServerCommand,
   OrchestrationV2StoredEvent,
   OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@cookie-code/contracts/orchestrationV2";
 import type {
   ProviderApprovalDecision,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/contracts/providerPolicy";
+import { ProviderDriverKind } from "@cookie-code/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
@@ -686,10 +686,13 @@ export const Thread = {
         commandId: ctx.nextCommandId("watch-pr"),
         threadId: tid,
         host: "github.com",
-        repository: "pingdotgg/t3code",
+        repository: "cookiesen77-rgb/cookie-code",
         number,
         watching: true,
-        link: { url: `https://github.com/pingdotgg/t3code/pull/${number}`, source: "agent" },
+        link: {
+          url: `https://github.com/cookiesen77-rgb/cookie-code/pull/${number}`,
+          source: "agent",
+        },
       }),
   }),
 
@@ -703,10 +706,13 @@ export const Thread = {
         commandId: ctx.nextCommandId("unwatch-pr"),
         threadId: tid,
         host: "github.com",
-        repository: "pingdotgg/t3code",
+        repository: "cookiesen77-rgb/cookie-code",
         number,
         watching: false,
-        link: { url: `https://github.com/pingdotgg/t3code/pull/${number}`, source: "agent" },
+        link: {
+          url: `https://github.com/cookiesen77-rgb/cookie-code/pull/${number}`,
+          source: "agent",
+        },
       }),
   }),
 

@@ -1,0 +1,17 @@
+{
+  "name": "@cookie-code/mobile-terminal-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "CookieTerminalModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.cookieterminal.CookieTerminalModule"
+      ]
+    }
+  }
+}

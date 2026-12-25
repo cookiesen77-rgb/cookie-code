@@ -1,14 +1,14 @@
-import type { RunId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadGuestMessage, ThreadGuestShare } from "@t3tools/contracts/guestShare";
-import { isCompactionCommandMessage } from "@t3tools/contracts/orchestrationV2";
+import type { RunId } from "@cookie-code/contracts/baseSchemas";
+import type { ThreadGuestMessage, ThreadGuestShare } from "@cookie-code/contracts/guestShare";
+import { isCompactionCommandMessage } from "@cookie-code/contracts/orchestrationV2";
 import {
   LIVE_ACTIVITY_ROW_ID,
   terminalAnswerIds,
   type ThreadFeedEntry,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@cookie-code/client-runtime/work-log/thread-feed";
 import { scopedThreadKey } from "../../lib/scopedEntities";
-import { threadHasCaughtUpTo } from "@t3tools/client-runtime/state/threads";
-import { resolveUserMessageGrouping } from "@t3tools/client-runtime/user-message";
+import { threadHasCaughtUpTo } from "@cookie-code/client-runtime/state/threads";
+import { resolveUserMessageGrouping } from "@cookie-code/client-runtime/user-message";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

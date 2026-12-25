@@ -1,5 +1,5 @@
-import { CLI_RELEASES_PAGE_URL } from "@t3tools/shared/cliRelease";
-import { ServerNpmReleaseError } from "@t3tools/contracts/server";
+import { CLI_RELEASES_PAGE_URL } from "@cookie-code/shared/cliRelease";
+import { ServerNpmReleaseError } from "@cookie-code/contracts/server";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";

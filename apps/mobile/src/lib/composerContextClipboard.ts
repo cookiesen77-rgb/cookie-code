@@ -1,28 +1,31 @@
 import { requireNativeModule } from "expo";
 import { getMessages, msg } from "gt-react-native";
-import { translatableError } from "@t3tools/client-runtime/errors";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { translatableError } from "@cookie-code/client-runtime/errors";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@t3tools/contracts/chatAttachment";
+} from "@cookie-code/contracts/chatAttachment";
 import {
   type ComposerContextRecord,
   COMPOSER_CONTEXT_MAX_RECORDS,
-} from "@t3tools/contracts/composerContext";
-import type { ComposerContextClipboardFragment } from "@t3tools/contracts/composerContextClipboard";
+} from "@cookie-code/contracts/composerContext";
+import type { ComposerContextClipboardFragment } from "@cookie-code/contracts/composerContextClipboard";
 import {
   decodeComposerContextClipboardHtml,
   decodeComposerContextFragment,
   encodeComposerContextFragment,
-} from "@t3tools/shared/composerContextClipboard";
+} from "@cookie-code/shared/composerContextClipboard";
 import {
   threadContextsOutsideEnvironment,
   threadLinkContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
+} from "@cookie-code/shared/composerContextReferences";
+import {
+  executeAtomQuery,
+  squashAtomCommandFailure,
+} from "@cookie-code/client-runtime/state/runtime";
+import { resolveAssetUrl } from "@cookie-code/client-runtime/state/assets";
 import * as Option from "effect/Option";
 import { appAtomRegistry } from "../state/atom-registry";
 import { assetEnvironment } from "../state/assets";
@@ -62,7 +65,7 @@ const nativeClipboard = () =>
       fragment: string,
       expectedText?: string,
     ) => Promise<void>;
-  }>("T3ComposerEditor");
+  }>("CookieComposerEditor");
 
 export function writeComposerContextClipboard(
   text: string,

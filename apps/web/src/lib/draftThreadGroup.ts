@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ThreadGroup } from "@cookie-code/contracts/orchestrationV2";
 
 import { readEnvironmentThreadGroupsEnabled, readThreadShells } from "../state/entities";
 

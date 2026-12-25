@@ -6,40 +6,43 @@ import {
   chatGptSignOutWarning,
   savedChatGptAccounts,
   signInChoices,
-} from "@t3tools/client-runtime/chatgpt-accounts";
-import { canSignOutOfAcpAgent } from "@t3tools/client-runtime/acp-sessions";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@cookie-code/client-runtime/chatgpt-accounts";
+import { canSignOutOfAcpAgent } from "@cookie-code/client-runtime/acp-sessions";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
 import {
   plaintextStorageQuestion,
   providerSignOutNote,
-} from "@t3tools/client-runtime/provider-sign-in";
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import { newProviderEnvironments, newProviderOptions } from "@t3tools/client-runtime/new-provider";
+} from "@cookie-code/client-runtime/provider-sign-in";
+import { isProviderCheckPending } from "@cookie-code/client-runtime/state/provider-instance-display";
+import {
+  newProviderEnvironments,
+  newProviderOptions,
+} from "@cookie-code/client-runtime/new-provider";
 import {
   type ProviderAccountRow,
   providerCellKey,
   providerRowNote,
   providersReadOnlyNote,
-} from "@t3tools/client-runtime/providers-matrix";
+} from "@cookie-code/client-runtime/providers-matrix";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/client-runtime/state/runtime";
+import type { AcpRegistryUrlAuthAction } from "@cookie-code/contracts/acpRegistry";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import {
   providerInstallStep,
   providerNeedsInstall,
-} from "@t3tools/client-runtime/provider-install";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
+} from "@cookie-code/client-runtime/provider-install";
+import { PROVIDER_DISPLAY_NAMES } from "@cookie-code/contracts/model";
 import type {
   ProviderAuthMethod,
   ProviderAuthResponse,
   ProviderInstallState,
-} from "@t3tools/contracts/providerSetup";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@cookie-code/contracts/providerSetup";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
@@ -48,7 +51,7 @@ import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";
 
 import { useFormattingLocale, useMessages } from "../../i18n/messages.ts";
-import { openUrl, t3Platform } from "../../platform/native.ts";
+import { openUrl, cookiePlatform } from "../../platform/native.ts";
 
 import type { SettingsRoutes } from "../../routes.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
@@ -334,7 +337,7 @@ export function ProviderAccount(props: {
     ).then(clearFields);
   };
   const openPage = async (page: string) => {
-    if (!(await t3Platform().openURL(page))) {
+    if (!(await cookiePlatform().openURL(page))) {
       setError(m(msg("Could not open the sign-in page.")));
     }
   };
@@ -379,7 +382,7 @@ export function ProviderAccount(props: {
             : signedOutOfAgent
               ? m(msg("Signed out"))
               : needsExternalSetup
-                ? m(msg`Sign in outside ${{ product: "T3 Code" }}`)
+                ? m(msg`Sign in outside ${{ product: "Cookie Code" }}`)
                 : install !== null && install.kind !== "offer"
                   ? install.status
                   : isProviderCheckPending(provider)

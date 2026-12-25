@@ -3,23 +3,26 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { COOKIE_CODE_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./cookie.ts";
 
 test(
   "IME typing in the composer does not run a letter shortcut",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("ime-typing");
-    const thread = await t3.thread({ project, title: "IME work", messages: ["Start"] });
+  async ({ cookie, app, browser, screen }) => {
+    const project = await cookie.project("ime-typing");
+    const thread = await cookie.thread({ project, title: "IME work", messages: ["Start"] });
     const restore = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const keybindingsPath = (yield* Path.Path).join(T3_HOME, "userdata/keybindings.json");
+        const keybindingsPath = (yield* Path.Path).join(
+          COOKIE_CODE_HOME,
+          "userdata/keybindings.json",
+        );
         const original = (yield* fs.exists(keybindingsPath))
           ? yield* fs.readFileString(keybindingsPath)
           : null;
-        const client = yield* rpcClient(T3_HOME, app.baseUrl);
+        const client = yield* rpcClient(COOKIE_CODE_HOME, app.baseUrl);
         yield* client["server.upsertKeybinding"]({ key: "k", command: "chat.new" });
         return original === null
           ? fs.remove(keybindingsPath, { force: true })
@@ -28,7 +31,7 @@ test(
     );
 
     try {
-      await t3.open(thread);
+      await cookie.open(thread);
       const composer = screen.getByTestId("composer-editor");
       await composer.fill("draft");
       await composer.tap();

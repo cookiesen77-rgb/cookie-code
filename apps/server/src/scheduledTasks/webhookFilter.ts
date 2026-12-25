@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookFilter } from "@t3tools/contracts/scheduledTask";
+import type { ScheduledTaskWebhookFilter } from "@cookie-code/contracts/scheduledTask";
 
 import {
   hasWebhookWildcard,

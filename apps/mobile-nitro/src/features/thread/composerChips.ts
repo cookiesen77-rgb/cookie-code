@@ -1,31 +1,31 @@
 import {
   collectComposerModelMentions,
   type ComposerModelMentionOccurrence,
-} from "@t3tools/client-runtime/composer-model-mentions";
-import { pastedSecretReferenceFiles } from "@t3tools/client-runtime/secret-request";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import type { ComposerContextRecord } from "@t3tools/contracts/composerContext";
+} from "@cookie-code/client-runtime/composer-model-mentions";
+import { pastedSecretReferenceFiles } from "@cookie-code/client-runtime/secret-request";
+import { formatAttachmentSize } from "@cookie-code/client-runtime/state/attachments";
+import type { ComposerContextRecord } from "@cookie-code/contracts/composerContext";
 import {
   assistantCitationLabel,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
+} from "@cookie-code/shared/assistantCitations";
+import { collectComposerContextReferences } from "@cookie-code/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   excludeOverlappingRanges,
   type ComposerInlineToken,
-} from "@t3tools/shared/composerInlineTokens";
-import { imageMimeType } from "@t3tools/shared/image";
-import { resolveMarkdownFileIcon } from "@t3tools/shared/markdownFileIcon";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@cookie-code/shared/composerInlineTokens";
+import { imageMimeType } from "@cookie-code/shared/image";
+import { resolveMarkdownFileIcon } from "@cookie-code/shared/markdownFileIcon";
+import { markdownMathRanges } from "@cookie-code/shared/markdownMath";
 import {
   flattenThemeColor,
   isDarkThemeColor,
   themeAccentWithContrast,
-} from "@t3tools/shared/mobileTheme";
-import { fileDisplayName } from "@t3tools/shared/path";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@cookie-code/shared/mobileTheme";
+import { fileDisplayName } from "@cookie-code/shared/path";
+import { videoMimeType } from "@cookie-code/shared/video";
 import { msg } from "gt-i18n";
 
 import { currentFormattingLocale, m as mNow, type MessageResolver } from "../../i18n/messages.ts";

@@ -1,28 +1,28 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
 
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/state/runtime";
 import {
   plaintextStorageQuestion,
   providerSignOutNote,
-} from "@t3tools/client-runtime/provider-sign-in";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@cookie-code/client-runtime/provider-sign-in";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
 import type {
   ProviderAuthInteraction,
   ProviderAuthRespondInput,
   ProviderAuthResponse,
-} from "@t3tools/contracts/providerSetup";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@cookie-code/contracts/providerSetup";
+import type { ServerProvider } from "@cookie-code/contracts/server";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { lazy, Suspense, useRef, useState } from "react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
-import { isWebUrl } from "@t3tools/shared/url";
+import { isWebUrl } from "@cookie-code/shared/url";
 import { ensureLocalApi } from "../../localApi";
 import { useEnvironmentQuery } from "../../state/query";
 import { textDirection } from "../../textDirection";

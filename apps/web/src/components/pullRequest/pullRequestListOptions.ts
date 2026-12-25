@@ -1,4 +1,7 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@t3tools/contracts/pullRequest";
+import type {
+  PullRequestInvolvement,
+  PullRequestListState,
+} from "@cookie-code/contracts/pullRequest";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/wb-contracts",
+  "name": "@cookie-code/wb-contracts",
   "private": true,
   "type": "module",
   "exports": {

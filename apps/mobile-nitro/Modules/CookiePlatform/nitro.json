@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "cookieplatform"],
+  "apple": {
+    "moduleName": "CookiePlatform"
+  },
+  "android": {
+    "namespace": ["app", "cookieplatform"],
+    "cxxLibName": "CookiePlatform"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

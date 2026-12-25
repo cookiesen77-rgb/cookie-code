@@ -1,7 +1,7 @@
 import { it as effectIt } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { EnvironmentId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import { ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import { WS_METHODS } from "@cookie-code/contracts/rpc";
 import {
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
   TerminalWriteInput,
@@ -12,7 +12,7 @@ import {
   type TerminalOpenInput,
   type TerminalResizeInput,
   type TerminalSessionSnapshot,
-} from "@t3tools/contracts/terminal";
+} from "@cookie-code/contracts/terminal";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -1306,7 +1306,7 @@ effectIt.effect(
       const terminalId = "term-dedup";
       const attempt1Events = yield* Queue.unbounded<TerminalAttachStreamEvent>();
       const attempt2Events = yield* Queue.unbounded<TerminalAttachStreamEvent>();
-      const attempt3Events = yield* Queue.unbounded<TerminalAttachStreamEvent>();
+      const attempcookieEvents = yield* Queue.unbounded<TerminalAttachStreamEvent>();
       const attempt4Events = yield* Queue.unbounded<TerminalAttachStreamEvent>();
       const snapshot1Landed = yield* Deferred.make<void>();
       const releaseAfterSnapshot1 = yield* Deferred.make<void>();
@@ -1315,7 +1315,7 @@ effectIt.effect(
       const attempt1Queued = yield* Deferred.make<void>();
       const attempt2Queued = yield* Deferred.make<void>();
       const attempt2StaleQueued = yield* Deferred.make<void>();
-      const attempt3Queued = yield* Deferred.make<void>();
+      const attempcookieQueued = yield* Deferred.make<void>();
 
       const streamForAttempt = (attempt: number): Stream.Stream<TerminalAttachStreamEvent> => {
         if (attempt === 1) {
@@ -1351,10 +1351,10 @@ effectIt.effect(
           );
         }
         if (attempt === 3) {
-          return Stream.fromQueue(attempt3Events).pipe(
+          return Stream.fromQueue(attempcookieEvents).pipe(
             Stream.take(1),
             Stream.concat(
-              Stream.fromEffect(Deferred.succeed(attempt3Queued, undefined)).pipe(
+              Stream.fromEffect(Deferred.succeed(attempcookieQueued, undefined)).pipe(
                 Stream.drain,
                 Stream.concat(Stream.never),
               ),
@@ -1469,14 +1469,14 @@ effectIt.effect(
       yield* Deferred.await(attempt2StaleQueued);
 
       yield* harness.reconnectSession();
-      const attempt3Input = yield* Queue.take(inputs);
-      expect(attempt3Input).toMatchObject({
+      const attempcookieInput = yield* Queue.take(inputs);
+      expect(attempcookieInput).toMatchObject({
         sessionGeneration: "gen-1",
         afterSequence: 3,
         resume: true,
       });
 
-      yield* Queue.offer(attempt3Events, {
+      yield* Queue.offer(attempcookieEvents, {
         type: "snapshot",
         snapshot: makeSnapshot({
           terminalId,
@@ -1486,7 +1486,7 @@ effectIt.effect(
           sequence: 5,
         }),
       });
-      yield* Deferred.await(attempt3Queued);
+      yield* Deferred.await(attempcookieQueued);
       yield* Deferred.succeed(releaseAfterSnapshot2, undefined);
 
       const exactReplayed = yield* Deferred.await(afterExactReplay);

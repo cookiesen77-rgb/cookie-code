@@ -1,16 +1,16 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@cookie-code/provider-core/server/McpProviderSessions";
 import {
   defaultProviderContinuationIdentity,
   type ProviderInstance,
-} from "@t3tools/provider-core/server/driver";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
-import { fromRunner } from "@t3tools/provider-core/server/textGenerationOperations";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import { AuthEnvironmentScope } from "@t3tools/contracts/auth";
+} from "@cookie-code/provider-core/server/driver";
+import * as IdAllocator from "@cookie-code/provider-core/server/IdAllocator";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@cookie-code/provider-core/server/maintenanceResolver";
+import { fromRunner } from "@cookie-code/provider-core/server/textGenerationOperations";
+import * as FeatureFlags from "@cookie-code/shared/FeatureFlags";
+import * as SourceControlRateLimit from "@cookie-code/source-control-core/server/SourceControlRateLimit";
+import { AuthEnvironmentScope } from "@cookie-code/contracts/auth";
 import {
   AuthSessionId,
   EventId,
@@ -18,19 +18,19 @@ import {
   RunId,
   TurnItemId,
   type EnvironmentId,
-} from "@t3tools/contracts/baseSchemas";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@t3tools/contracts/environment";
-import type { VcsStatusLocalResult, VcsStatusRemoteResult } from "@t3tools/contracts/git";
-import type { ProjectEntry } from "@t3tools/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { PullRequestDiffResult } from "@t3tools/contracts/pullRequest";
+} from "@cookie-code/contracts/baseSchemas";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@cookie-code/contracts/environment";
+import type { VcsStatusLocalResult, VcsStatusRemoteResult } from "@cookie-code/contracts/git";
+import type { ProjectEntry } from "@cookie-code/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@cookie-code/contracts/providerInstance";
+import type { PullRequestDiffResult } from "@cookie-code/contracts/pullRequest";
 import {
   CALM_HOST_PRESSURE,
   type ResourceMonitorSnapshotEvent,
-} from "@t3tools/contracts/resourceTelemetry";
-import type { ReviewDiffPreviewResult } from "@t3tools/contracts/review";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { VcsProcessSpawnError } from "@t3tools/contracts/vcs";
+} from "@cookie-code/contracts/resourceTelemetry";
+import type { ReviewDiffPreviewResult } from "@cookie-code/contracts/review";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import { VcsProcessSpawnError } from "@cookie-code/contracts/vcs";
 import * as Clock from "effect/Clock";
 import type * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -82,7 +82,7 @@ import * as ProjectFaviconResolver from "../src/project/ProjectFaviconResolver.t
 import * as ProjectService from "../src/project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../src/project/ProjectSetupScriptRunner.ts";
 import * as RepositoryIdentityResolver from "../src/project/RepositoryIdentityResolver.ts";
-import * as T3ProjectFileLoader from "../src/project/T3ProjectFileLoader.ts";
+import * as CookieProjectFileLoader from "../src/project/CookieProjectFileLoader.ts";
 import * as WorktreeSetupTracker from "../src/project/WorktreeSetupTracker.ts";
 import * as DocumentText from "../src/provider/DocumentText.ts";
 import * as ProviderInstallationGate from "../src/provider/ProviderInstallationGate.ts";
@@ -211,7 +211,7 @@ export function makeWireBenchmarkServicesLayer(input: WireBenchmarkServicesInput
     FetchHttpClient.layer,
     SqlitePersistence.layerMemory,
     ServerConfigModule.layerTest(input.terminalCwd, {
-      prefix: `t3-wire-bench-cfg-${input.mode}-`,
+      prefix: `cookie-wire-bench-cfg-${input.mode}-`,
     }),
     ManagedPolicy.layerTest(),
     FeatureFlags.layer,
@@ -230,7 +230,7 @@ export function makeWireBenchmarkServicesLayer(input: WireBenchmarkServicesInput
     DesktopTelemetryReceiver.layerTest(),
     ProcessRunner.layer,
     WorkspacePaths.layer,
-    T3ProjectFileLoader.layer,
+    CookieProjectFileLoader.layer,
     McpProviderSessions.layer,
     EventLoopMonitor.layer,
     ServerLifecycleEvents.layer,

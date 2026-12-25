@@ -4,8 +4,8 @@ import type {
   PullRequestComment,
   PullRequestReviewerCandidate,
   PullRequestReviewerCandidateList,
-} from "@t3tools/contracts/pullRequest";
-import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@cookie-code/contracts/pullRequest";
+import { foldPullRequestCompletionSearch } from "@cookie-code/shared/pullRequestComposerTrigger";
 
 /** A host's current approver list takes precedence over commit dates in reviewer summaries. */
 export function pullRequestReviewFreshness(review: PullRequestComment, newestCommitTime: number) {

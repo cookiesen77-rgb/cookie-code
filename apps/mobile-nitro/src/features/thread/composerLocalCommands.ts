@@ -1,20 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
-import { FORK_UNAVAILABLE } from "@t3tools/client-runtime/state/composer-dispatch";
-import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/models";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { FORK_UNAVAILABLE } from "@cookie-code/client-runtime/state/composer-dispatch";
+import { threadRuntimeIsActive } from "@cookie-code/client-runtime/state/models";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+} from "@cookie-code/client-runtime/state/runtime";
+import { deriveThreadTitleSeed } from "@cookie-code/client-runtime/operations";
 import {
   type CodexFeedbackSubmission,
   resolveLatestForkTarget,
   submitCodexFeedback,
-} from "@t3tools/client-runtime/state/threads";
+} from "@cookie-code/client-runtime/state/threads";
 import {
   FORGET_SIDE_CHAT_ATTEMPT,
   FORGET_SIDE_CHAT_WARNING,
@@ -22,17 +22,17 @@ import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
   sideChatTurnKey,
-} from "@t3tools/client-runtime/unconfirmed-side-chat-fork";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import { CommandId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { stripAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { orchestrationV2WorktreePending } from "@t3tools/shared/orchestrationV2ThreadError";
-import { hasProviderUsageLimits } from "@t3tools/shared/usageLimits";
+} from "@cookie-code/client-runtime/unconfirmed-side-chat-fork";
+import { AuthOrchestrationOperateScope } from "@cookie-code/contracts/auth";
+import { CommandId, MessageId, ThreadId } from "@cookie-code/contracts/baseSchemas";
+import type { ChatAttachment } from "@cookie-code/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@cookie-code/contracts/composerContext";
+import type { ScopedThreadRef } from "@cookie-code/contracts/environment";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import type { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
+import { stripAttachmentOnlyBootstrapPrompt } from "@cookie-code/shared/composerContextReferences";
+import { orchestrationV2WorktreePending } from "@cookie-code/shared/orchestrationV2ThreadError";
+import { hasProviderUsageLimits } from "@cookie-code/shared/usageLimits";
 import * as Atom from "effect/reactivity/Atom";
 import { useNavigation } from "nitro-ui-navigation";
 import { msg } from "gt-i18n";
@@ -41,7 +41,7 @@ import { confirm, showAlert } from "../../ui/uikit.ts";
 import { useForkFromRun } from "./ForkButton.tsx";
 import { useThreadPicks } from "../modelPicker/ModelPicker.tsx";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
-import { randomUUID, t3Platform } from "../../platform/native.ts";
+import { randomUUID, cookiePlatform } from "../../platform/native.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { useEnvironmentScope } from "../../state/server.ts";
 import {
@@ -125,7 +125,9 @@ export function useComposerLocalCommands(
         : shell === null || config === null
           ? m(msg("Side chats are not ready yet. Try again in a moment."))
           : config.environment.capabilities.sideChats !== true
-            ? m(msg`Update this environment's ${{ product: "T3 Code" }} server to use side chats.`)
+            ? m(
+                msg`Update this environment's ${{ product: "Cookie Code" }} server to use side chats.`,
+              )
             : worktreePending
               ? m(msg("Available once the thread's worktree is set up."))
               : null;
@@ -172,9 +174,9 @@ function waitForThreadShell(ref: ScopedThreadRef): Promise<boolean> {
 }
 
 const unconfirmedForks = makeUnconfirmedSideChatForks(() => ({
-  getItem: (key) => t3Platform().getSecureItem(key) ?? null,
-  setItem: (key, value) => t3Platform().setSecureItem(key, value),
-  removeItem: (key) => t3Platform().removeSecureItem(key),
+  getItem: (key) => cookiePlatform().getSecureItem(key) ?? null,
+  setItem: (key, value) => cookiePlatform().setSecureItem(key, value),
+  removeItem: (key) => cookiePlatform().removeSecureItem(key),
 }));
 
 // An interrupted command squashes to Effect's own wording, so it keeps the fallback.

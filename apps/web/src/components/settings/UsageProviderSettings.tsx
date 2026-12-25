@@ -1,6 +1,6 @@
-import { usageSourceKindLabel } from "@t3tools/client-runtime/usage-sources";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { UnifiedSettings } from "@t3tools/contracts/settings";
+import { usageSourceKindLabel } from "@cookie-code/client-runtime/usage-sources";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { UnifiedSettings } from "@cookie-code/contracts/settings";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";

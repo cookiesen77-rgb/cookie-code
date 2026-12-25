@@ -5,7 +5,7 @@ import {
   WbDaemonManifest,
   WbDaemonResponse,
   type WbPingResult,
-} from "@t3tools/wb-contracts/daemon";
+} from "@cookie-code/wb-contracts/daemon";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

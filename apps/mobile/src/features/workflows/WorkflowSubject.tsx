@@ -3,9 +3,9 @@ import {
   workflowReferenceLabel,
   workflowReferencePullRequest,
   workflowReferenceThreadId,
-} from "@t3tools/client-runtime/workflows";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { WorkflowRunSubject } from "@t3tools/contracts/workflow";
+} from "@cookie-code/client-runtime/workflows";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
+import type { WorkflowRunSubject } from "@cookie-code/contracts/workflow";
 import { StackActions, useNavigation } from "@react-navigation/native";
 
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";

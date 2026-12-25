@@ -5,28 +5,28 @@ import {
   ProjectId,
   ThreadId,
   type RunId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@cookie-code/contracts/baseSchemas";
 import {
   COMPOSER_CONTEXT_MAX_RECORDS,
   OrchestrationMessageContext,
   type ComposerContextRecord,
-} from "@t3tools/contracts/composerContext";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@cookie-code/contracts/composerContext";
+import { ModelSelection } from "@cookie-code/contracts/modelSelection";
+import { RuntimeMode } from "@cookie-code/contracts/providerPolicy";
 import {
   mergeSavedDraftAttachments,
   readSavedDrafts,
   UnreadableSavedDraft,
-} from "@t3tools/client-runtime/state/saved-drafts";
+} from "@cookie-code/client-runtime/state/saved-drafts";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
+} from "@cookie-code/shared/composerContextReferences";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 
-import { t3Platform } from "../platform/native.ts";
+import { cookiePlatform } from "../platform/native.ts";
 import { discardAttachmentFiles, SavedDraftAttachment } from "./attachmentCache.ts";
 import { appAtomRegistry } from "./registry.ts";
 import { clearWhenEnvironmentRemoved } from "../connection/environmentOwnedData.ts";
@@ -138,7 +138,7 @@ function mergeNewChatPicks(
 }
 
 function load() {
-  loading ??= t3Platform()
+  loading ??= cookiePlatform()
     .readCacheFile(DRAFTS_FILE)
     .catch(() => undefined)
     .then((raw) => {
@@ -219,7 +219,7 @@ function save() {
               ],
         ),
       );
-      return t3Platform().writeCacheFile(
+      return cookiePlatform().writeCacheFile(
         DRAFTS_FILE,
         encodeDocument({
           version: 1,

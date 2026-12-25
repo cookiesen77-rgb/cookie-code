@@ -1,10 +1,10 @@
-import { type AccessPairingLink } from "@t3tools/client-runtime/environment-access";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { type AccessPairingLink } from "@cookie-code/client-runtime/environment-access";
+import { thrownErrorMessage } from "@cookie-code/client-runtime/errors";
+import type { EnvironmentId } from "@cookie-code/contracts/baseSchemas";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@cookie-code/client-runtime/state/runtime";
 import { type M, msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 
@@ -57,7 +57,7 @@ export function ConnectDeviceApprovalSettings({
   };
 
   return (
-    <SettingsSection id="connect-devices" title={gt`T3 Connect devices`}>
+    <SettingsSection id="connect-devices" title={gt`Cookie Connect devices`}>
       {requests.map((request) => {
         const connectRequest = request.connectDeviceRequest;
         if (!connectRequest) return null;

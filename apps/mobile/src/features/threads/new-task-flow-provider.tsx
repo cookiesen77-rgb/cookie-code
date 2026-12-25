@@ -1,26 +1,31 @@
 import { ActiveNewTaskContext, ActiveNewTaskEnvironmentContext } from "../../state/active-new-task";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { orderPinnedEnvironmentsFirst } from "@cookie-code/client-runtime/state/presentation";
+import { errorDisplayMessage } from "@cookie-code/client-runtime/errors";
 import { mSource, msg, useMessages } from "gt-react-native";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
-import { normalizeSelectionOptions, trimMessageText } from "@t3tools/shared/model";
+import { resolveNewThreadModelSelection } from "@cookie-code/shared/usageLimits";
+import { normalizeSelectionOptions, trimMessageText } from "@cookie-code/shared/model";
 import { subscribeAppActive } from "../../lib/appState";
 import { useNowMinuteMs } from "../../lib/clock";
 import type { MessageResolver } from "../../i18n/messages";
 import * as Dialog from "../../components/ui/Dialog";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { type EnvironmentId, CommandId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { repositoryGroupingKeyOf } from "@t3tools/contracts/environment";
-import type { ProviderOptionSelection } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import {
+  type EnvironmentId,
+  CommandId,
+  MessageId,
+  ThreadId,
+} from "@cookie-code/contracts/baseSchemas";
+import { repositoryGroupingKeyOf } from "@cookie-code/contracts/environment";
+import type { ProviderOptionSelection } from "@cookie-code/contracts/model";
+import type { ModelSelection } from "@cookie-code/contracts/modelSelection";
 import {
   type RuntimeMode,
   DEFAULT_PROVIDER_INTERACTION_MODE,
-} from "@t3tools/contracts/providerPolicy";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { threadContextsOutsideEnvironment } from "@t3tools/shared/composerContextReferences";
-import { isTriagePrompt, replaceTriagePlaybookLink } from "@t3tools/shared/triagePrompt";
+} from "@cookie-code/contracts/providerPolicy";
+import type { ServerProvider } from "@cookie-code/contracts/server";
+import { threadContextsOutsideEnvironment } from "@cookie-code/shared/composerContextReferences";
+import { isTriagePrompt, replaceTriagePlaybookLink } from "@cookie-code/shared/triagePrompt";
 import * as Arr from "effect/Array";
 import * as Function from "effect/Function";
 
@@ -73,13 +78,13 @@ import {
   useRemoteConnectionStatus,
   useSavedRemoteConnections,
 } from "../../state/use-remote-environment-registry";
-import { availableScratchWorkspaceRoot } from "@t3tools/client-runtime/operations/projects";
+import { availableScratchWorkspaceRoot } from "@cookie-code/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { readRefExists, type VcsRef } from "@t3tools/client-runtime/state/vcs";
+} from "@cookie-code/client-runtime/state/runtime";
+import { EnvironmentProject } from "@cookie-code/client-runtime/state/shell";
+import { readRefExists, type VcsRef } from "@cookie-code/client-runtime/state/vcs";
 import {
   buildHomeProjectScopes,
   sortHomeProjectScopes,
@@ -115,7 +120,7 @@ import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
   type WorktreeRepositorySelection,
-} from "@t3tools/client-runtime/state/thread-repositories";
+} from "@cookie-code/client-runtime/state/thread-repositories";
 
 type WorkspaceMode = "local" | "worktree";
 
@@ -360,7 +365,7 @@ export function NewTaskFlowProvider(
     props.active !== false && selectedProject !== null
       ? `${flowKey}:${scopedProjectKey(selectedProject.environmentId, selectedProject.id)}`
       : null;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- this provider keeps the t3.json query mounted between drafts, so a failed read is retried when navigation opens a draft or its project changes
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- this provider keeps the cookie-code.json query mounted between drafts, so a failed read is retried when navigation opens a draft or its project changes
   useEffect(() => {
     if (openFlowProject !== null) retryFailedProjectFile();
   }, [openFlowProject]);
@@ -964,11 +969,11 @@ export function NewTaskFlowProvider(
   const offersNoRepositoryChoice =
     workspaceMode === "worktree" && worktreeRepositoryChoices?.length === 0;
   const refreshRepositoryChoices = useEffectEvent(refreshWorktreeRepositoryChoices);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a hidden repository picker has nothing to press; re-read the folders when it is offered, as a repository may have had its first commit since
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- a hidden repository picker has nothing to press; re-read the folders when it is offered, as a repository may have had its first commit since
   useEffect(() => {
     if (offersNoRepositoryChoice) refreshRepositoryChoices();
   }, [offersNoRepositoryChoice]);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to the app's return to re-read folders changed outside the app, whatever workspace mode the draft holds
+  // oxlint-disable-next-line cookie-code/no-unreasoned-state-sync -- subscribes to the app's return to re-read folders changed outside the app, whatever workspace mode the draft holds
   useEffect(() => {
     if (!awaitsRepositoryChoice) return;
     return subscribeAppActive(() => refreshRepositoryChoices());

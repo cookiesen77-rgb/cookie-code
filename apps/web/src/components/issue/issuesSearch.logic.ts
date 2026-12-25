@@ -1,8 +1,11 @@
-import { pullRequestFilterProjects } from "@t3tools/client-runtime/pull-request-project-filter";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ISSUE_LIST_MAX_EXCLUDED_PROJECTS, type IssueListInput } from "@t3tools/contracts/issue";
-import type { IssueListTarget } from "@t3tools/client-runtime/state/issues";
+import { pullRequestFilterProjects } from "@cookie-code/client-runtime/pull-request-project-filter";
+import type { EnvironmentProject } from "@cookie-code/client-runtime/state/models";
+import type { EnvironmentId, ProjectId } from "@cookie-code/contracts/baseSchemas";
+import {
+  ISSUE_LIST_MAX_EXCLUDED_PROJECTS,
+  type IssueListInput,
+} from "@cookie-code/contracts/issue";
+import type { IssueListTarget } from "@cookie-code/client-runtime/state/issues";
 
 import { boundIssueFilterText } from "./issueListPreferences";
 import type { IssuesSearch } from "./IssuesPage";
