@@ -220,6 +220,9 @@ it.layer(NodeServices.layer)("cookie-code install", (it) => {
           provide(installCli().pipe(Effect.provideService(HostProcess.Platform, "win32")), {
             PATH,
           });
+        // A case-insensitive disk (NTFS, APFS) answers the earlier `.EXE` probe for cookie-code.exe.
+        const assertSameWindowsPath = (actual: string | undefined, expected: string) =>
+          assert.equal(actual?.toLowerCase(), expected.toLowerCase());
         const viaJunction = yield* windowsOnPath(`${binJunction};${otherWinBin}`);
         assert.isTrue(viaJunction.onPath);
         assert.isUndefined(viaJunction.shadowedBy);
@@ -240,7 +243,7 @@ it.layer(NodeServices.layer)("cookie-code install", (it) => {
         assert.isUndefined(viaJunctionCased.shadowedBy);
         const shadowedWin = yield* windowsOnPath(`${otherWinBin};${binJunction}`);
         assert.isFalse(shadowedWin.onPath);
-        assert.equal(shadowedWin.shadowedBy, path.join(otherWinBin, "cookie-code.exe"));
+        assertSameWindowsPath(shadowedWin.shadowedBy, path.join(otherWinBin, "cookie-code.exe"));
         // A higher-precedence cookie-code.exe in binDir (direct or junctioned) still shadows cookie-code.cmd.
         const directBinDir = path.join(root, "bin");
         const sameDirExe = path.join(directBinDir, "cookie-code.exe");
@@ -248,7 +251,10 @@ it.layer(NodeServices.layer)("cookie-code install", (it) => {
         for (const candidateDir of [binJunction, directBinDir]) {
           const shadowedSameDir = yield* windowsOnPath(`${candidateDir};${otherWinBin}`);
           assert.isFalse(shadowedSameDir.onPath);
-          assert.equal(shadowedSameDir.shadowedBy, path.join(candidateDir, "cookie-code.exe"));
+          assertSameWindowsPath(
+            shadowedSameDir.shadowedBy,
+            path.join(candidateDir, "cookie-code.exe"),
+          );
           const cmdFirst = yield* provide(
             installCli().pipe(Effect.provideService(HostProcess.Platform, "win32")),
             { PATH: `${candidateDir};${otherWinBin}`, PATHEXT: ".CMD;.EXE" },
