@@ -1,0 +1,21 @@
+{
+  "name": "@t3tools/wb-core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./home": "./src/home.ts",
+    "./applyEnvAliases": "./src/applyEnvAliases.ts",
+    "./WbClient": "./src/WbClient.ts"
+  },
+  "scripts": {
+    "test": "vp test run --config ../../vite.config.ts --dir ."
+  },
+  "dependencies": {
+    "@t3tools/wb-contracts": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
