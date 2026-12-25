@@ -334,7 +334,7 @@ describe("hosted thread links", () => {
     expect(link).toBe("https://app.pvvvv.cc/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E");
     expect(parseThreadLinkHref(link)).toEqual({ ...thread, hosted: true });
     expect(hostedThreadLink(thread, "https://preview.pvvvv.cc/")).toMatch(
-      /^https:\/\/preview\.cookie-code\.codes\/threads\//,
+      /^https:\/\/preview\.pvvvv\.cc\/threads\//,
     );
 
     const literal = ref("local", "task%3A1");

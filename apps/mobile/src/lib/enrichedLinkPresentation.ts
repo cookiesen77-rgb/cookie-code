@@ -69,7 +69,7 @@ export function threadChipTargets(
   const targets = new Map<string, ThreadChipTarget>();
   if (hasThreadLinks(markdown)) {
     for (const [, href = ""] of markdown.matchAll(
-      /\]\(<?(cookie-thread:\/\/v[12]\/[^\s>)]+)>?\)/g,
+      /\]\(<?(cookie-code-thread:\/\/v[12]\/[^\s>)]+)>?\)/g,
     )) {
       const link = parseThreadLinkHref(href);
       if (link) {

@@ -249,6 +249,55 @@ function renderAscii(geometry, size, inset) {
   return canvas;
 }
 
+function renderAsciiSvg(geometry, size, inset) {
+  const { stops } = geometry;
+  const { x1, y1, x2, y2 } = geometry.gradient;
+  const body = size - inset * 2;
+  const columns = columnsForSize(size);
+  const cell = body / columns;
+  const scale = Math.max(1, Math.floor(cell / FONT_HEIGHT));
+  const rects = [];
+  for (let gy = 0; gy < columns; gy++) {
+    for (let gx = 0; gx < columns; gx++) {
+      let hits = 0;
+      for (let sy = 0; sy < SUB_SAMPLES; sy++) {
+        for (let sx = 0; sx < SUB_SAMPLES; sx++) {
+          const px = inset + gx * cell + ((sx + 0.5) / SUB_SAMPLES) * cell;
+          const py = inset + gy * cell + ((sy + 0.5) / SUB_SAMPLES) * cell;
+          const point = sampleIntoGeometry(geometry, size, inset, px, py);
+          if (isInsideMark(geometry, point.svgX, point.svgY)) hits++;
+        }
+      }
+      if (hits === 0) continue;
+      const coverage = hits / (SUB_SAMPLES * SUB_SAMPLES);
+      const glyphKey = RAMP[Math.min(RAMP.length - 1, Math.ceil(coverage * (RAMP.length - 1)))];
+      const glyph = GLYPHS[glyphKey];
+      if (!glyph) continue;
+      const left = inset + gx * cell + (cell - 5 * scale) / 2;
+      const top = inset + gy * cell + (cell - FONT_HEIGHT * scale) / 2;
+      for (let row = 0; row < FONT_HEIGHT; row++) {
+        for (let col = 0; col < 5; col++) {
+          if (glyph[row][col] !== "#") continue;
+          rects.push(
+            `<rect x="${(left + col * scale).toFixed(2)}" y="${(top + row * scale).toFixed(2)}" width="${scale}" height="${scale}"/>`,
+          );
+        }
+      }
+    }
+  }
+  const stopTags = stops
+    .map(
+      (stop) =>
+        `<stop offset="${stop.offset}" stop-color="#${stop.color.map((c) => c.toString(16).padStart(2, "0")).join("")}"/>`,
+    )
+    .join("");
+  return (
+    `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="none" xmlns="http://www.w3.org/2000/svg">` +
+    `<defs><linearGradient id="ck-r" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stopTags}</linearGradient></defs>` +
+    `<g fill="url(#ck-r)">${rects.join("")}</g></svg>\n`
+  );
+}
+
 function renderIcon(geometry, size, inset) {
   return size >= 48 ? renderAscii(geometry, size, inset) : renderRaster(geometry, size, inset);
 }
@@ -350,6 +399,9 @@ function main() {
       return relativePath;
     };
 
+    const textSvgPath = `${variant.dir}/app-icon.icon/Assets/text.svg`;
+    writeIcon(textSvgPath, Buffer.from(renderAsciiSvg(geometry, 128, 0)));
+    written.add(textSvgPath);
     emitPng(`${variant.prefix}ios-1024.png`, 1024, 0);
     emitPng(`${variant.prefix}macos-1024.png`, 1024, 100);
     emitPng(`${variant.prefix}universal-1024.png`, 1024, 0);
@@ -379,6 +431,9 @@ function main() {
       }
     }
   }
+  const nitroTextSvgPath = "apps/mobile-nitro/ios/ReactNitro/AppIcon.icon/Assets/text.svg";
+  writeIcon(nitroTextSvgPath, Buffer.from(renderAsciiSvg(geometry, 128, 0)));
+  written.add(nitroTextSvgPath);
   if (written.size === 0) {
     throw new Error("没有生成任何图标");
   }

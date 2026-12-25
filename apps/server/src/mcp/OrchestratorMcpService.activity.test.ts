@@ -796,7 +796,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
         const read = { threadId: parentThreadId, itemId: replyId, maxCharsPerItem: 1_500 };
         const page = (yield* service.readThread(makeScope(), read)).items[0]!;
         expect(page.text).toContain("冬も追加してください。\n\n<assistant_citations>");
-        expect(page.text).not.toContain("cookie-citation://");
+        expect(page.text).not.toContain("cookie-code-citation://");
         expect(page.textTruncated).toBe(true);
         const rest = yield* service.readThread(makeScope(), {
           ...read,

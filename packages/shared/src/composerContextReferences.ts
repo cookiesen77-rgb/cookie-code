@@ -19,7 +19,7 @@ import { expandAssistantCitationsForProvider } from "./assistantCitations.ts";
 import { graphemeCutIndex, trimCutPrefix } from "./String.ts";
 import { replaceThreadLinks, threadLinkCandidates, threadLinkLabelText } from "./threadLinks.ts";
 
-const CONTEXT_PROTOCOL = "cookie-context:";
+const CONTEXT_PROTOCOL = "cookie-code-context:";
 const COMPOSER_CONTEXT_HREF_PREFIX = `${CONTEXT_PROTOCOL}//v1/`;
 const CONTEXT_KIND_PATTERN = /^[a-z][a-z0-9-]{0,39}$/;
 const CONTEXT_ID_PATTERN = /^[a-z0-9_-]{1,128}$/i;
@@ -284,7 +284,7 @@ export function collectComposerContextReferences(
   text: string,
 ): ComposerContextReferenceOccurrence[] {
   const occurrences: ComposerContextReferenceOccurrence[] = [];
-  if (!text.includes("](cookie-context:")) return occurrences;
+  if (!text.includes("](cookie-code-context:")) return occurrences;
   const firstTicks = text.indexOf("```");
   const firstTildes = text.indexOf("~~~");
   let fences: ReturnType<typeof codeRanges> | undefined;

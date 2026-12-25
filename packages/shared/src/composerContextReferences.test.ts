@@ -196,7 +196,7 @@ describe("provider projection", () => {
       `See ${citation} ok [Preview annotation: Checkout](cookie-code-context://v1/preview-annotation/ctx_p)`,
     ]) {
       const projected = projectComposerContextForProvider({ text, records: [] });
-      expect(projected).not.toContain("cookie-citation:");
+      expect(projected).not.toContain("cookie-code-citation:");
       expect(projected).toContain("See [assistant-quote-1]");
       expect(projected).toContain('"text": "Use a mutex here"');
       expect(projected).toContain('"comment": "Why not a channel?"');
