@@ -4,7 +4,7 @@ import type { ToolActivityIcon } from "@cookie-code/contracts/providerRuntime";
 import { toolActivityFaviconUrl } from "@cookie-code/shared/favicon";
 import { getProjectFaviconCacheKey } from "@cookie-code/shared/projectFavicon";
 import { use, useState } from "react";
-import { CookieWordmark } from "../CookieWordmark";
+import { CookieMark } from "../CookieMark";
 import {
   BotIcon,
   BrainIcon,
@@ -224,7 +224,7 @@ function WorkEntryIcon({ name, className }: { name: WorkEntryIconName; className
     case "device":
       return <SmartphoneIcon className={className} aria-hidden />;
     case "cookie-code":
-      return <CookieWordmark className={className} aria-hidden />;
+      return <CookieMark className={className} aria-hidden />;
     case "check":
       return <CheckIcon className={className} aria-hidden />;
     case "list-todo":

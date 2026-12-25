@@ -85,7 +85,7 @@ import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { CookieWordmark } from "../CookieWordmark";
+import { CookieMark } from "../CookieMark";
 
 export type { HandoffTimelineRun } from "@cookie-code/client-runtime/handoff";
 
@@ -194,7 +194,7 @@ export function V2LifecycleRow(props: {
     return (
       <WorkLogRow
         data-v2-item-type={item.type}
-        icon={<CookieWordmark className="size-4 text-icon-muted" aria-hidden />}
+        icon={<CookieMark className="size-4" aria-hidden />}
         label={
           item.title ? (
             <T>
