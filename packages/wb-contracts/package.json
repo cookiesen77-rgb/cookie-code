@@ -6,7 +6,7 @@
     "./daemon": "./src/daemon.ts"
   },
   "scripts": {
-    "test": "vp test run --config ../../vite.config.ts --dir . --passWithNoTests"
+    "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
     "effect": "catalog:"

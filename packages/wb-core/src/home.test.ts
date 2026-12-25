@@ -2,24 +2,64 @@ import * as NodePath from "node:path";
 
 import { describe, expect, it } from "vite-plus/test";
 
-import { configuredHome, configuredPort, isUpstreamLiveHome } from "./home.ts";
+import {
+  UpstreamHomeRefusedError,
+  computeProcessEnvPatch,
+  expandHomePath,
+  resolveCookieCodeHome,
+} from "./home.ts";
 
-describe("configuredHome", () => {
-  it("prefers COOKIE_CODE_HOME over T3CODE_HOME", () => {
-    expect(configuredHome({ COOKIE_CODE_HOME: "/a", T3CODE_HOME: "/b" })).toBe("/a");
-    expect(configuredHome({ COOKIE_CODE_HOME: "  ", T3CODE_HOME: "/b" })).toBe("/b");
-    expect(configuredHome({})).toBeUndefined();
-  });
+const path = NodePath.posix;
+const HOME = "/u";
 
-  it("prefers COOKIE_CODE_PORT over T3CODE_PORT", () => {
-    expect(configuredPort({ COOKIE_CODE_PORT: "4774", T3CODE_PORT: "3773" })).toBe("4774");
+describe("expandHomePath", () => {
+  it("expands a leading tilde and resolves relative paths", () => {
+    expect(expandHomePath("~", HOME, path)).toBe("/u");
+    expect(expandHomePath("~/work/cc", HOME, path)).toBe("/u/work/cc");
+    expect(expandHomePath("/abs", HOME, path)).toBe("/abs");
   });
 });
 
-describe("isUpstreamLiveHome", () => {
-  it("matches only the original ~/.t3", () => {
-    expect(isUpstreamLiveHome("/u/.t3/", "/u", NodePath.posix.join)).toBe(true);
-    expect(isUpstreamLiveHome("/u/.cookie-code", "/u", NodePath.posix.join)).toBe(false);
-    expect(isUpstreamLiveHome("/u/work/.t3", "/u", NodePath.posix.join)).toBe(false);
+describe("computeProcessEnvPatch", () => {
+  it("prefers COOKIE_CODE_HOME and writes it expanded", () => {
+    const patch = computeProcessEnvPatch(
+      { COOKIE_CODE_HOME: "~/cc", T3CODE_HOME: "/other" },
+      HOME,
+      path,
+    );
+    expect(patch.set.T3CODE_HOME).toBe("/u/cc");
+    expect(patch.unset).toEqual([]);
+  });
+
+  it("drops a T3CODE_HOME inherited from the original install", () => {
+    const patch = computeProcessEnvPatch({ T3CODE_HOME: "~/.t3/" }, HOME, path);
+    expect(patch.set.T3CODE_HOME).toBeUndefined();
+    expect(patch.unset).toEqual(["T3CODE_HOME"]);
+  });
+
+  it("refuses an explicit COOKIE_CODE_HOME at the original install", () => {
+    expect(() => computeProcessEnvPatch({ COOKIE_CODE_HOME: "/u/.t3" }, HOME, path)).toThrow(
+      UpstreamHomeRefusedError,
+    );
+  });
+
+  it("leaves the home unset when nothing is configured", () => {
+    const patch = computeProcessEnvPatch({}, HOME, path);
+    expect(patch.set.T3CODE_HOME).toBeUndefined();
+    expect(patch.unset).toEqual([]);
+  });
+
+  it("aliases the port and always locks telemetry off", () => {
+    const patch = computeProcessEnvPatch({ COOKIE_CODE_PORT: "4774", T3CODE_PORT: "3773" }, HOME, path);
+    expect(patch.set.T3CODE_PORT).toBe("4774");
+    expect(patch.set.T3CODE_TELEMETRY_ENABLED).toBe("false");
+  });
+});
+
+describe("resolveCookieCodeHome", () => {
+  it("falls back to ~/.cookie-code", () => {
+    expect(resolveCookieCodeHome({}, HOME, path)).toBe("/u/.cookie-code");
+    expect(resolveCookieCodeHome({ T3CODE_HOME: "/u/.t3" }, HOME, path)).toBe("/u/.cookie-code");
+    expect(resolveCookieCodeHome({ COOKIE_CODE_HOME: "/data/cc" }, HOME, path)).toBe("/data/cc");
   });
 });

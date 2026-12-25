@@ -2,6 +2,7 @@
 import * as NodeNet from "node:net";
 
 import {
+  WB_DAEMON_PROTOCOL_VERSION,
   WbDaemonManifest,
   WbDaemonResponse,
   type WbPingResult,
@@ -47,20 +48,23 @@ const pingSocket = (socketPath: string, token: string) =>
 
 /**
  * 探测本机 wb-daemon：读 `<home>/wb/daemon.json`，连 socket 发一次 ping。
- * daemon 不在（没有清单、socket 连不上、响应不对）一律返回 None，调用方据此跳过 wb 功能。
+ * daemon 不在（没有清单、协议版本不符、socket 连不上、响应不对）一律返回 None，调用方据此跳过 wb 功能。
  */
-export const probeWbDaemon = Effect.fn("WbClient.probe")(function* (home: string) {
+export const probeWbDaemon = Effect.fn("wb.probeDaemon")(function* (home: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const raw = yield* fs
     .readFileString(wbDaemonManifestPath(home, path))
     .pipe(Effect.option);
-  const manifest = Option.flatMap(raw, decodeManifest);
+  const manifest = Option.flatMap(raw, decodeManifest).pipe(
+    Option.filter((value) => value.protocolVersion === WB_DAEMON_PROTOCOL_VERSION),
+  );
   if (Option.isNone(manifest)) return Option.none<WbPingResult>();
   const line = yield* pingSocket(manifest.value.socketPath, manifest.value.token);
   return Option.flatMap(Option.fromUndefinedOr(line), decodeResponse).pipe(
     Option.flatMap((response) =>
       "result" in response ? Option.some(response.result) : Option.none<WbPingResult>(),
     ),
+    Option.filter((result) => result.protocolVersion === WB_DAEMON_PROTOCOL_VERSION),
   );
 });
