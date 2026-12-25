@@ -20,7 +20,7 @@
 ## 命名（全仓去品牌，`wb/rebrand` 起生效）
 
 - 品牌与代码标识一律是 Cookie / Cookie Code；上游留下的 `T3` / `t3code` / `t3` 字样视为漏网，见到就改，不留「不改名的范围」。
-- 对照：`@t3tools/*` → `@cookie-code/*`；`t3` CLI / 包 → `cookie-code`；`T3CODE_*` 与 `T3_*` 环境变量 → `COOKIE_CODE_*`；`~/.t3`、`.t3` → `~/.cookie-code`、`.cookie-code`；`t3.codes` / `t3.chat` / `t3.tools` → `pvvvv.cc`（子域同理）；`com.t3tools.*` → `com.cookiecode.*`；`t3.json` → `cookie-code.json`；MCP server `t3-code` / 工具 `t3_*` → `cookie-code` / `cookie_code_*`。
+- 对照：`@t3tools/*` → `@cookie-code/*`；`t3` CLI / 包 → `cookie-code`；`T3CODE_*` 与 `T3_*` 环境变量 → `COOKIE_CODE_*`；`~/.t3`、`.t3` → `~/.cookie-code`、`.cookie-code`；`t3.codes` / `t3.chat` / `t3.tools` → `pvvvv.cc`（子域同理）；`com.t3tools.*` → `com.cookiecode.*`；`t3.json` → `cookie-code.json`；MCP server `t3-code` / 工具 `t3_*` → `cookie-code` / `cookie_*`。
 - 唯一保留原样的地方：`LICENSE`、`TRADEMARK.md`、README 里的上游署名句（法律事实），以及 `packages/wb-core/src/home.ts` 拒绝 `~/.t3` 的守卫（原版在用数据）。
 
 ## 隔离（与本机原版 T3 Code 共存）
