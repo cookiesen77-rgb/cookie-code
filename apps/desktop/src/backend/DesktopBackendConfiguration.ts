@@ -715,7 +715,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
 
   const parentEnvWithoutCookieHome: Record<string, string | undefined> = {};
   for (const [key, value] of Object.entries(env)) {
-    // fork: wb-home -- 同 COOKIE_CODE_HOME：目标 home 由 preflight 决定，不继承主机侧路径。
+    // fork: wb-home -- 目标 home 由 preflight 决定，不继承主机侧的 COOKIE_CODE_HOME。
     if (key === "COOKIE_CODE_HOME") continue;
     parentEnvWithoutCookieHome[key] = value;
   }
