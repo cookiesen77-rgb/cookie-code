@@ -13,10 +13,11 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "T3 Code (Dev)" : "T3 Code (Beta)";
+// fork: wb-identity -- 产品名 Cookie Code，bundle id 改用 com.cookiecode.*。
+const APP_DISPLAY_NAME = isDevelopment ? "Cookie Code (Dev)" : "Cookie Code (Beta)";
 const APP_BUNDLE_ID = isDevelopment
-  ? `com.t3tools.t3code.dev.${devBundleIdSuffix || "local"}`
-  : "com.t3tools.t3code";
+  ? `com.cookiecode.app.dev.${devBundleIdSuffix || "local"}`
+  : "com.cookiecode.app";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["t3code-dev"] : ["t3code"];
 const LAUNCHER_VERSION = 22;
 const developmentMacIconPngPath = NodePath.join(
@@ -110,7 +111,10 @@ export function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
     ["T3CODE_PORT", environment.T3CODE_PORT],
+    ["COOKIE_CODE_PORT", environment.COOKIE_CODE_PORT],
     ["T3CODE_HOME", environment.T3CODE_HOME],
+    // fork: wb-identity -- dev 启动脚本同步转发 COOKIE_CODE_HOME，processDefaults 会展开它。
+    ["COOKIE_CODE_HOME", environment.COOKIE_CODE_HOME],
     ["T3CODE_DESKTOP_USER_DATA_DIR", environment.T3CODE_DESKTOP_USER_DATA_DIR],
     ["T3CODE_COMMIT_HASH", environment.T3CODE_COMMIT_HASH],
     ["T3CODE_OTLP_TRACES_URL", environment.T3CODE_OTLP_TRACES_URL],

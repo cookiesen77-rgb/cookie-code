@@ -72,4 +72,15 @@ describe("DesktopEnvironment", () => {
       assert.equal(production.stateDir, "/Users/alice/.cookie-code/userdata");
     }),
   );
+
+  it.effect("brands the desktop app as Cookie Code", () =>
+    Effect.gen(function* () {
+      const environment = yield* makeEnvironment();
+
+      assert.equal(environment.branding.baseName, "Cookie Code");
+      assert.equal(environment.displayName, "Cookie Code (Beta)");
+      assert.equal(environment.appUserModelId, "com.cookiecode.app");
+      assert.equal(environment.linuxDesktopEntryName, "com.cookiecode.CookieCode.desktop");
+    }),
+  );
 });

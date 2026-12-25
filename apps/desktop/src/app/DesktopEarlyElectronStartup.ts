@@ -33,7 +33,8 @@ export interface EarlyLinuxElectronOptions {
 }
 
 export const resolveLinuxDesktopEntryName = (isDevelopment: boolean): string =>
-  isDevelopment ? "com.t3tools.T3Code.Development.desktop" : "com.t3tools.T3Code.desktop";
+  // fork: wb-identity -- desktop entry 名改用 com.cookiecode.*。
+  isDevelopment ? "com.cookiecode.CookieCode.Development.desktop" : "com.cookiecode.CookieCode.desktop";
 
 const trimNonEmpty = (value: string | undefined): string | null => {
   const trimmed = value?.trim();

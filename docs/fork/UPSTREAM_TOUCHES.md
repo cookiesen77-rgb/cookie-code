@@ -33,3 +33,32 @@ fork 对 `pingdotgg/t3code` 共享文件的每一处改动都登记在这里，r
 | `apps/server/src/bin.ts` | `wb-process-defaults` | 入口最先 import `@t3tools/wb-core/processDefaults`（应用 env 补丁） |
 | `apps/desktop/src/main.ts` | `wb-process-defaults` | 主进程入口最先 import `@t3tools/wb-core/processDefaults` |
 | `scripts/dev-runner.ts` | `wb-process-defaults` | dev-runner 入口最先 import `@t3tools/wb-core/processDefaults` |
+| `apps/server/src/config.ts` | `wb-identity` | `DEFAULT_PORT` 改为 `COOKIE_CODE_DEFAULT_PORT`（4773） |
+| `apps/desktop/src/app/DesktopApp.ts` | `wb-identity` | `DEFAULT_DESKTOP_BACKEND_PORT` 改为 `COOKIE_CODE_DEFAULT_PORT`（4773） |
+| `apps/desktop/src/app/DesktopEnvironment.ts` | `wb-identity` | `APP_BASE_NAME` 改 Cookie Code；`appUserModelId` 改 `com.cookiecode.app[.dev]` |
+| `apps/desktop/src/app/DesktopEarlyElectronStartup.ts` | `wb-identity` | Linux desktop entry 名改 `com.cookiecode.CookieCode[.Development].desktop` |
+| `apps/desktop/src/app/DesktopUserData.ts` | `wb-identity` | Chromium userData 名改 `cookie-code` / `cookie-code-dev`，去掉旧 profile 迁移，不与原版共用 |
+| `apps/desktop/package.json` | `wb-identity` | `productName` 改 `Cookie Code (Beta)` |
+| `apps/desktop/scripts/electron-launcher.mjs` | `wb-identity` | 显示名、bundle id 改 Cookie Code / `com.cookiecode.app[.dev.*]`；dev 环境脚本转发 `COOKIE_CODE_HOME` / `COOKIE_CODE_PORT` |
+| `apps/desktop/resources/linux/com.cookiecode.cookiecode.metainfo.xml` | `wb-identity` | 由 `com.t3tools.t3code.metainfo.xml` 改名并改 id / name / developer / launchable |
+| `apps/desktop/gnome-extension/captureService.js` | `wb-identity` | GNOME 扩展识别的 desktop entry 名改 `com.cookiecode.CookieCode*.SnapShot` |
+| `apps/desktop/src/snapShot/KdeSnapShot.ts` | `wb-identity` | KDE 截图 helper 的 desktop 文件名改 `com.cookiecode.CookieCode.KdeCapture.desktop` |
+| `apps/desktop/src/snapShot/linuxCaptureSession.ts` | `wb-identity` | Niri 截图接口改 `com.cookiecode.SnapShot` |
+| `apps/web/src/branding.ts` | `wb-identity` | `APP_BASE_NAME` 默认值改 `Cookie Code`（未动 i18n catalog） |
+| `apps/web/public/manifest.webmanifest` | `wb-identity` | PWA name / short_name 改 Cookie Code |
+| `scripts/build-desktop-artifact.ts` | `wb-identity` | `DESKTOP_APP_ID` 改 `com.cookiecode.app`；产品名、`StartupWMClass`、metainfo 路径同步 |
+| `apps/desktop/src/app/DesktopEnvironment.test.ts` | `wb-identity` | 同步品牌 / appId / desktop entry 断言 |
+| `apps/desktop/src/app/DesktopPreReadyPlatform.test.ts` | `wb-identity` | 同步 desktop entry 名与显示名断言 |
+| `apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts` | `wb-identity` | 同步 desktop entry 名与显示名断言 |
+| `apps/desktop/src/app/DesktopUserData.test.ts` | `wb-identity` | 改测独立 profile 解析（prod/dev/override） |
+| `apps/desktop/src/app/DesktopAppIdentity.test.ts` | `wb-identity` | 断言 userData 为 `/…/cookie-code`；同步运行时名 |
+| `apps/desktop/src/app/DesktopClerk.test.ts` | `wb-identity` | 同步 userData 夹具 `cookie-code*` |
+| `apps/desktop/src/snapShot/DesktopSnapShot.test.ts` | `wb-identity` | 同步显示名与 desktop entry 夹具 |
+| `apps/desktop/src/snapShot/HyprlandSnapShot.test.ts` | `wb-identity` | 同步显示名夹具 |
+| `apps/desktop/src/snapShot/LinuxSnapShot.test.ts` | `wb-identity` | 同步显示名夹具 |
+| `apps/desktop/src/snapShot/NiriSnapShot.test.ts` | `wb-identity` | 同步显示名夹具 |
+| `apps/desktop/src/snapShot/CaptureShortcutConfig.test.ts` | `wb-identity` | 同步显示名夹具 |
+| `apps/desktop/src/snapShot/PortalCaptureShortcut.test.ts` | `wb-identity` | 同步显示名夹具 |
+| `apps/desktop/src/snapShot/captureConfigEdit.test.ts` | `wb-identity` | 同步显示名夹具 |
+| `apps/desktop/src/snapShot/snapShot.test.ts` | `wb-identity` | 同步显示名夹具 |
+| `scripts/build-desktop-artifact.test.ts` | `wb-identity` | 同步 appId / keychain group 断言 |

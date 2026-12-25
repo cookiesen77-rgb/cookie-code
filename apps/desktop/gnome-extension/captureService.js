@@ -1,6 +1,7 @@
+// fork: wb-identity -- 与 com.cookiecode.* desktop entry 对齐。
 export const CLIENT_NAMES = [
-  "com.t3tools.T3Code.SnapShot",
-  "com.t3tools.T3Code.Development.SnapShot",
+  "com.cookiecode.CookieCode.SnapShot",
+  "com.cookiecode.CookieCode.Development.SnapShot",
 ];
 
 export function isWaylandSession(meta) {

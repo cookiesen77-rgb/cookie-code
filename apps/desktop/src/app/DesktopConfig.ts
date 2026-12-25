@@ -14,7 +14,14 @@ export const trimmedString = (name: string) =>
   Config.String(name).pipe(Config.option, Config.map(Option.flatMap(trimNonEmptyOption)));
 
 export const homeDirectoryConfig = (name: string) =>
-  Option.orElse(trimmedString(COOKIE_CODE_HOME_ENV), () => trimmedString(name));
+  Config.all({
+    cookieCodeHome: trimmedString(COOKIE_CODE_HOME_ENV),
+    upstreamHome: trimmedString(name),
+  }).pipe(
+    Config.map(({ cookieCodeHome, upstreamHome }) =>
+      Option.orElse(cookieCodeHome, () => upstreamHome),
+    ),
+  );
 
 const optionalBoolean = (name: string) =>
   Config.Boolean(name).pipe(Config.option, Config.map(Option.getOrElse(() => false)));
