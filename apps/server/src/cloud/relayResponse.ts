@@ -72,7 +72,7 @@ function recoveryHint(error: RelayProtectedError): string {
     case "RelayEnvironmentLinkLimitExceededError":
       return "Unlink an unused environment in Cookie Connect, then restart Cookie Code on this machine.";
     case "RelayAuthInvalidError":
-      return "Run `Cookie Connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `Cookie Connect logout`, then run `Cookie Connect` again. Restart Cookie Code after signing in.";
+      return "Run `cookie-code connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `cookie-code connect logout`, then run `cookie-code connect` again. Restart Cookie Code after signing in.";
     case "RelayEnvironmentLinkProofInvalidError":
       if (error.reason === "environment_key_mismatch") {
         return "Cookie Connect already has this environment linked with a different key. Unlink it in Cookie Connect, then restart Cookie Code on this machine.";

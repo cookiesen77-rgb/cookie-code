@@ -61,7 +61,7 @@ interface Setup {
   readonly service: BootService.BootServiceStatus;
   /** Null in builds without Cookie Connect. Off when Cookie Connect revoked the link. */
   readonly connect: boolean | null;
-  /** Cookie Connect revoked the link; `Cookie Connect` links again. */
+  /** Cookie Connect revoked the link; `cookie-code connect` links again. */
   readonly connectRevoked: boolean;
   readonly lan: boolean;
   /** An installed service with no COOKIE_CODE_LAN or COOKIE_CODE_HOST keeps the old default: on. */
@@ -539,12 +539,12 @@ export const connectCommand = Command.make("connect", {
     "Set up Cookie Connect for this machine. Same as `cookie-code up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
   ),
   Command.withExamples([
-    { command: "Cookie Connect", description: "Sign in here and turn on Cookie Connect." },
+    { command: "cookie-code connect", description: "Sign in here and turn on Cookie Connect." },
     {
-      command: "Cookie Connect --for you@example.com --json",
+      command: "cookie-code connect --for you@example.com --json",
       description: "Ask to join that account. Approve from a signed-in device, even hours later.",
     },
-    { command: "Cookie Connect request status", description: "Check that request." },
+    { command: "cookie-code connect request status", description: "Check that request." },
   ]),
   Command.withHandler((flags) =>
     runCloudCommand(

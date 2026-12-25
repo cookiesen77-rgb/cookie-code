@@ -29,12 +29,12 @@ import { EnvironmentSigningKey } from "./environmentKeys.ts";
 import { acquireServiceSelectionLock } from "./serviceSelectionLock.ts";
 
 /**
- * `Cookie Connect --for`: the CLI files a request and exits. The background server polls it with
+ * `cookie-code connect --for`: the CLI files a request and exits. The background server polls it with
  * proofs signed by the environment key and, once a signed-in device approves, links through the
  * normal link flow exactly once. See docs/internals/06_cookie-connect.md.
  */
 
-const RETRY_HINT = "Run `Cookie Connect --for <email>` to ask again.";
+const RETRY_HINT = "Run `cookie-code connect --for <email>` to ask again.";
 
 /** `failed` is local only: the approval was spent but this machine did not finish linking. */
 export const LocalHostRequestStatus = Schema.Union([

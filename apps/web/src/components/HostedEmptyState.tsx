@@ -92,7 +92,7 @@ function CookieConnectSteps() {
         )}
       </SetupStep>
       <SetupStep number={2}>
-        <RunOnComputer command="Cookie Connect" />
+        <RunOnComputer command="cookie-code connect" />
         {isSignedIn ? (
           <div className="mt-4 space-y-1.5">
             <CloudEnvironmentConnectRows

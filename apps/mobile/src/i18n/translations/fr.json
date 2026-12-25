@@ -7497,7 +7497,7 @@
   "99764ff16fb386f2": ["Cet appareil n’a pas la permission d’accéder à ", ["host"]],
   "7259dec7ff2606ea": ["Cookie Code sur ", ["host"], " n’a pas accepté cet appareil"],
   "c57e05d1fce802da": ["Cookie Code sur ", ["host"], " n’a pas répondu"],
-  "2c3e32ae89180dee": ["Sur ", ["host"], ", vérifiez Paramètres > Partage et accès ou exécutez `Cookie Connect status`."],
+  "b9808ba6cd7ec6e3": ["Sur ", ["host"], ", vérifiez Paramètres > Partage et accès ou exécutez `cookie-code connect status`."],
   "8e63d05c422dbc58": "Connectez cet appareil à Internet. Cookie Code se reconnecte tout seul.",
   "3be8eeb0a6155351": "Patientez un instant. Cookie Code réessaie tout seul.",
   "653fb78c580768df": "Si l’attente se prolonge, rechargez ou redémarrez Cookie Code sur cet appareil.",

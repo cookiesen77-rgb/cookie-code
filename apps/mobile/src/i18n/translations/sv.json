@@ -7240,7 +7240,7 @@
   "99764ff16fb386f2": ["Den här enheten har inte behörighet att komma åt ", ["host"]],
   "7259dec7ff2606ea": ["Cookie Code på ", ["host"], " godtog inte den här enheten"],
   "c57e05d1fce802da": ["Cookie Code på ", ["host"], " svarade inte"],
-  "2c3e32ae89180dee": ["Öppna Inställningar > Delning och åtkomst på ", ["host"], " eller kör `Cookie Connect status`."],
+  "b9808ba6cd7ec6e3": ["Öppna Inställningar > Delning och åtkomst på ", ["host"], " eller kör `cookie-code connect status`."],
   "8e63d05c422dbc58": "Anslut den här enheten till internet. Cookie Code återansluter av sig själv.",
   "3be8eeb0a6155351": "Vänta en stund. Cookie Code försöker igen av sig själv.",
   "653fb78c580768df": "Om den fortsätter att vänta, läs in igen eller starta om Cookie Code på den här enheten.",

@@ -479,7 +479,7 @@ function GateScreen({
             <p className="text-sm text-muted-foreground">{turnOnHere.reason}</p>
           ) : (
             <div className="space-y-2 text-sm">
-              <CommandBlock command="Cookie Connect link" />
+              <CommandBlock command="cookie-code connect link" />
               <p>
                 <T>
                   Restart Cookie Code on <Var>{name}</Var>.

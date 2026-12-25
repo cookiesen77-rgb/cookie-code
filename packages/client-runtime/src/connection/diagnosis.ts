@@ -189,7 +189,7 @@ function steps(
   resolve: M,
 ): string[] {
   const checkHost = resolve(
-    msg`On ${{ host }}, check Settings > Sharing & access or run \`Cookie Connect status\`.`,
+    msg`On ${{ host }}, check Settings > Sharing & access or run \`cookie-code connect status\`.`,
   );
   switch (located.cause) {
     case "offline":

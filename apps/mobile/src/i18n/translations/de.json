@@ -7669,7 +7669,7 @@
   "99764ff16fb386f2": ["Dieses Gerät hat keine Berechtigung für den Zugriff auf ", ["host"]],
   "7259dec7ff2606ea": ["Cookie Code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
   "c57e05d1fce802da": ["Cookie Code auf ", ["host"], " hat nicht geantwortet"],
-  "2c3e32ae89180dee": ["Prüfe auf ", ["host"], " Einstellungen > Freigabe & Zugriff oder führe `Cookie Connect status` aus."],
+  "b9808ba6cd7ec6e3": ["Prüfe auf ", ["host"], " Einstellungen > Freigabe & Zugriff oder führe `cookie-code connect status` aus."],
   "8e63d05c422dbc58": "Verbinde dieses Gerät mit dem Internet. Cookie Code verbindet sich von selbst neu.",
   "3be8eeb0a6155351": "Warte einen Moment. Cookie Code versucht es von selbst erneut.",
   "653fb78c580768df": "Wenn es weiter wartet, lade Cookie Code auf diesem Gerät neu oder starte es neu.",

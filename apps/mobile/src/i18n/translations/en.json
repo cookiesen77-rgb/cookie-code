@@ -6993,7 +6993,7 @@
   "99764ff16fb386f2": ["This device does not have permission to access ", ["host"]],
   "7259dec7ff2606ea": ["Cookie Code on ", ["host"], " did not accept this device"],
   "c57e05d1fce802da": ["Cookie Code on ", ["host"], " did not answer"],
-  "2c3e32ae89180dee": ["On ", ["host"], ", check Settings > Sharing & access or run `Cookie Connect status`."],
+  "b9808ba6cd7ec6e3": ["On ", ["host"], ", check Settings > Sharing & access or run `cookie-code connect status`."],
   "8e63d05c422dbc58": "Connect this device to the internet. Cookie Code reconnects on its own.",
   "3be8eeb0a6155351": "Wait a moment. Cookie Code retries on its own.",
   "653fb78c580768df": "If it keeps waiting, reload or restart Cookie Code on this device.",

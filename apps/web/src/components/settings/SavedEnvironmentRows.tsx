@@ -909,12 +909,12 @@ function ConfiguredCloudLinkRow({
       ) : linkRevoked ? (
         <SettingsRow
           title={setting("cookie-connect").title}
-          description={gt`This environment was removed from Cookie Connect. Run \`Cookie Connect link\` on the host to link it again.`}
+          description={gt`This environment was removed from Cookie Connect. Run \`cookie-code connect link\` on the host to link it again.`}
         />
       ) : (
         <SettingsRow
           title={setting("cookie-connect").title}
-          description={gt`Run \`Cookie Connect link\` on the host, then restart Cookie Code there.`}
+          description={gt`Run \`cookie-code connect link\` on the host, then restart Cookie Code there.`}
         />
       )}
       {signedOut && showSwitch ? null : (

@@ -102,14 +102,14 @@ export function classifyReachability(
     fix: string,
     hint: string | null = null,
   ): Unreachable => ({ status: "unreachable", checkedAt, cause, reason, hint, fix });
-  const restart = "Restart Cookie Code. If it stays, run `Cookie Connect` again.";
+  const restart = "Restart Cookie Code. If it stays, run `cookie-code connect` again.";
 
   if (!facts.managedTunnelConfigured) {
-    // A running server reads the link `Cookie Connect` stores only at startup.
+    // A running server reads the link `cookie-code connect` stores only at startup.
     return fail(
       "not_linked",
       "The server has not set up a Cookie Connect tunnel.",
-      "Run `Cookie Connect`, then restart Cookie Code so it applies the link.",
+      "Run `cookie-code connect`, then restart Cookie Code so it applies the link.",
     );
   }
   if (connector === null) {
@@ -188,7 +188,7 @@ export function classifyReachability(
     return fail(
       "dns_failed",
       "The Cookie Connect address no longer points to this machine's tunnel (Cloudflare error 1016). Cookie Connect may have removed this environment.",
-      "Link this environment again. Turn Cookie Connect off and on in Settings > Sharing & access, or run `Cookie Connect link` and then restart Cookie Code.",
+      "Link this environment again. Turn Cookie Connect off and on in Settings > Sharing & access, or run `cookie-code connect link` and then restart Cookie Code.",
     );
   }
   if (status !== null) {

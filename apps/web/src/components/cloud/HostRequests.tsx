@@ -195,7 +195,7 @@ function HostRequestWatcher({ accountId }: { readonly accountId: string }) {
   );
 }
 
-/** Machines asking to join this account through `Cookie Connect --for`. Hidden when there are none. */
+/** Machines asking to join this account through `cookie-code connect --for`. Hidden when there are none. */
 export function CookieConnectHostRequests() {
   const m = useMessages();
   const now = Date.parse(`${useNowMinute()}:00.000Z`);

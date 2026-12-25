@@ -7470,7 +7470,7 @@
   "99764ff16fb386f2": ["Este dispositivo não tem permissão para acessar ", ["host"]],
   "7259dec7ff2606ea": ["O Cookie Code em ", ["host"], " não aceitou este dispositivo"],
   "c57e05d1fce802da": ["O Cookie Code em ", ["host"], " não respondeu"],
-  "2c3e32ae89180dee": ["Em ", ["host"], ", verifique Configurações > Compartilhamento e acesso ou execute `Cookie Connect status`."],
+  "b9808ba6cd7ec6e3": ["Em ", ["host"], ", verifique Configurações > Compartilhamento e acesso ou execute `cookie-code connect status`."],
   "8e63d05c422dbc58": "Conecte este dispositivo à internet. O Cookie Code se reconecta sozinho.",
   "3be8eeb0a6155351": "Aguarde um momento. O Cookie Code tenta novamente sozinho.",
   "653fb78c580768df": "Se continuar aguardando, recarregue ou reinicie o Cookie Code neste dispositivo.",

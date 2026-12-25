@@ -97,7 +97,7 @@ const ensureBackgroundServer = Effect.fn("cli.connect.request_service")(function
 });
 
 /**
- * `Cookie Connect --for <email>`: files a request, makes sure the background server runs, and exits.
+ * `cookie-code connect --for <email>`: files a request, makes sure the background server runs, and exits.
  * The server links after approval, even across restarts.
  */
 export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(function* (flags: {
@@ -176,7 +176,7 @@ const describeStatus = (record: HostEnrollment.LocalHostRequest) => {
     case "expired":
     case "failed":
       return `${record.status[0]!.toUpperCase()}${record.status.slice(1)}. ${
-        record.lastError ?? "Run `Cookie Connect --for <email>` to ask again."
+        record.lastError ?? "Run `cookie-code connect --for <email>` to ask again."
       }`;
   }
 };
@@ -260,6 +260,6 @@ const requestCancelCommand = Command.make("cancel", {
 );
 
 export const connectRequestCommand = Command.make("request").pipe(
-  Command.withDescription("Check or cancel a request made with `Cookie Connect --for`."),
+  Command.withDescription("Check or cancel a request made with `cookie-code connect --for`."),
   Command.withSubcommands([requestStatusCommand, requestCancelCommand]),
 );

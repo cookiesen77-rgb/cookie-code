@@ -375,7 +375,7 @@ function formatAlertBox(text: string): string {
 }
 
 /**
- * Waits for the server that `Cookie Connect` just started to prove other devices
+ * Waits for the server that `cookie-code connect` just started to prove other devices
  * can reach it, so a broken tunnel fails setup instead of looking green.
  */
 export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(function* () {
@@ -395,7 +395,7 @@ export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(
   yield* Console.error(
     formatAlertBox(
       last === null
-        ? "✕ Could not check Cookie Connect\n  The Cookie server on this machine did not answer.\n  Fix: run `cookie-code service status`, then `Cookie Connect status`."
+        ? "✕ Could not check Cookie Connect\n  The Cookie server on this machine did not answer.\n  Fix: run `cookie-code service status`, then `cookie-code connect status`."
         : formatReachabilityFailure(last),
     ),
   );
@@ -924,7 +924,7 @@ const connectLogoutCommand = Command.make("logout", {
   ),
 );
 
-// `Cookie Connect` itself is `cookie-code up --connect`, in up.ts.
+// `cookie-code connect` itself is `cookie-code up --connect`, in up.ts.
 export const connectSubcommands = [
   connectLoginCommand,
   connectLinkCommand,

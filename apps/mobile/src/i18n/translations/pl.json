@@ -8003,7 +8003,7 @@
   "99764ff16fb386f2": ["To urządzenie nie ma uprawnień do dostępu do ", ["host"]],
   "7259dec7ff2606ea": ["Cookie Code na ", ["host"], " nie zaakceptował tego urządzenia"],
   "c57e05d1fce802da": ["Cookie Code na ", ["host"], " nie odpowiedział"],
-  "2c3e32ae89180dee": ["Na ", ["host"], " sprawdź Ustawienia > Udostępnianie i dostęp lub uruchom `Cookie Connect status`."],
+  "b9808ba6cd7ec6e3": ["Na ", ["host"], " sprawdź Ustawienia > Udostępnianie i dostęp lub uruchom `cookie-code connect status`."],
   "8e63d05c422dbc58": "Połącz to urządzenie z internetem. Cookie Code połączy się ponownie sam.",
   "3be8eeb0a6155351": "Odczekaj chwilę. Cookie Code ponowi próbę sam.",
   "653fb78c580768df": "Jeśli będzie dalej czekać, odśwież lub zrestartuj Cookie Code na tym urządzeniu.",

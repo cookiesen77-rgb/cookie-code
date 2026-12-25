@@ -6762,7 +6762,7 @@
   "99764ff16fb386f2": ["이 기기에는 ", ["host"], "에 액세스할 권한이 없습니다"],
   "7259dec7ff2606ea": [["host"], "의 Cookie Code가 이 기기를 수락하지 않았습니다"],
   "c57e05d1fce802da": [["host"], "의 Cookie Code가 응답하지 않았습니다"],
-  "2c3e32ae89180dee": [["host"], "에서 설정 > 공유 및 액세스를 확인하거나 `Cookie Connect status`를 실행하세요."],
+  "b9808ba6cd7ec6e3": [["host"], "에서 설정 > 공유 및 액세스를 확인하거나 `cookie-code connect status`를 실행하세요."],
   "8e63d05c422dbc58": "이 기기를 인터넷에 연결하세요. Cookie Code가 자동으로 다시 연결합니다.",
   "3be8eeb0a6155351": "잠시 기다리세요. Cookie Code가 자동으로 다시 시도합니다.",
   "653fb78c580768df": "계속 대기 중이면 이 기기에서 Cookie Code를 새로 고치거나 다시 시작하세요.",

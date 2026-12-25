@@ -219,7 +219,7 @@ export class CloudCliCredentialRefreshError extends Schema.TaggedError<CloudCliC
     return this.requiresLogin
       ? `Could not refresh the Cookie Connect CLI credential${
           this.oauthErrorCode === undefined ? "" : ` (OAuth error: ${this.oauthErrorCode})`
-        }. Run \`Cookie Connect login\` to authorize again.`
+        }. Run \`cookie-code connect login\` to authorize again.`
       : "Could not refresh the Cookie Connect CLI credential.";
   }
 }

@@ -6526,7 +6526,7 @@
   "99764ff16fb386f2": ["此设备没有访问 ", ["host"], " 的权限"],
   "7259dec7ff2606ea": [["host"], " 上的 Cookie Code 未接受此设备"],
   "c57e05d1fce802da": [["host"], " 上的 Cookie Code 没有响应"],
-  "2c3e32ae89180dee": ["请在 ", ["host"], " 上查看“设置 > 共享与访问”，或运行 `Cookie Connect status`。"],
+  "b9808ba6cd7ec6e3": ["请在 ", ["host"], " 上查看“设置 > 共享与访问”，或运行 `cookie-code connect status`。"],
   "8e63d05c422dbc58": "请将此设备连接到互联网。Cookie Code 会自动重新连接。",
   "3be8eeb0a6155351": "请稍等。Cookie Code 会自动重试。",
   "653fb78c580768df": "如果一直没有进展，请在此设备上重新加载或重启 Cookie Code。",
