@@ -84,6 +84,8 @@ const WorkspaceConfig = Schema.Struct({
 type WorkspaceConfig = typeof WorkspaceConfig.Type;
 
 const StageWorkspaceConfig = Schema.Struct({
+  // pnpm 12 rejects a workspace manifest without `packages`, including the single-package stage.
+  packages: Schema.Array(Schema.String),
   enableGlobalVirtualStore: Schema.optional(Schema.Boolean),
   supportedArchitectures: Schema.Struct({
     os: Schema.Array(Schema.String),
@@ -1746,6 +1748,7 @@ export function createStageWorkspaceConfig(input: {
         };
 
   return {
+    packages: ["."],
     // Staging mutates installed packages in place; never link into a shared global virtual store.
     enableGlobalVirtualStore: false,
     supportedArchitectures,
