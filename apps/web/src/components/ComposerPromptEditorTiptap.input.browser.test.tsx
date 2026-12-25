@@ -633,7 +633,7 @@ it("keeps a pasted web link beside an imported thread chip", async () => {
     editor.view.dom.dispatchEvent(new ClipboardEvent("paste", { clipboardData, cancelable: true }));
   });
   expect(serializeEditorDoc(editor.state.doc).value).toMatch(
-    /^\[Thread\]\(cookie-context:\/\/v1\/thread\/[^)]+\) and \[Setup guide\]\(https:\/\/example\.com\/setup\)$/,
+    /^\[Thread\]\(cookie-code-context:\/\/v1\/thread\/[^)]+\) and \[Setup guide\]\(https:\/\/example\.com\/setup\)$/,
   );
 });
 

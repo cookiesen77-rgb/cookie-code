@@ -192,7 +192,7 @@ describe("Antigravity Auto", () => {
         options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
       });
       for (const cookieCall of [
-        request("Run mcp_cookie-code_cookie_thread_list?"),
+        request("Run mcp_cookie-code_cookie__thread_list?"),
         request("Run mcp_cookie-code_tool_search?"),
         request("Run mcp_cookie-code_tool_call?", { name: "preview_status", arguments: {} }),
         request("MCP Tool delegate_task", { ServerName: "cookie-code", ToolName: "delegate_task" }),

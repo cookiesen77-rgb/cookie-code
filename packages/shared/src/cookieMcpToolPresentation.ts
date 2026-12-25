@@ -119,7 +119,7 @@ function tool(
 const COOKIE_CODE_MCP_SERVER_ALIASES = new Set([
   "cookie-code",
   "cookie_code",
-  "cookie-code",
+  "cookiecode",
   "cookie-code-direct",
   "cookie_code_direct",
 ]);
@@ -577,16 +577,14 @@ function parseCookieMcpToolName(value: string): string | null {
   }
 
   const namespaceMatch =
-    /^(?<server>cookie-code[-_]code[-_]direct|cookie-code|cookie_code|cookie-code)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
+    /^(?<server>cookie[-_]code[-_]direct|cookie-code|cookie_code|cookiecode)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
       label,
     );
   if (namespaceMatch?.groups) {
     return namespaceMatch.groups.tool ?? null;
   }
 
-  const prefixed = /^(?:mcp[-_]{1,2})?cookie-code[-_ ]?code(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(
-    label,
-  );
+  const prefixed = /^(?:mcp[-_]{1,2})?cookie[-_ ]?code(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(COOKIE_CODE_MCP_TOOLS, candidate)) return candidate;
   // OpenCode 2 thread prefixes can contain underscores; choose the longest known tool-name suffix.

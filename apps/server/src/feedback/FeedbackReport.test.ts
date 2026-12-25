@@ -30,7 +30,7 @@ describe("resolveFeedbackSubject", () => {
     const tools = ["cookie__feedback", "tool_search", "tool_call"];
     for (const [name, subject] of [
       ["mcp_cookie-code_tool_search", "tool_search"],
-      ["cookie-code_cookie_feedback", "cookie__feedback"],
+      ["cookie-code_cookie__feedback", "cookie__feedback"],
       ["cookie-code-direct.tool_call", "tool_call"],
       ["mcp_cookie-code_not_a_tool", "general"],
       ["cookie-code-thread_1_not_a_tool", "general"],

@@ -222,16 +222,16 @@ const COOKIE_CODE_CLI_COMMANDS: ReadonlyArray<string> = [
   "cookie-code policy settings",
   "cookie-code policy sign",
   "cookie-code triage",
-  "Cookie Connect",
-  "Cookie Connect link",
-  "Cookie Connect login",
-  "Cookie Connect logout",
-  "Cookie Connect publish",
-  "Cookie Connect request",
-  "Cookie Connect request status",
-  "Cookie Connect request cancel",
-  "Cookie Connect status",
-  "Cookie Connect unlink",
+  "cookie-code connect",
+  "cookie-code connect link",
+  "cookie-code connect login",
+  "cookie-code connect logout",
+  "cookie-code connect publish",
+  "cookie-code connect request",
+  "cookie-code connect request status",
+  "cookie-code connect request cancel",
+  "cookie-code connect status",
+  "cookie-code connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
@@ -239,8 +239,7 @@ export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `cookie-code-direct` for Cookie tools it keeps out of Code Mode.
-const COOKIE_CODE_PREFIX =
-  /^(?:mcp[-_]{1,2})?cookie-code[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
+const COOKIE_CODE_PREFIX = /^(?:mcp[-_]{1,2})?cookie[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
 
 /** The bare name of a registered Cookie tool however a provider prefixed it, else undefined. */
 export const resolveCookieToolName = (name: string, toolNames: ReadonlyArray<string>) => {

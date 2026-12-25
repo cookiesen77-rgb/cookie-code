@@ -373,7 +373,7 @@ describe("CodexAdapter runtime policy", () => {
         kind: "untrusted",
         value: "Filtered to overdue",
       });
-      assert.isDefined(withCookie.additionalContext?.["cookie_code_runtime"]);
+      assert.isDefined(withCookie.additionalContext?.["cookie__runtime"]);
     }),
   );
 });

@@ -36,7 +36,7 @@ describe("resolveCookieMcpToolPresentation", () => {
 describe("resolveCookieMcpSummaryAction", () => {
   it("summarizes an action tool by the action each call ran", () => {
     expect(
-      resolveCookieMcpSummaryAction("mcp__cookie-code__cookie_queue", { action: "list" }),
+      resolveCookieMcpSummaryAction("mcp__cookie-code__cookie__queue", { action: "list" }),
     ).toBe("queue-list");
     expect(resolveCookieMcpSummaryAction("cookie__queue", { action: "edit" })).toBe("queue-edit");
     expect(resolveCookieMcpSummaryAction("cookie__thread_transfer", { action: "status" })).toBe(
