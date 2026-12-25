@@ -1,5 +1,5 @@
 import { OtlpHeadersFromString, OtlpProtocol } from "@cookie-code/shared/observability";
-// fork: wb-home -- COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME。
+// fork: wb-home -- home 只读 COOKIE_CODE_HOME（名字由 wb-core/home 统一给出）。
 import { COOKIE_CODE_HOME_ENV } from "@cookie-code/wb-core/home";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -12,16 +12,6 @@ const trimNonEmptyOption = (value: string): Option.Option<string> => {
 
 export const trimmedString = (name: string) =>
   Config.String(name).pipe(Config.option, Config.map(Option.flatMap(trimNonEmptyOption)));
-
-export const homeDirectoryConfig = (name: string) =>
-  Config.all({
-    cookieCodeHome: trimmedString(COOKIE_CODE_HOME_ENV),
-    upstreamHome: trimmedString(name),
-  }).pipe(
-    Config.map(({ cookieCodeHome, upstreamHome }) =>
-      Option.orElse(cookieCodeHome, () => upstreamHome),
-    ),
-  );
 
 const optionalBoolean = (name: string) =>
   Config.Boolean(name).pipe(Config.option, Config.map(Option.getOrElse(() => false)));
@@ -49,7 +39,7 @@ export const DesktopConfig = Config.all({
   appDataDirectory: trimmedString("APPDATA"),
   xdgConfigHome: trimmedString("XDG_CONFIG_HOME"),
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
-  cookieHome: homeDirectoryConfig("COOKIE_CODE_HOME"),
+  cookieHome: trimmedString(COOKIE_CODE_HOME_ENV),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
   /** Development only: its own profile, so side-by-side dev windows don't share one or its lock. */
   userDataDirectoryOverride: trimmedString("COOKIE_CODE_DESKTOP_USER_DATA_DIR"),

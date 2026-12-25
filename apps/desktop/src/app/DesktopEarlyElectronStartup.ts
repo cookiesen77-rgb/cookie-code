@@ -1,5 +1,5 @@
 import { fromLenientJson } from "@cookie-code/shared/schemaJson";
-// fork: wb-home -- COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME。
+// fork: wb-home -- home 只读 COOKIE_CODE_HOME（名字由 wb-core/home 统一给出）。
 import { COOKIE_CODE_HOME_ENV } from "@cookie-code/wb-core/home";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -58,9 +58,7 @@ function resolveEarlyDesktopSettingsPath(input: {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
 }): string {
-  const cookieHome = Option.orElse(Option.fromUndefinedOr(input.env[COOKIE_CODE_HOME_ENV]), () =>
-    Option.fromUndefinedOr(input.env.COOKIE_CODE_HOME),
-  );
+  const cookieHome = Option.fromUndefinedOr(input.env[COOKIE_CODE_HOME_ENV]);
   const baseDir = resolveDesktopBaseDir({
     homeDirectory: input.homeDirectory,
     joinPath: input.joinPath,

@@ -11,10 +11,12 @@ import * as Option from "effect/Option";
 
 import * as Electron from "electron";
 import * as HostProcess from "@cookie-code/shared/HostProcess";
+// fork: wb-home -- home 只读 COOKIE_CODE_HOME（名字由 wb-core/home 统一给出）。
+import { COOKIE_CODE_HOME_ENV } from "@cookie-code/wb-core/home";
 
 import * as DesktopEarlyElectronStartup from "./DesktopEarlyElectronStartup.ts";
 import type { DesktopWaylandOutputWorkerData } from "./DesktopWaylandOutputWorker.ts";
-import { homeDirectoryConfig, trimmedString } from "./DesktopConfig.ts";
+import { trimmedString } from "./DesktopConfig.ts";
 import { resolveDesktopAppBranding } from "./DesktopEnvironment.ts";
 import {
   appImageUrlHandlerPath,
@@ -97,8 +99,7 @@ export class DesktopPreReadyElectronOptions extends Context.Service<
 
 const LinuxDesktopEntryConfig = Config.all({
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
-  // fork: wb-home -- COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME。
-  cookieHome: homeDirectoryConfig("COOKIE_CODE_HOME"),
+  cookieHome: trimmedString(COOKIE_CODE_HOME_ENV),
   launcherPath: trimmedString("COOKIE_CODE_DESKTOP_LAUNCHER_PATH"),
   appImagePath: trimmedString("APPIMAGE"),
   // electron-updater sets this on the AppImage it relaunches after installing an update.

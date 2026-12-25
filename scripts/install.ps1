@@ -7,7 +7,7 @@
 #   COOKIE_CODE_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
 #   COOKIE_CODE_VERSION           exact version to install (overrides COOKIE_CODE_CHANNEL)
-#   COOKIE_CODE_HOME         Cookie Code home directory (default: ~\.cookie-code; wins over COOKIE_CODE_HOME)
+#   COOKIE_CODE_HOME         Cookie Code home directory (default: ~\.cookie-code)
 #   COOKIE_CODE_HOME              Cookie home directory (default: ~\.cookie-code)
 #   COOKIE_CODE_INSTALL_BIN_DIR   where cookie-code.exe is linked (default: ~\.local\bin)
 #   COOKIE_CODE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
@@ -20,8 +20,7 @@ $ErrorActionPreference = "Stop"
 # fork: wb-update -- 从 Cookie Code 自己的 GitHub releases 安装。
 $repo = "cookiesen77-rgb/cookie-code"
 $baseUrl = if ($env:COOKIE_CODE_RELEASE_BASE_URL) { $env:COOKIE_CODE_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
-# fork: wb-home -- COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME，默认 ~/.cookie-code。
-$cookieHome = if ($env:COOKIE_CODE_HOME) { $env:COOKIE_CODE_HOME } elseif ($env:COOKIE_CODE_HOME) { $env:COOKIE_CODE_HOME } else { Join-Path $HOME ".cookie-code" }
+$cookieHome = if ($env:COOKIE_CODE_HOME) { $env:COOKIE_CODE_HOME } else { Join-Path $HOME ".cookie-code" }
 $binDir = if ($env:COOKIE_CODE_INSTALL_BIN_DIR) { $env:COOKIE_CODE_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }
 # Absolute, so PATH never gets a folder that changes with the working directory.
 $binDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($binDir)

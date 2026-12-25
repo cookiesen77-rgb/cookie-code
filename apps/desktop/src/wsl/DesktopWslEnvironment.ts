@@ -471,8 +471,8 @@ const formatNodePtyProbeFailureReason = (exitCode: number): string | null =>
 // Capture login-shell PATH because the server launches provider CLIs by name.
 const RESOLVED_PATH_LINE = `printf 'resolvedPath:%s\\n' "$PATH"`;
 // wsl.exe --exec skips the profile, so the server only sees a profile-exported home if passed on.
-// fork: wb-home -- COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME。
-const COOKIE_CODE_HOME_LINE = `printf 'cookieHome:%s\\n' "\${COOKIE_CODE_HOME:-\${COOKIE_CODE_HOME:-}}"`;
+// fork: wb-home -- 探测 WSL 登录 shell 的 COOKIE_CODE_HOME。
+const COOKIE_CODE_HOME_LINE = `printf 'cookieHome:%s\\n' "\${COOKIE_CODE_HOME:-}"`;
 
 const NODE_PTY_PROBE_SCRIPT = (
   linuxServerDir: string,

@@ -17,7 +17,7 @@ const shellQuote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
 
 // The runtime folder changes with every app version, so the command follows the link the backend
 // moves at each start. It reads the same home the backend does: the login shell's COOKIE_CODE_HOME,
-// then COOKIE_CODE_HOME, else ~/.cookie-code.
+// else ~/.cookie-code.
 // fork: wb-home -- 默认 home 改为 ~/.cookie-code。
 const LAUNCHER = [
   "#!/bin/sh",
@@ -25,7 +25,7 @@ const LAUNCHER = [
   // Lets the CLI name this launcher, not the versioned runtime, in the commands it suggests.
   'export COOKIE_CODE_CLI_PATH="$0"',
   // Exec the resolved folder: pruning keeps a runtime only while a process names its real path.
-  `runtime_dir=$(cd -P "\${COOKIE_CODE_HOME:-\${COOKIE_CODE_HOME:-$HOME/.cookie-code}}/wsl-runtime/${WSL_RUNTIME_CURRENT_LINK}" 2>/dev/null && pwd -P)`,
+  `runtime_dir=$(cd -P "\${COOKIE_CODE_HOME:-$HOME/.cookie-code}/wsl-runtime/${WSL_RUNTIME_CURRENT_LINK}" 2>/dev/null && pwd -P)`,
   'runtime="$runtime_dir/cookie-code"',
   'if [ -z "$runtime_dir" ] || [ ! -x "$runtime" ]; then',
   '  echo "Cookie Code has not started its server in WSL yet. Open the app once to set up this command." >&2',
@@ -69,7 +69,7 @@ export const buildWslCliCommandScript = (action: WslCliCommandAction) =>
     '  case ":$2:" in *":$1:"*|*":$1/:"*) return 0 ;; esac',
     "  return 1",
     "}",
-    "first_cookie-code() {",
+    "first_cookie_code() {",
     "  saved_ifs=$IFS",
     "  IFS=:",
     "  set -f",
@@ -84,7 +84,7 @@ export const buildWslCliCommandScript = (action: WslCliCommandAction) =>
     "report() {",
     "  path=$(login_path)",
     "  installed=$(installed_at)",
-    '  first=$(first_cookie-code "$path")',
+    '  first=$(first_cookie_code "$path")',
     "  printf 'distro:%s\\n' \"${WSL_DISTRO_NAME:-}\"",
     '  [ -z "$installed" ] || printf \'installed:%s\\n\' "$installed"',
     '  if [ -n "$first" ] && [ "$first" -ef "$installed" ]; then',
@@ -102,7 +102,7 @@ export const buildWslCliCommandScript = (action: WslCliCommandAction) =>
       ? [
           "path=$(login_path)",
           "target=$(installed_at)",
-          'first=$(first_cookie-code "$path")',
+          'first=$(first_cookie_code "$path")',
           'if [ -n "$first" ] && [ ! "$first" -ef "$target" ] && ! is_ours "$first"; then',
           '  fail "Another cookie-code at $first runs first in a new terminal. Remove it, then install again."',
           "fi",

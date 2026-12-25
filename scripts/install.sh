@@ -8,7 +8,7 @@
 #   COOKIE_CODE_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
 #   COOKIE_CODE_VERSION           exact version to install (overrides COOKIE_CODE_CHANNEL)
-#   COOKIE_CODE_HOME         Cookie Code home directory (default: ~/.cookie-code; wins over COOKIE_CODE_HOME)
+#   COOKIE_CODE_HOME         Cookie Code home directory (default: ~/.cookie-code)
 #   COOKIE_CODE_INSTALL_BIN_DIR   where the `cookie-code` command goes (default: ~/.local/bin)
 #   COOKIE_CODE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
@@ -20,19 +20,18 @@ set -eu
 # fork: wb-update -- 从 Cookie Code 自己的 GitHub releases 安装。
 repo="cookiesen77-rgb/cookie-code"
 base_url="${COOKIE_CODE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
-# fork: wb-home -- COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME，默认 ~/.cookie-code。
-cookie__home="${COOKIE_CODE_HOME:-${COOKIE_CODE_HOME:-$HOME/.cookie-code}}"
-case "$cookie__home" in
+cookie_home="${COOKIE_CODE_HOME:-$HOME/.cookie-code}"
+case "$cookie_home" in
   /*) ;;
   *)
     # Preserve cwd's trailing newlines; trim only pwd's newline and the sentinel.
-    cookie__cwd="$(pwd -P && printf .)"
-    cookie__home="${cookie__cwd%??}/$cookie__home"
+    cookie_cwd="$(pwd -P && printf .)"
+    cookie_home="${cookie_cwd%??}/$cookie_home"
     ;;
 esac
 bin_dir="${COOKIE_CODE_INSTALL_BIN_DIR:-$HOME/.local/bin}"
 # Trailing slashes would put `//` in the paths the cookie-code command guard compares.
-while [ "${cookie__home%/}" != "$cookie__home" ] && [ "$cookie__home" != / ]; do cookie__home="${cookie__home%/}"; done
+while [ "${cookie_home%/}" != "$cookie_home" ] && [ "$cookie_home" != / ]; do cookie_home="${cookie_home%/}"; done
 while [ "${bin_dir%/}" != "$bin_dir" ] && [ "$bin_dir" != / ]; do bin_dir="${bin_dir%/}"; done
 # Absolute, so the PATH hint never adds a folder that changes with the working directory.
 case "$bin_dir" in /*) ;; *) bin_dir="$PWD/$bin_dir" ;; esac
@@ -225,7 +224,7 @@ esac
 
 stem="cookie-code-${version}-${platform}-${arch}"
 archive="${stem}.tar.gz"
-versions_dir="${cookie__home}/runtime/versions"
+versions_dir="${cookie_home}/runtime/versions"
 target_dir="${versions_dir}/${version}"
 
 if [ -f "${target_dir}/cookie-code" ] && [ -x "${target_dir}/cookie-code" ] &&
@@ -284,7 +283,7 @@ launcher_script() {
   printf '%s%s%s' "$launcher_head" "${quoted%x}" "$launcher_tail"
 }
 # The executable an unedited launcher script at $1 runs; a user's own wrapper prints nothing.
-script_cookie-code() {
+script_cookie_code() {
   [ -f "$1" ] && [ ! -L "$1" ] && [ "$(wc -c < "$1")" -le 4096 ] || return 0
   contents="$(cat "$1"; printf x)"
   contents="${contents%x}"
@@ -298,7 +297,7 @@ script_cookie-code() {
 # Replace only this home's own cookie-code launchers: into its versions, or the desktop app's launcher.
 # Anything else (a user's script, a copied binary) belongs to someone else.
 # Exactly <versions>/<version>/cookie-code ($1 under $2), never another program inside a version.
-version_cookie-code() {
+version_cookie_code() {
   case "$1" in "$2"/*) ;; *) return 1 ;; esac
   case "${1#"$2"/}" in */*/*) return 1 ;; */cookie-code) return 0 ;; *) return 1 ;; esac
 }
@@ -311,7 +310,7 @@ if [ -e "${bin_dir}/cookie-code" ] || [ -L "${bin_dir}/cookie-code" ]; then
     existing="$(readlink "${bin_dir}/cookie-code" 2>/dev/null || true)"
     case "$existing" in /*) ;; *) existing="${bin_dir}/${existing}" ;; esac
   else
-    existing="$(script_cookie-code "${bin_dir}/cookie-code")"
+    existing="$(script_cookie_code "${bin_dir}/cookie-code")"
   fi
   if [ -n "$existing" ]; then
     # Through a symlinked Cookie home the path names the alias; resolve its folder to compare.
@@ -320,11 +319,11 @@ if [ -e "${bin_dir}/cookie-code" ] || [ -L "${bin_dir}/cookie-code" ]; then
     case "$existing" in
       */./* | */../* | */. | */..) ;;
       *)
-        if version_cookie-code "$existing" "$versions_dir" || version_cookie-code "$existing" "$real_versions_dir" ||
-          [ "$existing" = "${cookie__home}/bin/cookie-code" ]; then owned=true; fi
+        if version_cookie_code "$existing" "$versions_dir" || version_cookie_code "$existing" "$real_versions_dir" ||
+          [ "$existing" = "${cookie_home}/bin/cookie-code" ]; then owned=true; fi
         ;;
     esac
-    if [ -n "$existing_dir" ] && version_cookie-code "${existing_dir}/${existing##*/}" "$real_versions_dir"; then
+    if [ -n "$existing_dir" ] && version_cookie_code "${existing_dir}/${existing##*/}" "$real_versions_dir"; then
       owned=true
     fi
   fi
@@ -348,7 +347,7 @@ rm -f "$launcher_tmp"
 trap - EXIT
 # Pruning keeps what this launcher points at; a background service cannot see bin_dir otherwise.
 launcher="$(CDPATH='' cd -P -- "$bin_dir" && pwd)/cookie-code"
-launchers="${cookie__home}/runtime/launchers"
+launchers="${cookie_home}/runtime/launchers"
 grep -qxF "$launcher" "$launchers" 2>/dev/null || printf '%s\n' "$launcher" >> "$launchers"
 if "$interactive"; then printf '\r\033[2K' >&2; fi
 printf '  %sInstalled Cookie Code %s%s\n\n' "$green" "$version" "$reset" >&2
@@ -386,11 +385,11 @@ if [ -n "$path_rest" ]; then
 fi
 # A cookie-code earlier on PATH runs instead; the PATH command adds this folder last.
 # A PATH entry with a trailing slash gives `dir//cookie-code`.
-first_cookie-code="$(command -v cookie-code 2>/dev/null | tr -s / || true)"
-case "$first_cookie-code" in "" | "${bin_dir}/cookie-code") first_cookie-code= ;; esac
-if [ -n "$first_cookie-code" ]; then
+first_cookie_code="$(command -v cookie-code 2>/dev/null | tr -s / || true)"
+case "$first_cookie_code" in "" | "${bin_dir}/cookie-code") first_cookie_code= ;; esac
+if [ -n "$first_cookie_code" ]; then
   shown="$(printf '%sx' "${bin_dir}/cookie-code" | sed "s/'/'\\\\''/g")"
-  printf "  Another cookie-code at %s runs first, so run %s'%s'%s to use this one.\\n\\n" "$first_cookie-code" "$bold" "${shown%x}" "$reset"
+  printf "  Another cookie-code at %s runs first, so run %s'%s'%s to use this one.\\n\\n" "$first_cookie_code" "$bold" "${shown%x}" "$reset"
 else
   case ":${PATH}:" in
     *":${bin_dir}:"* | *":${bin_dir}/:"*) printf '  Run %scookie-code%s to use Cookie Code here, or %scookie-code up%s to use it from your other devices.\n\n' "$bold" "$reset" "$bold" "$reset" ;;

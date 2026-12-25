@@ -1,6 +1,6 @@
 # Security policy
 
-Report security vulnerabilities affecting Cookie Code or Cookie Code-operated infrastructure to
+Report security vulnerabilities affecting Cookie Code or the infrastructure we operate to
 [security@pvvvv.cc](mailto:security@pvvvv.cc). Please do not disclose them publicly until we have had
 a reasonable opportunity to investigate and remediate them.
 

@@ -14,7 +14,7 @@ const SUPPORTED = ["darwin-arm64", "linux-arm64", "linux-x64", "win32-arm64", "w
 // Well inside launchd's 20 s ExitTimeOut, which SIGKILLs only the launcher and orphans the runtime.
 const TERMINATE_GRACE_MS = 5_000;
 
-// fork: wb-home -- 与 @cookie-code/wb-core/home 一致：COOKIE_CODE_HOME 优先于 COOKIE_CODE_HOME，默认 ~/.cookie-code。
+// fork: wb-home -- 与 @cookie-code/wb-core/home 一致：读 COOKIE_CODE_HOME，默认 ~/.cookie-code。
 function cookieHome() {
   const raw = (process.env.COOKIE_CODE_HOME || "").trim();
   if (raw === "") return path.join(os.homedir(), ".cookie-code");
