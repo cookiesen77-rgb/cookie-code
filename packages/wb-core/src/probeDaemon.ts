@@ -13,15 +13,20 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
+import type { HomePathApi } from "./home.ts";
+
 const PING_TIMEOUT_MS = 1_500;
 
 const decodeManifest = Schema.decodeUnknownOption(Schema.fromJsonString(WbDaemonManifest));
 const decodeResponse = Schema.decodeUnknownOption(Schema.fromJsonString(WbDaemonResponse));
 
-export const wbDaemonDir = (home: string, path: Path.Path) => path.join(home, "wb");
-export const wbDaemonManifestPath = (home: string, path: Path.Path) =>
+// 只需要 join，daemon 进程没有 Effect 运行时，传 node:path 也要能复用同一套路径约定。
+type JoinPath = Pick<HomePathApi, "join">;
+
+export const wbDaemonDir = (home: string, path: JoinPath) => path.join(home, "wb");
+export const wbDaemonManifestPath = (home: string, path: JoinPath) =>
   path.join(wbDaemonDir(home, path), "daemon.json");
-export const wbDaemonSocketPath = (home: string, path: Path.Path) =>
+export const wbDaemonSocketPath = (home: string, path: JoinPath) =>
   path.join(wbDaemonDir(home, path), "daemon.sock");
 
 const pingSocket = (socketPath: string, token: string) =>

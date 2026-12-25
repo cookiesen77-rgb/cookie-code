@@ -6,6 +6,8 @@ const RELEASE_PACKAGE_FILES = [
   "apps/desktop/package.json",
   "apps/web/package.json",
   "packages/contracts/package.json",
+  // fork: wb-daemon -- 与 scripts/lib/tagged-source-version.ts 的列表保持一致。
+  "apps/wb-daemon/package.json",
 ];
 const VERSION_LINE = /^( {2}"version": ")[^"]*(",?)$/gm;
 

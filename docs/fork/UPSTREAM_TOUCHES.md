@@ -91,3 +91,5 @@ fork 对 `pingdotgg/t3code` 共享文件的每一处改动都登记在这里，r
 | `apps/server/src/cloud/servicePreflight.test.ts` | `wb-update` | 同步安装提示里的脚本链接 |
 | `README.md` | `wb-readme` | 改写为 Cookie Code 公开项目介绍，保留 MIT 与 T3 Code 商标/非官方声明 |
 | `assets/README.md` | `wb-icons` | 顶部注明 Cookie Code 图标由 `scripts/wb-ascii-icons.mjs` 生成，不跑上游 Icon Composer 导出 |
+| `scripts/lib/tagged-source-version.ts` | `wb-daemon` | `releasePackageFiles` 加入 `apps/wb-daemon/package.json`，让 `daemonVersion` 跟 release 对齐 |
+| `.github/scripts/set-release-version.cjs` | `wb-daemon` | `RELEASE_PACKAGE_FILES` 同步加入 `apps/wb-daemon/package.json`（与上一行同一列表，有测试校验一致） |

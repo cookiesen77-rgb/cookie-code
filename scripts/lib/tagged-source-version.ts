@@ -6,6 +6,8 @@ export const releasePackageFiles = [
   "apps/desktop/package.json",
   "apps/web/package.json",
   "packages/contracts/package.json",
+  // fork: wb-daemon -- wb-daemon 的 daemonVersion 也跟 release 对齐。
+  "apps/wb-daemon/package.json",
 ] as const;
 
 /**
