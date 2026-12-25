@@ -1,4 +1,6 @@
 import * as Option from "effect/Option";
+// fork: wb-home -- 默认数据目录改为 ~/.cookie-code。
+import { defaultCookieCodeHome } from "@t3tools/wb-core/home";
 
 export type JoinPath = (first: string, ...segments: string[]) => string;
 
@@ -16,7 +18,8 @@ export function resolveDesktopBaseDir(input: {
   readonly t3Home: Option.Option<string>;
 }): string {
   return Option.getOrElse(normalizeConfiguredBaseDir(input.t3Home), () =>
-    input.joinPath(input.homeDirectory, ".t3"),
+    // fork: wb-home -- 未配置 home 时落 ~/.cookie-code。
+    defaultCookieCodeHome(input.homeDirectory, { join: input.joinPath }),
   );
 }
 

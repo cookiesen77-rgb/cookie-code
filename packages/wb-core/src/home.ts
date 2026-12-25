@@ -47,10 +47,13 @@ export const isUpstreamLiveHome = (
 ) => resolvedPath.replace(/[\\/]+$/u, "") === path.join(homeDirectory, UPSTREAM_T3_HOME_DIR_NAME);
 
 export class UpstreamHomeRefusedError extends Error {
-  constructor(readonly home: string) {
+  readonly home: string;
+
+  constructor(home: string) {
     super(
       `Cookie Code 不能使用原版 T3 Code 的数据目录 ${home}，请把 ${COOKIE_CODE_HOME_ENV} 指向别的目录。`,
     );
+    this.home = home;
   }
 }
 

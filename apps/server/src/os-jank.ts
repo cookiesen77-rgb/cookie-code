@@ -1,4 +1,6 @@
 import * as HostProcess from "@t3tools/shared/HostProcess";
+// fork: wb-home -- 默认数据目录改为 ~/.cookie-code，避免碰原版 ~/.t3。
+import { defaultCookieCodeHome } from "@t3tools/wb-core/home";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -344,9 +346,10 @@ export const expandHomePath = Effect.fn(function* (input: string) {
 });
 
 export const resolveBaseDir = Effect.fn(function* (raw: string | undefined) {
-  const { join, resolve } = yield* Path.Path;
+  const { resolve } = yield* Path.Path;
   if (!raw || raw.trim().length === 0) {
-    return join(yield* HostProcess.HomeDirectory, ".t3");
+    // fork: wb-home -- 未配置 home 时落 ~/.cookie-code。
+    return defaultCookieCodeHome(yield* HostProcess.HomeDirectory, yield* Path.Path);
   }
   return resolve(yield* expandHomePath(raw.trim()));
 });

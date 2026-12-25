@@ -1,4 +1,6 @@
 import { OtlpHeadersFromString, OtlpProtocol } from "@t3tools/shared/observability";
+// fork: wb-home -- COOKIE_CODE_HOME 优先于 T3CODE_HOME。
+import { COOKIE_CODE_HOME_ENV } from "@t3tools/wb-core/home";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Option from "effect/Option";
@@ -10,6 +12,9 @@ const trimNonEmptyOption = (value: string): Option.Option<string> => {
 
 export const trimmedString = (name: string) =>
   Config.String(name).pipe(Config.option, Config.map(Option.flatMap(trimNonEmptyOption)));
+
+export const homeDirectoryConfig = (name: string) =>
+  Option.orElse(trimmedString(COOKIE_CODE_HOME_ENV), () => trimmedString(name));
 
 const optionalBoolean = (name: string) =>
   Config.Boolean(name).pipe(Config.option, Config.map(Option.getOrElse(() => false)));
@@ -37,7 +42,7 @@ export const DesktopConfig = Config.all({
   appDataDirectory: trimmedString("APPDATA"),
   xdgConfigHome: trimmedString("XDG_CONFIG_HOME"),
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
-  t3Home: trimmedString("T3CODE_HOME"),
+  t3Home: homeDirectoryConfig("T3CODE_HOME"),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
   /** Development only: its own profile, so side-by-side dev windows don't share one or its lock. */
   userDataDirectoryOverride: trimmedString("T3CODE_DESKTOP_USER_DATA_DIR"),

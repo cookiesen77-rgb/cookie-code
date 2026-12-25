@@ -14,9 +14,10 @@ const SUPPORTED = ["darwin-arm64", "linux-arm64", "linux-x64", "win32-arm64", "w
 // Well inside launchd's 20 s ExitTimeOut, which SIGKILLs only the launcher and orphans the runtime.
 const TERMINATE_GRACE_MS = 5_000;
 
+// fork: wb-home -- 与 @t3tools/wb-core/home 一致：COOKIE_CODE_HOME 优先于 T3CODE_HOME，默认 ~/.cookie-code。
 function t3Home() {
-  const raw = (process.env.T3CODE_HOME || "").trim();
-  if (raw === "") return path.join(os.homedir(), ".t3");
+  const raw = (process.env.COOKIE_CODE_HOME || process.env.T3CODE_HOME || "").trim();
+  if (raw === "") return path.join(os.homedir(), ".cookie-code");
   if (raw === "~") return os.homedir();
   if (raw.startsWith("~/") || raw.startsWith("~\\")) return path.join(os.homedir(), raw.slice(2));
   return path.resolve(raw);

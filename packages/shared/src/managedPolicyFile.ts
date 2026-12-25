@@ -23,6 +23,8 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
+// fork: wb-home -- 默认数据目录改为 ~/.cookie-code。
+import { defaultCookieCodeHome } from "@t3tools/wb-core/home";
 import { writeFileStringAtomically } from "./atomicWrite.ts";
 import * as HostProcess from "./HostProcess.ts";
 import { redactConfiguredUrl, redactingEveryUrlParam } from "./httpObservability.ts";
@@ -144,9 +146,9 @@ const readRemotePolicy = Effect.fn("readRemotePolicy")(function* (
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   // The desktop app keeps its own: it cannot run the server's `check`, and may run without a server.
+  // fork: wb-home -- 默认数据目录改为 ~/.cookie-code。
   const savedPath = path.join(
-    yield* HostProcess.HomeDirectory,
-    ".t3",
+    defaultCookieCodeHome(yield* HostProcess.HomeDirectory, path),
     `${check === undefined ? "desktop-" : ""}managed-policy.jwt`,
   );
   const verify = Effect.fnUntraced(function* (token: string) {

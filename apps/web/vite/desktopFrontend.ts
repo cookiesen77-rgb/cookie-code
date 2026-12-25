@@ -18,6 +18,8 @@ import {
   frontendProof,
   isDevProxiedPath,
 } from "@t3tools/shared/devProxy";
+// fork: wb-home -- 默认数据目录改为 ~/.cookie-code。
+import { defaultCookieCodeHome } from "@t3tools/wb-core/home";
 
 // Keep the private key outside Vite's served workspace. A new checkout at a reused path
 // must not inherit the trust granted to the previous one.
@@ -46,7 +48,10 @@ function worktreeKey(root: string, directory: string) {
 }
 
 export function desktopFrontendPlugin(
-  keyDirectory = NodePath.join(NodeOS.homedir(), ".t3", "frontend-keys"),
+  keyDirectory = NodePath.join(
+    defaultCookieCodeHome(NodeOS.homedir(), NodePath),
+    "frontend-keys",
+  ),
 ): Plugin {
   return {
     name: "t3code:desktop-frontend",
