@@ -2942,8 +2942,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
 
 export function resolveDesktopProductName(version: string): string {
   return resolveDesktopUpdateChannel(version) === "nightly"
-    // fork: wb-identity -- 产品名 Cookie Code。
-    ? "Cookie Code (Nightly)"
+    ? // fork: wb-identity -- 产品名 Cookie Code。
+      "Cookie Code (Nightly)"
     : (desktopPackageJson.productName ?? "Cookie Code");
 }
 

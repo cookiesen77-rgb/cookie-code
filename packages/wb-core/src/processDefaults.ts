@@ -1,4 +1,4 @@
-// oxlint-disable effecttsgo/node-builtin-import, t3code/no-global-process-runtime -- 进程入口最先执行，早于任何 Effect 运行时。
+// oxlint-disable effecttsgo/node-builtin-import -- 进程入口最先执行，早于任何 Effect 运行时。
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 

@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 
-/** 控制面协议版本：请求 / 响应结构不兼容地变化时加一；客户端遇到不同版本按 daemon 不可用处理。 */
+/** 不兼容地改请求 / 响应结构时加一；探测到版本不同按服务不可用处理。 */
 export const WB_DAEMON_PROTOCOL_VERSION = 1;
 
 /** daemon 启动时写到 `<home>/wb/daemon.json`，客户端靠它找到 socket 并拿到 token。 */

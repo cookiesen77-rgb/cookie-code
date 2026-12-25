@@ -57,15 +57,23 @@ function parseSvgGeometry(svg) {
   const stops = [...svg.matchAll(/<stop[^>]*offset="([^"]+)"[^>]*stop-color="([^"]+)"/g)].map(
     (match) => ({ offset: Number(match[1]), color: parseHex(match[2]) }),
   );
-  const gradient = /<linearGradient[^>]*x1="([^"]+)"[^>]*y1="([^"]+)"[^>]*x2="([^"]+)"[^>]*y2="([^"]+)"/.exec(svg);
+  const gradient =
+    /<linearGradient[^>]*x1="([^"]+)"[^>]*y1="([^"]+)"[^>]*x2="([^"]+)"[^>]*y2="([^"]+)"/.exec(svg);
   const ring =
     /<path[^>]*\sd="M(\d+) (\d+)a(\d+) [\d.]+ 0 1 1 0 (\d+)a(\d+) [\d.]+ 0 1 1 0-?(\d+)zM(\d+) (\d+)a(\d+) [\d.]+ 0 1 0 0 (\d+)a(\d+) [\d.]+ 0 1 0 0-?(\d+)z"/.exec(
       svg,
     );
-  const bites = [...svg.matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)"[^>]*fill="#000"/g)].map(
-    (match) => ({ x: Number(match[1]), y: Number(match[2]), r: Number(match[3]) }),
-  );
-  if (!viewBox || viewBox.length !== 4 || stops.length < 2 || !gradient || !ring || bites.length === 0) {
+  const bites = [
+    ...svg.matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)"[^>]*fill="#000"/g),
+  ].map((match) => ({ x: Number(match[1]), y: Number(match[2]), r: Number(match[3]) }));
+  if (
+    !viewBox ||
+    viewBox.length !== 4 ||
+    stops.length < 2 ||
+    !gradient ||
+    !ring ||
+    bites.length === 0
+  ) {
     throw new Error(`无法从 ${SOURCE_SVG} 解析出品牌几何参数`);
   }
   return {
@@ -162,13 +170,26 @@ function renderRaster(geometry, size, inset) {
       let hits = 0;
       for (let sy = 0; sy < SUB_SAMPLES; sy++) {
         for (let sx = 0; sx < SUB_SAMPLES; sx++) {
-          const point = sampleIntoGeometry(geometry, size, inset, x + (sx + 0.5) * step, y + (sy + 0.5) * step);
+          const point = sampleIntoGeometry(
+            geometry,
+            size,
+            inset,
+            x + (sx + 0.5) * step,
+            y + (sy + 0.5) * step,
+          );
           if (isInsideMark(geometry, point.svgX, point.svgY)) hits++;
         }
       }
       if (hits === 0) continue;
       const center = sampleIntoGeometry(geometry, size, inset, x + 0.5, y + 0.5);
-      setPixel(canvas, size, x, y, colorAt(geometry, center.svgX, center.svgY), (hits / (SUB_SAMPLES * SUB_SAMPLES)) * 255);
+      setPixel(
+        canvas,
+        size,
+        x,
+        y,
+        colorAt(geometry, center.svgX, center.svgY),
+        (hits / (SUB_SAMPLES * SUB_SAMPLES)) * 255,
+      );
     }
   }
   return canvas;
@@ -182,7 +203,6 @@ function columnsForSize(size) {
   return 8;
 }
 
-/** 大尺寸用 ASCII 字形网格表现品牌圆环；格子密度随尺寸调整。 */
 function renderAscii(geometry, size, inset) {
   const canvas = createCanvas(size);
   const body = size - inset * 2;
@@ -206,7 +226,13 @@ function renderAscii(geometry, size, inset) {
       const glyphKey = RAMP[Math.min(RAMP.length - 1, Math.ceil(coverage * (RAMP.length - 1)))];
       const glyph = GLYPHS[glyphKey];
       if (!glyph) continue;
-      const center = sampleIntoGeometry(geometry, size, inset, inset + (gx + 0.5) * cell, inset + (gy + 0.5) * cell);
+      const center = sampleIntoGeometry(
+        geometry,
+        size,
+        inset,
+        inset + (gx + 0.5) * cell,
+        inset + (gy + 0.5) * cell,
+      );
       const color = colorAt(geometry, center.svgX, center.svgY);
       const glyphWidth = 5 * scale;
       const glyphHeight = FONT_HEIGHT * scale;
@@ -327,7 +353,9 @@ function main() {
     emitPng(`${variant.prefix}ios-1024.png`, 1024, 0);
     emitPng(`${variant.prefix}macos-1024.png`, 1024, 100);
     emitPng(`${variant.prefix}universal-1024.png`, 1024, 0);
-    emitIco(variant.label === "production" ? "t3-black-windows.ico" : `${variant.prefix}windows.ico`);
+    emitIco(
+      variant.label === "production" ? "t3-black-windows.ico" : `${variant.prefix}windows.ico`,
+    );
     emitIco(`${variant.webPrefix}favicon.ico`);
     emitPng(`${variant.webPrefix}favicon-16x16.png`, 16, 0);
     emitPng(`${variant.webPrefix}favicon-32x32.png`, 32, 0);

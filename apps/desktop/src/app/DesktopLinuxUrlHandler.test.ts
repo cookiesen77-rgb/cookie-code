@@ -337,7 +337,8 @@ describe("DesktopLinuxUrlHandler", () => {
           module: "FileSystem",
           method: "writeFileString",
           description: "read-only filesystem",
-          pathOrDescriptor: "/home/alice/.local/share/applications/com.cookiecode.CookieCode.desktop",
+          pathOrDescriptor:
+            "/home/alice/.local/share/applications/com.cookiecode.CookieCode.desktop",
         }),
       });
 

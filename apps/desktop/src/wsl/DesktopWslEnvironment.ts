@@ -281,8 +281,8 @@ const sanitizeWslRuntimeId = (value: string): string => value.replace(/[^A-Za-z0
 
 const runtimeParentAssignment = (t3Home: string | null): string =>
   t3Home === null
-    // fork: wb-home -- WSL 内默认 home 改为 ~/.cookie-code；不要碰原版 ~/.t3。
-    ? 'runtime_parent="$HOME/.cookie-code/wsl-runtime"'
+    ? // fork: wb-home -- WSL 内默认 home 改为 ~/.cookie-code；不要碰原版 ~/.t3。
+      'runtime_parent="$HOME/.cookie-code/wsl-runtime"'
     : `runtime_parent=${shellQuote(`${t3Home}/wsl-runtime`)}`;
 
 // A null archive path asks for a staging directory to copy the archive into, unless the cache is ready.

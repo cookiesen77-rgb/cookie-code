@@ -48,10 +48,7 @@ function worktreeKey(root: string, directory: string) {
 }
 
 export function desktopFrontendPlugin(
-  keyDirectory = NodePath.join(
-    defaultCookieCodeHome(NodeOS.homedir(), NodePath),
-    "frontend-keys",
-  ),
+  keyDirectory = NodePath.join(defaultCookieCodeHome(NodeOS.homedir(), NodePath), "frontend-keys"),
 ): Plugin {
   return {
     name: "t3code:desktop-frontend",

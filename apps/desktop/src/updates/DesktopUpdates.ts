@@ -512,9 +512,7 @@ export const make = Effect.gen(function* () {
   // fork: wb-update -- 只认 Cookie Code 自己的 GitHub 发布源。
   const officialFeed = Option.exists(
     appUpdateYmlConfig,
-    (feed) =>
-      feed.provider === "github" &&
-      `${feed.owner}/${feed.repo}` === CLI_RELEASE_REPOSITORY,
+    (feed) => feed.provider === "github" && `${feed.owner}/${feed.repo}` === CLI_RELEASE_REPOSITORY,
   );
   // AUR also unpacks AppImages. Leave system-owned copies to their package manager.
   const userId = yield* HostProcess.UserId;

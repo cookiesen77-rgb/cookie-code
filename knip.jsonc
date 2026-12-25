@@ -50,6 +50,8 @@
         "prepare-server-compile-cache.cjs",
         "smoke-desktop-app.ts",
         "verify-windows-desktop-artifact.ts",
+        // 手动运行的图标生成器，不被任何模块 import。
+        "wb-ascii-icons.mjs",
       ],
       // The `t3` npm package's files: copied into the package, never imported.
       "ignore": ["npm-launcher/**"],

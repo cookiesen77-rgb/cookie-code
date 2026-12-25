@@ -474,9 +474,10 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePol
       }
       assert.deepEqual(yield* resolve(yield* sign(next, draft), true), draft);
 
-      const t3Home = path.join(home, ".t3");
-      for (const name of yield* fs.readDirectory(t3Home)) {
-        yield* fs.writeFileString(path.join(t3Home, name), yield* sign(user));
+      // fork: wb-home -- 默认数据目录改为 ~/.cookie-code。
+      const policyHome = path.join(home, ".cookie-code");
+      for (const name of yield* fs.readDirectory(policyHome)) {
+        yield* fs.writeFileString(path.join(policyHome, name), yield* sign(user));
       }
       assert.equal(yield* resolve(undefined), "unrestricted");
       assert.equal(yield* resolve(undefined, true), "refused");

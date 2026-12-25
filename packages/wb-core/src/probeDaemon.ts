@@ -1,4 +1,3 @@
-// oxlint-disable effecttsgo/node-builtin-import -- 控制面是一条 Unix socket 上的单行 JSON，用 node:net 足够。
 import * as NodeNet from "node:net";
 
 import {
@@ -58,9 +57,7 @@ const pingSocket = (socketPath: string, token: string) =>
 export const probeWbDaemon = Effect.fn("wb.probeDaemon")(function* (home: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const raw = yield* fs
-    .readFileString(wbDaemonManifestPath(home, path))
-    .pipe(Effect.option);
+  const raw = yield* fs.readFileString(wbDaemonManifestPath(home, path)).pipe(Effect.option);
   const manifest = Option.flatMap(raw, decodeManifest).pipe(
     Option.filter((value) => value.protocolVersion === WB_DAEMON_PROTOCOL_VERSION),
   );

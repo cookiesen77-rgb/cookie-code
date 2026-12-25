@@ -1,5 +1,3 @@
-import * as NodePath from "node:path";
-
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -9,7 +7,10 @@ import {
   resolveCookieCodeHome,
 } from "./home.ts";
 
-const path = NodePath.posix;
+const path = {
+  join: (...segments: string[]) => segments.join("/").replace(/\/+/gu, "/"),
+  resolve: (raw: string) => (raw.startsWith("/") ? raw : `/${raw}`),
+};
 const HOME = "/u";
 
 describe("expandHomePath", () => {
@@ -50,7 +51,11 @@ describe("computeProcessEnvPatch", () => {
   });
 
   it("aliases the port and always locks telemetry off", () => {
-    const patch = computeProcessEnvPatch({ COOKIE_CODE_PORT: "4774", T3CODE_PORT: "3773" }, HOME, path);
+    const patch = computeProcessEnvPatch(
+      { COOKIE_CODE_PORT: "4774", T3CODE_PORT: "3773" },
+      HOME,
+      path,
+    );
     expect(patch.set.T3CODE_PORT).toBe("4774");
     expect(patch.set.T3CODE_TELEMETRY_ENABLED).toBe("false");
   });

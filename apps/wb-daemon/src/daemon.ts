@@ -140,11 +140,7 @@ export const startWbDaemon = async (options: WbDaemonOptions): Promise<WbDaemon>
     let buffered = "";
     socket.on("data", (chunk) => {
       buffered += chunk.toString("utf8");
-      for (
-        let newline = buffered.indexOf("\n");
-        newline >= 0;
-        newline = buffered.indexOf("\n")
-      ) {
+      for (let newline = buffered.indexOf("\n"); newline >= 0; newline = buffered.indexOf("\n")) {
         const line = buffered.slice(0, newline).replace(/\r$/u, "");
         buffered = buffered.slice(newline + 1);
         const response = handleLine(line, context);
