@@ -13,7 +13,7 @@ export function printCliVersion(): void {
   const { version } = packageJson;
   process.stdout.write(
     color
-      ? `\x1b[1mt3\x1b[0m \x1b[2mv\x1b[0m\x1b[1m${version}\x1b[0m\n`
+      ? `\x1b[1mcookie-code\x1b[0m \x1b[2mv\x1b[0m\x1b[1m${version}\x1b[0m\n`
       : `cookie-code v${version}\n`,
   );
 }

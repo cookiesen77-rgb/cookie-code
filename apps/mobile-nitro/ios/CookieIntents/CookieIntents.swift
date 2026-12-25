@@ -126,7 +126,7 @@ struct CheckAgentsIntent: AppIntent {
     if agents.failed > 0 { parts.append("\(agents.failed) failed") }
     var text = parts.isEmpty ? "No agents are running." : parts.joined(separator: ". ") + "."
     // The app republishes only on change, so this is when the status last changed while it ran.
-    if let updatedAt, let date = ISO8601DateFormatter.cookie-code.date(from: updatedAt),
+    if let updatedAt, let date = ISO8601DateFormatter.cookie.date(from: updatedAt),
       Date().timeIntervalSince(date) > 600
     {
       let day: Date.FormatStyle.DateStyle = Calendar.current.isDateInToday(date) ? .omitted : .abbreviated
