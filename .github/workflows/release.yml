@@ -53,7 +53,8 @@ jobs:
   # without it and checks the variable itself.
   resolve_commit:
     name: Resolve release commit
-    if: github.repository == 'pingdotgg/t3code' && (github.event_name != 'schedule' || vars.PAUSE_NIGHTLY != 'true')
+    # fork: wb-update -- 发布仓库改为 Cookie Code 自己的仓库。
+    if: github.repository == 'cookiesen77-rgb/cookie-code' && (github.event_name != 'schedule' || vars.PAUSE_NIGHTLY != 'true')
     runs-on: blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 5
     outputs:
@@ -632,7 +633,7 @@ jobs:
       # other repositories report "dev" telemetry.
       - name: Build JS bundle
         env:
-          T3CODE_TELEMETRY_CHANNEL: ${{ github.repository == 'pingdotgg/t3code' && needs.preflight.outputs.release_channel || 'dev' }}
+          T3CODE_TELEMETRY_CHANNEL: ${{ github.repository == 'cookiesen77-rgb/cookie-code' && needs.preflight.outputs.release_channel || 'dev' }}
         run: vp run ${{ steps.bundle_build.outputs.script }}
 
       # Upload only the expected hidden file, without opting all build outputs into hidden uploads.
@@ -1167,7 +1168,7 @@ jobs:
           > [!WARNING]
           > **This is a preview build. Do not install it unless you know exactly why you are here.**
           >
-          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want T3 Code, install the [latest release](https://github.com/pingdotgg/t3code/releases/latest) or a nightly instead.
+          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want T3 Code, install the [latest release](https://github.com/cookiesen77-rgb/cookie-code/releases/latest) or a nightly instead.
 
           Built from `${{ needs.preflight.outputs.ref }}`.
           EOF
@@ -1223,7 +1224,7 @@ jobs:
   update_feed:
     name: Check the update feed
     needs: [preflight, release]
-    if: ${{ !cancelled() && github.repository == 'pingdotgg/t3code' && ((github.event_name == 'schedule' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
+    if: ${{ !cancelled() && github.repository == 'cookiesen77-rgb/cookie-code' && ((github.event_name == 'schedule' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
@@ -1288,10 +1289,11 @@ jobs:
   # archive from the GitHub Release, so it publishes only once that release
   # exists. A preview release stays a draft, whose files are not public, so
   # a preview never publishes the launcher.
+  # fork: wb-update -- fork 不发布 npm 上的 t3，关掉这个 job；需要 npm 面时另开包名。
   publish_cli:
     name: Publish CLI to npm
     needs: [preflight, build_bundle, release]
-    if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' && needs.release.result == 'success' && needs.preflight.outputs.release_channel != 'preview' }}
+    if: false
     runs-on: ubuntu-24.04 # blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 15
     # npm's trusted publisher for `t3` names this environment, which admits only
@@ -1620,7 +1622,7 @@ jobs:
           github_stars="$(
             curl --fail --silent --show-error --retry 3 \
               --header "Authorization: Bearer $GITHUB_TOKEN" \
-              "https://api.github.com/repos/pingdotgg/t3code" \
+              "https://api.github.com/repos/cookiesen77-rgb/cookie-code" \
               | jq --exit-status '.stargazers_count'
           )"
 

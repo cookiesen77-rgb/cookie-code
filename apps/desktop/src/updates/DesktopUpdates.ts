@@ -52,7 +52,7 @@ import {
   normalizeDesktopUpdateReleaseNotes,
   releaseNotesOfOfferedVersion,
 } from "./releaseNotes.ts";
-import { desktopUpdateChannelOf } from "@t3tools/shared/cliRelease";
+import { CLI_RELEASE_REPOSITORY, desktopUpdateChannelOf } from "@t3tools/shared/cliRelease"; // fork: wb-update
 import { compareSemverVersions } from "@t3tools/shared/semver";
 import {
   createInitialDesktopUpdateState,
@@ -509,9 +509,12 @@ export const make = Effect.gen(function* () {
           )
       : false;
 
+  // fork: wb-update -- 只认 Cookie Code 自己的 GitHub 发布源。
   const officialFeed = Option.exists(
     appUpdateYmlConfig,
-    (feed) => feed.provider === "github" && feed.owner === "pingdotgg" && feed.repo === "t3code",
+    (feed) =>
+      feed.provider === "github" &&
+      `${feed.owner}/${feed.repo}` === CLI_RELEASE_REPOSITORY,
   );
   // AUR also unpacks AppImages. Leave system-owned copies to their package manager.
   const userId = yield* HostProcess.UserId;

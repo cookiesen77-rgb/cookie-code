@@ -62,3 +62,30 @@ fork 对 `pingdotgg/t3code` 共享文件的每一处改动都登记在这里，r
 | `apps/desktop/src/snapShot/captureConfigEdit.test.ts` | `wb-identity` | 同步显示名夹具 |
 | `apps/desktop/src/snapShot/snapShot.test.ts` | `wb-identity` | 同步显示名夹具 |
 | `scripts/build-desktop-artifact.test.ts` | `wb-identity` | 同步 appId / keychain group 断言 |
+| `packages/shared/src/cliRelease.ts` | `wb-update` | 发布仓库常量改 `cookiesen77-rgb/cookie-code` 并导出；下载页改指向本仓库 GitHub releases |
+| `apps/desktop/src/updates/DesktopUpdates.ts` | `wb-update` | `officialFeed` 只认本仓库的 GitHub feed |
+| `apps/web/src/components/desktopUpdate.logic.ts` | `wb-update` | `DEFAULT_DESKTOP_RELEASE_REPOSITORY` 改用共享常量 |
+| `apps/web/vite.config.ts` | `wb-update` | `T3CODE_DESKTOP_UPDATE_REPOSITORY` 默认值落本仓库 |
+| `scripts/build-desktop-artifact.ts` | `wb-update` | 发布仓库兜底值改本仓库；`maintainer` / `homepage` 不再指向 T3 Tools / t3.codes |
+| `apps/server/src/cli/update.ts` | `wb-update` | 错误提示里的仓库名改用共享常量 |
+| `apps/server/src/cloud/npmRelease.ts` | `wb-update` | fork 不发布 npm `t3`，查询直接报错并指回 GitHub releases |
+| `apps/server/src/cloud/servicePreflight.ts` | `wb-update` | 安装提示的脚本链接改指向本仓库 |
+| `apps/server/src/cli/install.ts` | `wb-update` | 安装提示的脚本链接改指向本仓库 |
+| `apps/web/src/branding.ts` | `wb-update` | `DESKTOP_DOWNLOAD_URL` / `MOBILE_APP_URL` 改指向本仓库 releases |
+| `apps/web/src/lib/bootError.ts` | `wb-update` | 下载页与 issue 链接改指向本仓库 |
+| `apps/web/src/components/InstallT3Commands.tsx` | `wb-update` | 安装命令改指向本仓库的 `scripts/install.*` |
+| `apps/web/src/components/workflows/WorkflowInbox.tsx` | `wb-update` | 工作流文档链接改指向本仓库 |
+| `apps/desktop/src/app/DesktopStartupRecovery.ts` | `wb-update` | `RELEASES_URL` 改指向本仓库 releases |
+| `apps/desktop/gnome-extension/metadata.json` | `wb-update` | GNOME 扩展主页改指向本仓库 |
+| `packages/ssh/src/tunnel.ts` | `wb-update` | 远程安装提示的脚本链接改指向本仓库 |
+| `apps/server/package.json` | `wb-update` | `repository.url` 改指向本仓库 |
+| `scripts/install.sh` | `wb-update` | `repo=` 与用法/Intel Mac 提示改指向本仓库 |
+| `scripts/install.ps1` | `wb-update` | `$repo` 与用法提示改指向本仓库；补 `COOKIE_CODE_HOME` 说明 |
+| `scripts/npm-launcher/t3.mjs` | `wb-update` | 默认 release base URL 与不支持平台的提示改指向本仓库 |
+| `.github/workflows/release.yml` | `wb-update` | 仓库守卫 / 遥测 channel / 预览文案 / stars API 改本仓库；关闭上游 npm 发布 job |
+| `.github/workflows/release-desktop.yml` | `wb-update` | 遥测 channel 的仓库判定改本仓库 |
+| `scripts/install.test.ts` | `wb-update` | 同步安装器请求路径断言（本仓库） |
+| `scripts/build-desktop-artifact.test.ts` | `wb-update` | 同步发布配置断言（`cookiesen77-rgb/cookie-code`） |
+| `apps/server/src/cli/update.test.ts` | `wb-update` | 同步 releases 索引路径断言（本仓库） |
+| `apps/server/src/cloud/npmRelease.test.ts` | `wb-update` | 改为断言查询直接失败并带 GitHub releases 链接 |
+| `apps/server/src/cloud/servicePreflight.test.ts` | `wb-update` | 同步安装提示里的脚本链接 |

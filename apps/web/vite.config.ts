@@ -11,6 +11,7 @@ import * as Hash from "effect/Hash";
 import pkg from "./package.json" with { type: "json" };
 import pdfjsPkg from "pdfjs-dist/package.json" with { type: "json" };
 
+import { CLI_RELEASE_REPOSITORY } from "@t3tools/shared/cliRelease"; // fork: wb-update
 import { DEV_PROXIED_PATH_PREFIXES } from "@t3tools/shared/devProxy";
 
 import { cliTestFiles } from "../../scripts/lib/cli-test-files";
@@ -53,7 +54,8 @@ const configuredReleaseChannel =
 const configuredDesktopUpdateRepository =
   process.env.T3CODE_DESKTOP_UPDATE_REPOSITORY?.trim() ||
   process.env.GITHUB_REPOSITORY?.trim() ||
-  "";
+  // fork: wb-update -- 构建时没给仓库名，默认落 Cookie Code 自己的 releases。
+  CLI_RELEASE_REPOSITORY;
 const configuredHostedAppUrl = (() => {
   const explicitHostedAppUrl = process.env.VITE_HOSTED_APP_URL?.trim();
   if (explicitHostedAppUrl) {

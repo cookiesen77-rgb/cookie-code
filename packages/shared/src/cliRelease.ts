@@ -3,7 +3,8 @@ import * as Schema from "effect/Schema";
 
 import { compareSemverVersions } from "./semver.ts";
 
-const CLI_RELEASE_REPOSITORY = "pingdotgg/t3code";
+// fork: wb-update -- 更新源改为 Cookie Code 自己的 GitHub releases。
+export const CLI_RELEASE_REPOSITORY = "cookiesen77-rgb/cookie-code";
 export const CLI_RELEASES_PAGE_URL = `https://github.com/${CLI_RELEASE_REPOSITORY}/releases`;
 export const CLI_RELEASE_CHECKSUMS_FILE = "SHA256SUMS";
 export const CLI_RELEASE_BASE_URL_ENV = "T3CODE_RELEASE_BASE_URL";
@@ -104,9 +105,8 @@ export function desktopUpdateChannelOf(version: string): "latest" | "nightly" {
 }
 
 export function desktopDownloadPage(channel: "latest" | "nightly"): string {
-  return channel === "nightly"
-    ? "https://t3.codes/download?channel=nightly"
-    : "https://t3.codes/download";
+  // fork: wb-update -- 没有独立的下载站，直接落 GitHub releases。
+  return channel === "nightly" ? CLI_RELEASES_PAGE_URL : `${CLI_RELEASES_PAGE_URL}/latest`;
 }
 
 /**

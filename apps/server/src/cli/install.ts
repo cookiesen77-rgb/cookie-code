@@ -1,4 +1,5 @@
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { CLI_RELEASE_REPOSITORY } from "@t3tools/shared/cliRelease"; // fork: wb-update
 import { pathSetupCommand, resolveCommandPath } from "@t3tools/shared/shell";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
@@ -59,9 +60,10 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const runtime = yield* standaloneRuntime;
   const windows = platform === "win32";
   if (Option.isNone(runtime)) {
+    // fork: wb-update -- 安装命令指向本仓库的安装脚本。
     const script = windows
-      ? "irm https://t3.codes/install.ps1 | iex"
-      : "curl -fsSL https://t3.codes/install.sh | sh";
+      ? `irm https://raw.githubusercontent.com/${CLI_RELEASE_REPOSITORY}/main/scripts/install.ps1 | iex`
+      : `curl -fsSL https://raw.githubusercontent.com/${CLI_RELEASE_REPOSITORY}/main/scripts/install.sh | sh`;
     return yield* new CliInstallError({
       reason: `Only the standalone t3 can install itself. Use \`${script}\`, or Settings in the desktop app.`,
     });

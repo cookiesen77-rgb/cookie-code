@@ -1,13 +1,14 @@
 # Installs the T3 Code CLI from a GitHub Release archive on Windows. Needs
 # only PowerShell 5.1+; no Node, npm, or compiler.
 #
-#   irm https://t3.codes/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/cookiesen77-rgb/cookie-code/main/scripts/install.ps1 | iex
 #
 # Environment:
 #   T3CODE_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
 #   T3CODE_VERSION           exact version to install (overrides T3CODE_CHANNEL)
-#   T3CODE_HOME              T3 home directory (default: ~\.t3)
+#   COOKIE_CODE_HOME         Cookie Code home directory (default: ~\.cookie-code; wins over T3CODE_HOME)
+#   T3CODE_HOME              T3 home directory (default: ~\.cookie-code)
 #   T3CODE_INSTALL_BIN_DIR   where t3.exe is linked (default: ~\.local\bin)
 #   T3CODE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
@@ -16,7 +17,8 @@
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$repo = "pingdotgg/t3code"
+# fork: wb-update -- 从 Cookie Code 自己的 GitHub releases 安装。
+$repo = "cookiesen77-rgb/cookie-code"
 $baseUrl = if ($env:T3CODE_RELEASE_BASE_URL) { $env:T3CODE_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
 # fork: wb-home -- COOKIE_CODE_HOME 优先于 T3CODE_HOME，默认 ~/.cookie-code。
 $t3Home = if ($env:COOKIE_CODE_HOME) { $env:COOKIE_CODE_HOME } elseif ($env:T3CODE_HOME) { $env:T3CODE_HOME } else { Join-Path $HOME ".cookie-code" }
