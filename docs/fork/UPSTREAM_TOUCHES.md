@@ -30,3 +30,6 @@ fork 对 `pingdotgg/t3code` 共享文件的每一处改动都登记在这里，r
 | `apps/desktop/src/app/DesktopEnvironment.test.ts` | `wb-home` | 同步默认 stateDir 断言（`~/.cookie-code`） |
 | `apps/desktop/src/app/DesktopCliCommand.test.ts` | `wb-home` | 同步 WSL runtime 目录断言（`~/.cookie-code`） |
 | `apps/desktop/src/wsl/DesktopWslEnvironment.test.ts` | `wb-home` | 同步 WSL runtime 目录断言（`~/.cookie-code`） |
+| `apps/server/src/bin.ts` | `wb-process-defaults` | 入口最先 import `@t3tools/wb-core/processDefaults`（应用 env 补丁） |
+| `apps/desktop/src/main.ts` | `wb-process-defaults` | 主进程入口最先 import `@t3tools/wb-core/processDefaults` |
+| `scripts/dev-runner.ts` | `wb-process-defaults` | dev-runner 入口最先 import `@t3tools/wb-core/processDefaults` |

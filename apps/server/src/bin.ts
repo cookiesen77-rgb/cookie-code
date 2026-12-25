@@ -1,3 +1,5 @@
+// fork: wb-process-defaults -- 进程入口最先应用 COOKIE_CODE_HOME/PORT 别名与遥测关闭，再加载其它模块。
+import "@t3tools/wb-core/processDefaults";
 // oxlint-disable effecttsgo/node-builtin-import -- The service launcher starts before the CLI runtime.
 import * as NodeFS from "node:fs";
 import * as NodeModule from "node:module";

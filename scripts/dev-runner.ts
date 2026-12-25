@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+// fork: wb-process-defaults -- 进程入口最先应用 COOKIE_CODE_HOME/PORT 别名与遥测关闭。
+import "@t3tools/wb-core/processDefaults";
 import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";

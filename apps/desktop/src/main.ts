@@ -1,3 +1,5 @@
+// fork: wb-process-defaults -- 主进程入口最先应用 COOKIE_CODE_HOME/PORT 别名与遥测关闭。
+import "@t3tools/wb-core/processDefaults";
 import * as MacPermissions from "./permissions/MacPermissions.ts";
 import { handleStdioError } from "./app/stdioErrors.ts";
 
