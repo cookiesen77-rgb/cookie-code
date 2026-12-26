@@ -74,7 +74,7 @@ export const sv: Messages = {
   download: {
     title: "Ladda ned Cookie Code för macOS, Windows och Linux | Cookie Code",
     description:
-      "Ladda ned den officiella skrivbordsappen Cookie Code för macOS, Windows eller Linux, eller hämta apparna för iOS och Android. pvvvv.cc är den enda officiella webbplatsen för nedladdning.",
+      "Ladda ned den officiella skrivbordsappen Cookie Code för macOS, Windows eller Linux, eller hämta apparna för iOS och Android. code.pvvvv.cc är den enda officiella webbplatsen för nedladdning.",
     breadcrumb: "Ladda ned",
     heading: "Ladda ned Cookie Code",
     channelLabel: "Releasekanal",

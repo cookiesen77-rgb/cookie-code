@@ -76,7 +76,7 @@ export const ja: Messages = {
   download: {
     title: "Cookie Code をダウンロード（macOS、Windows、Linux）| Cookie Code",
     description:
-      "公式の Cookie Code デスクトップアプリ（macOS、Windows、Linux）や、iOS・Android アプリをダウンロードできます。公式のダウンロードサイトは pvvvv.cc だけです。",
+      "公式の Cookie Code デスクトップアプリ（macOS、Windows、Linux）や、iOS・Android アプリをダウンロードできます。公式のダウンロードサイトは code.pvvvv.cc だけです。",
     breadcrumb: "ダウンロード",
     heading: "Cookie Code をダウンロード",
     channelLabel: "リリースチャンネル",

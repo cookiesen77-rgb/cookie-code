@@ -72,7 +72,7 @@ export const en = {
   download: {
     title: "Download Cookie Code for macOS, Windows, and Linux | Cookie Code",
     description:
-      "Download the official Cookie Code desktop app for macOS, Windows, or Linux, or get the iOS and Android apps. pvvvv.cc is the only official download site.",
+      "Download the official Cookie Code desktop app for macOS, Windows, or Linux, or get the iOS and Android apps. code.pvvvv.cc is the only official download site.",
     breadcrumb: "Download",
     heading: "Download Cookie Code",
     channelLabel: "Release channel",

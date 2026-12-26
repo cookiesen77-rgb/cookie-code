@@ -77,7 +77,7 @@ export const de: Messages = {
   download: {
     title: "Cookie Code für macOS, Windows und Linux herunterladen | Cookie Code",
     description:
-      "Lade die offizielle Desktop-App von Cookie Code für macOS, Windows oder Linux herunter, oder hol dir die Apps für iOS und Android. pvvvv.cc ist die einzige offizielle Download-Seite.",
+      "Lade die offizielle Desktop-App von Cookie Code für macOS, Windows oder Linux herunter, oder hol dir die Apps für iOS und Android. code.pvvvv.cc ist die einzige offizielle Download-Seite.",
     breadcrumb: "Download",
     heading: "Cookie Code herunterladen",
     channelLabel: "Release-Kanal",

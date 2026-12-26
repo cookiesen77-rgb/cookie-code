@@ -73,7 +73,7 @@ export const ko: Messages = {
   download: {
     title: "macOS, Windows, Linux용 Cookie Code 다운로드 | Cookie Code",
     description:
-      "macOS, Windows, Linux용 공식 Cookie Code 데스크톱 앱을 다운로드하거나 iOS 및 Android 앱을 받으세요. 공식 다운로드 사이트는 pvvvv.cc뿐입니다.",
+      "macOS, Windows, Linux용 공식 Cookie Code 데스크톱 앱을 다운로드하거나 iOS 및 Android 앱을 받으세요. 공식 다운로드 사이트는 code.pvvvv.cc뿐입니다.",
     breadcrumb: "다운로드",
     heading: "Cookie Code 다운로드",
     channelLabel: "릴리스 채널",

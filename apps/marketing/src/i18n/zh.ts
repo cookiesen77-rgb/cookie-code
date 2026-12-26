@@ -71,7 +71,7 @@ export const zh: Messages = {
   download: {
     title: "下载 Cookie Code：macOS、Windows 和 Linux 版 | Cookie Code",
     description:
-      "下载 Cookie Code 官方桌面应用（macOS、Windows 或 Linux），或获取 iOS 和 Android 应用。pvvvv.cc 是唯一的官方下载网站。",
+      "下载 Cookie Code 官方桌面应用（macOS、Windows 或 Linux），或获取 iOS 和 Android 应用。code.pvvvv.cc 是唯一的官方下载网站。",
     breadcrumb: "下载",
     heading: "下载 Cookie Code",
     channelLabel: "发布通道",

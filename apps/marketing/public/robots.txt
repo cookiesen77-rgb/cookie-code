@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pvvvv.cc/sitemap.xml
-Sitemap: https://pvvvv.cc/docs/sitemap.xml
+Sitemap: https://code.pvvvv.cc/sitemap.xml
+Sitemap: https://code.pvvvv.cc/docs/sitemap.xml

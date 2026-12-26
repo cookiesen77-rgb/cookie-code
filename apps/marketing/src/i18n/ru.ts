@@ -71,7 +71,7 @@ export const ru: Messages = {
   download: {
     title: "Скачать Cookie Code для macOS, Windows и Linux | Cookie Code",
     description:
-      "Скачайте официальное десктопное приложение Cookie Code для macOS, Windows или Linux либо приложения для iOS и Android. Единственный официальный сайт для загрузки: pvvvv.cc.",
+      "Скачайте официальное десктопное приложение Cookie Code для macOS, Windows или Linux либо приложения для iOS и Android. Единственный официальный сайт для загрузки: code.pvvvv.cc.",
     breadcrumb: "Скачать",
     heading: "Скачать Cookie Code",
     channelLabel: "Канал релизов",

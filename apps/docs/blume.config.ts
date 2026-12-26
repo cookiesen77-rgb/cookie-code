@@ -33,13 +33,13 @@ export default defineConfig({
   title: "Cookie Code Docs",
   description:
     "How to install, use, and run Cookie Code, the open-source control plane for coding agents.",
-  logo: { image: "/logo.svg", text: "Code", href: "https://pvvvv.cc" },
+  logo: { image: "/logo.svg", text: "Code", href: "https://code.pvvvv.cc" },
   github: { owner: "cookiesen77-rgb", repo: "cookie-code", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),
-    actions: [{ href: "https://pvvvv.cc/download", label: "Download" }],
+    actions: [{ href: "https://code.pvvvv.cc/download", label: "Download" }],
     // The footer lists GitHub as a text link, like pvvvv.cc.
     repo: false,
   },
@@ -48,7 +48,7 @@ export default defineConfig({
     copyright: `© ${new Date().getFullYear()} Cookie Code · MIT licensed`,
     links: [
       { label: "GitHub", href: "https://github.com/cookiesen77-rgb/cookie-code" },
-      { label: "Download", href: "https://pvvvv.cc/download" },
+      { label: "Download", href: "https://code.pvvvv.cc/download" },
       {
         label: "iOS app",
         href: "https://apps.apple.com/us/app/cookie-code-remote-claude-more/id6787819824",
@@ -57,15 +57,15 @@ export default defineConfig({
         label: "Android app",
         href: "https://play.google.com/store/apps/details?id=com.cookiecode.app",
       },
-      { label: "Terms", href: "https://pvvvv.cc/terms-of-service" },
-      { label: "Privacy", href: "https://pvvvv.cc/privacy-policy" },
-      { label: "Security", href: "https://pvvvv.cc/security-policy" },
+      { label: "Terms", href: "https://code.pvvvv.cc/terms-of-service" },
+      { label: "Privacy", href: "https://code.pvvvv.cc/privacy-policy" },
+      { label: "Security", href: "https://code.pvvvv.cc/security-policy" },
     ],
   },
   ai: { openInChat: false },
   feedback: false,
   // apps/marketing serves the site-wide robots.txt.
   seo: { robots: false },
-  // Served from apps/marketing's output at pvvvv.cc/docs.
-  deployment: { site: "https://pvvvv.cc", base: "/docs" },
+  // Served from apps/marketing's output at code.pvvvv.cc/docs.
+  deployment: { site: "https://code.pvvvv.cc", base: "/docs" },
 });

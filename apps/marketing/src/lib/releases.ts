@@ -10,7 +10,7 @@ const LIST_API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=10`
 export type ReleaseChannel = "stable" | "nightly";
 
 export function withChannel(href: string, channel: ReleaseChannel): string {
-  const url = new URL(href, "https://pvvvv.cc");
+  const url = new URL(href, "https://code.pvvvv.cc");
   if (channel === "nightly") url.searchParams.set("channel", "nightly");
   else url.searchParams.delete("channel");
   return `${url.pathname}${url.search}${url.hash}`;
