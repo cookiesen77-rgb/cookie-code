@@ -5,7 +5,8 @@ export type ProblemKind =
   | "symlink-escapes-repo"
   | "manifest-path-missing"
   | "jni-export-missing"
-  | "jni-export-orphan";
+  | "jni-export-orphan"
+  | "load-library-missing";
 
 export type SkipReason =
   | "generated-path"

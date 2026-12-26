@@ -670,6 +670,8 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   const compilerFiles = compilerApps.reduce((count, app) => count + app.names.length, 0);
 
   const steps: Array<Step<never>> = [
+    // fork: rebrand —— 改名完整性门禁（软链、原生清单路径、JNI 配对、loadLibrary）只读且约 1 秒，每次都跑。
+    command("rename integrity", ["run", "wb:check:integrity"]),
     ...(runPatchCheck ? [{ name: "unused patches", run: checkPatches }] : []),
     ...(preResults.length === 0 && present.length > 0
       ? [command("format", ["fmt", "--check", "--no-error-on-unmatched-pattern", ...present])]

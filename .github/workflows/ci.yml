@@ -135,6 +135,8 @@ jobs:
           start "Check unused code" vp run knip:check
           # Format, lint and type errors in one pass, with the Effect diagnostics.
           start "Format, lint and type check" vpr check
+          # fork: rebrand —— 改名完整性门禁（软链、原生清单路径、JNI 配对、loadLibrary）
+          start "Rename integrity" vp run wb:check:integrity
 
           # Waits by PID: `wait -n` loses the PID and status of a check that a signal killed.
           failed=0

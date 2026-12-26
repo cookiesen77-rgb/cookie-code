@@ -86,7 +86,7 @@ Cookie Code stores its data in `~/.cookie-code` by default, separate from any T3
 - [canvas.pvvvv.cc](https://canvas.pvvvv.cc) — Cookie Canvas (node-based AI generation canvas)
 - [chat.pvvvv.cc](https://chat.pvvvv.cc) — Cookie Chat (web-based AI chat)
 - [design.pvvvv.cc](https://design.pvvvv.cc) — cookie-ui · interface design guidelines
-- [media.pvvvv.cc](https://media.pvvvv.cc) — media assets
+- [pvvvv.cc/media](https://pvvvv.cc/media) — media assets
 
 ## Documentation
 

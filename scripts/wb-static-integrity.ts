@@ -23,6 +23,12 @@ import {
   parseKotlinExternals,
 } from "./lib/wb-integrity/jni.ts";
 import {
+  type CMakeLibrary,
+  checkLoadLibraryConsistency,
+  type KotlinLoadLibrary,
+  parseKotlinLoadLibrary,
+} from "./lib/wb-integrity/load-library.ts";
+import {
   type Problem,
   type Skip,
   SKIP_REASON_LABELS,
@@ -157,6 +163,7 @@ interface ManifestRef {
 interface ManifestScan {
   readonly refs: Array<ManifestRef>;
   readonly skips: Array<Skip>;
+  readonly libraries: Array<CMakeLibrary>;
 }
 
 // 按 ABI 分目录的预编译库（jniLibs/<abi>/x.so）：任一 ABI 存在即算引用有效。
@@ -192,6 +199,48 @@ const scanCMake = Effect.fn("wbStaticIntegrity.scanCMake")(function* (
       if (expanded === undefined) context.vars.delete(command.args[0]!.value);
       else context.vars.set(command.args[0]!.value, expanded);
       continue;
+    }
+    if (command.name === "add_library" && command.args.length > 0) {
+      const target = command.args[0]!.value;
+      const words = command.args.slice(1).map((argument) => argument.value);
+      const kind = words.some((word) => word === "SHARED")
+        ? "shared"
+        : words.some((word) => word === "MODULE")
+          ? "module"
+          : "other";
+      const imported = words.includes("IMPORTED");
+      out.libraries.push({
+        target,
+        kind,
+        imported,
+        importedLocation: undefined,
+        location,
+      });
+    }
+    if (command.name === "set_target_properties") {
+      const targets = new Set<string>();
+      let index = 0;
+      while (index < command.args.length) {
+        const word = command.args[index]!.value;
+        if (["PROPERTIES", "IMPORTED_LOCATION"].includes(word)) break;
+        targets.add(word);
+        index++;
+      }
+      const propertyStart = command.args.findIndex((argument) => argument.value === "PROPERTIES");
+      index = (propertyStart === -1 ? index : propertyStart) + 1;
+      while (index + 1 < command.args.length) {
+        const property = command.args[index]!.value;
+        const value = command.args[index + 1]!.value;
+        if (property === "IMPORTED_LOCATION") {
+          const expanded = expandCMake(value, context.vars);
+          for (const library of out.libraries) {
+            if (targets.has(library.target)) {
+              library.importedLocation = expanded ?? library.importedLocation;
+            }
+          }
+        }
+        index += 2;
+      }
     }
     if (!CMAKE_PATH_COMMANDS.has(command.name)) continue;
     for (const argument of command.args) {
@@ -352,6 +401,8 @@ export interface StaticIntegrityReport {
     readonly manifestRefs: number;
     readonly kotlinExternals: number;
     readonly jniExports: number;
+    readonly loadLibraries: number;
+    readonly loadCalls: number;
   };
 }
 
@@ -376,7 +427,7 @@ export const runStaticIntegrity = Effect.fn("wbStaticIntegrity.run")(function* (
   const byName = (predicate: (file: string) => boolean) =>
     present.filter(predicate).map((file) => path.join(root, file));
 
-  const manifests: ManifestScan = { refs: [], skips: [] };
+  const manifests: ManifestScan = { refs: [], skips: [], libraries: [] };
   const cmakeLists = byName((file) => path.basename(file) === "CMakeLists.txt");
   const cmakeFragments = byName((file) => file.endsWith(".cmake"));
   const visited = new Set<string>();
@@ -421,15 +472,36 @@ export const runStaticIntegrity = Effect.fn("wbStaticIntegrity.run")(function* (
   const uniqueExports = [...new Map(exports.map((entry) => [entry.symbol, entry])).values()];
   const jni = checkJniConsistency(externals, uniqueExports);
 
+  const loadCalls: Array<KotlinLoadLibrary & { readonly file: string }> = [];
+  for (const file of present.filter((candidate) => candidate.endsWith(".kt"))) {
+    const text = yield* readText(path.join(root, file));
+    if (!text.includes("loadLibrary")) continue;
+    for (const call of parseKotlinLoadLibrary(text)) loadCalls.push({ ...call, file });
+  }
+  const loadLibrary = checkLoadLibraryConsistency(manifests.libraries, loadCalls);
+
   return {
-    problems: [...symlinks.problems, ...manifestResult.problems, ...jni.problems],
-    skips: [...symlinks.skips, ...manifests.skips, ...manifestResult.skips, ...jni.skips],
+    problems: [
+      ...symlinks.problems,
+      ...manifestResult.problems,
+      ...jni.problems,
+      ...loadLibrary.problems,
+    ],
+    skips: [
+      ...symlinks.skips,
+      ...manifests.skips,
+      ...manifestResult.skips,
+      ...jni.skips,
+      ...loadLibrary.skips,
+    ],
     stats: {
       symlinks: symlinks.count,
       manifests: cmakeLists.length + cmakeFragments.length + podspecs.length + swiftPackages.length,
       manifestRefs: manifests.refs.length,
       kotlinExternals: externals.length,
       jniExports: uniqueExports.length,
+      loadLibraries: loadLibrary.loadable.length,
+      loadCalls: loadCalls.length,
     },
   } satisfies StaticIntegrityReport;
 });
@@ -441,7 +513,8 @@ const printReport = Effect.fn("wbStaticIntegrity.printReport")(function* (
   const { stats } = report;
   yield* Console.log(
     `软链 ${stats.symlinks} 个；原生清单 ${stats.manifests} 个（路径引用 ${stats.manifestRefs} 处）；` +
-      `Kotlin external fun ${stats.kotlinExternals} 个；JNI 导出 ${stats.jniExports} 个。`,
+      `Kotlin external fun ${stats.kotlinExternals} 个；JNI 导出 ${stats.jniExports} 个；` +
+      `可加载库 ${stats.loadLibraries} 个；loadLibrary 调用 ${stats.loadCalls} 个。`,
   );
   for (const problem of report.problems) {
     yield* Console.error(`✗ [${problem.kind}] ${problem.location}  ${problem.detail}`);
