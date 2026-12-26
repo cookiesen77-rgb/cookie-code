@@ -38,7 +38,6 @@ export const ja: Messages = {
     sourceLink: "コードを盗もう（合法的に）",
     screenshotAlt:
       "ひとつのスレッドで Claude、Codex、Muse、Gemini のサブエージェントを動かす Cookie Code",
-    endorsementsTitle: "{users}人以上の開発者たちが「悪くない」と言っています",
     harnessTitle: ["サブスクは", "持ち込みで"],
     googleSignIn: "Google でサインイン",
     browserSignIn: "ブラウザでサインイン",

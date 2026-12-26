@@ -48,7 +48,6 @@ export default defineConfig({
     copyright: `© ${new Date().getFullYear()} Cookie Code · MIT licensed`,
     links: [
       { label: "GitHub", href: "https://github.com/cookiesen77-rgb/cookie-code" },
-      { label: "Discord", href: "https://discord.gg/jn4EGJjrvv" },
       { label: "Download", href: "https://pvvvv.cc/download" },
       {
         label: "iOS app",

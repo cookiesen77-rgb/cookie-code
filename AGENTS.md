@@ -6,7 +6,7 @@ You can think of Cookie Code as an open source "bring-your-own-subscription" alt
 
 ## What makes Cookie Code special?
 
-We have over 500,000 users who love Cookie Code. It's important we maintain the things they love as we continue to iterate on the product. Here's a brief list of the things we can never compromise on.
+A brief list of the things we never compromise on as we continue to iterate on the product.
 
 ### 1. Open at the core
 
@@ -30,9 +30,9 @@ Cookie Code has 3 key app surfaces: **web**, **desktop**, and **mobile**.
 
 **Mobile** is a React Native app for both iOS and Android, available on the App Store and Google Play. The mobile app allows for connecting to any Cookie Code server to control work remotely.
 
-## A note from Theo
+## How to work here
 
-I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
+Favor simple systems and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then choose the smallest model that makes the correct behavior unsurprising.
 
 Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to honor the dev's intent in both a minimal and realistic fashion.
 
@@ -42,7 +42,7 @@ Of note: Most Cookie Code contributions will come from Cookie Code itself, often
 
 ## Terminology
 
-- **you** = the agent reading this file. **we / us / maintainers** = Theo, Julius, and the people building Cookie Code. **user** = person driving coding agents in Cookie Code. **agent** = coding agent running inside Cookie Code.
+- **you** = the agent reading this file. **we / us / maintainers** = the Cookie Code maintainers. **user** = person driving coding agents in Cookie Code. **agent** = coding agent running inside Cookie Code.
 - Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
 
 ## The four ways to hurt yourself

@@ -39,7 +39,6 @@ export const pl: Messages = {
     sourceLink: "Ukradnij nasz kod (legalnie)",
     screenshotAlt:
       "Cookie Code uruchamiający subagenty Claude, Codex, Muse i Gemini w jednym wątku",
-    endorsementsTitle: "Tolerowany przez ponad {users} programistów",
     harnessTitle: ["Przynieś własną", "subskrypcję."],
     googleSignIn: "Logowanie Google",
     browserSignIn: "Logowanie w przeglądarce",
